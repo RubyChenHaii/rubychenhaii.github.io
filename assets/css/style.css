@@ -193,10 +193,10 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
 
 /* ---------- 9. 手機外框 demo ---------- */
 .demo { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; justify-items: center; }
-@media (min-width: 820px) { .demo { grid-template-columns: 320px 1fr; justify-items: start; } }
+@media (min-width: 820px) { .demo { grid-template-columns: 376px 1fr; justify-items: start; } }
 
 .phone {
-  width: 282px; max-width: 100%;   /* 前一版 352px 的 80%（螢幕區約 270px） */
+  width: 338px; max-width: 100%;   /* 282px 的 120%（螢幕區約 326px），高度由 aspect-ratio 等比例（約 684px） */
   aspect-ratio: 440 / 890;
   padding: 6px; border-radius: 60px;
   background: #111; box-shadow: 0 24px 60px rgba(0,0,0,.18), inset 0 0 0 1px #333;
