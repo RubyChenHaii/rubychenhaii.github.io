@@ -28,7 +28,7 @@ document.querySelectorAll("[data-demo]").forEach((root) => {
     tabs.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
     const src = btn.dataset.src;
     if (openLink) {
-      openLink.href = src || "#";
+      openLink.href = btn.dataset.open || src || "#";   // 開新分頁用完整版網址（不帶 ?embed=1）
       openLink.setAttribute("aria-disabled", src ? "false" : "true");
     }
     if (!src) {                        // 還沒有 demo
