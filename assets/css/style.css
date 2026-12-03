@@ -229,3 +229,17 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
   a.card:hover { transform: none; }
 }
 .compare .ph--tall { aspect-ratio: 3 / 4; }
+
+/* ---------- Priorities 頁用：整頁寬的草圖對照、概念圖、架構表 ---------- */
+.compare--stack { grid-template-columns: 1fr; }
+.compare__item img { width: 100%; height: auto; }
+.ph--wide { aspect-ratio: 16 / 9; }
+.arch { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 28px; }
+@media (min-width: 720px) { .arch { grid-template-columns: repeat(5, 1fr); } }
+.arch > div { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; font-size: 14px; line-height: 1.6; background: var(--bg); }
+.arch strong { display: block; font-size: 16px; margin-bottom: 6px; }
+.arch span { color: var(--text-soft); }
+.roadmap { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
+.roadmap li { border-left: 3px solid var(--line); padding-left: 14px; }
+.roadmap li strong { display: block; }
+.roadmap li.is-now { border-left-color: var(--accent); }

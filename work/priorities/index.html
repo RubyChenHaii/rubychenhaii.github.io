@@ -30,7 +30,7 @@
   <section class="page-head wrap">
     <p class="eyebrow">Software · 進行中</p>
     <h1>Priorities</h1>
-    <p class="lead">把一天要做的事，整理成可以依序執行的優先順序。目前尚未上線，這裡先展示畫面與設計流程。</p>
+    <p class="lead">把一天要做的事，整理成可以依序執行的優先順序。目前尚未上線，這裡先展示設計概念、架構與介面草稿。</p>
     <p><span class="tag">問題定義</span><span class="tag">系統設計</span><span class="tag">介面</span></p>
   </section>
 
@@ -38,33 +38,116 @@
     <div class="two-col">
       <div class="prose reveal">
         <p class="eyebrow">01 問題</p>
-        <h2>待辦很多，卻不知道先做哪個</h2>
-        <p>一般待辦工具擅長「記下來」，但不幫人決定「先做什麼」。清單越長，越花力氣挑選，最後常常什麼都沒開始。</p>
-        <div class="todo">待補：你自己的觀察或訪談（誰有這個痛點、怎麼發現的）。</div>
+        <h2>待辦工具只負責「記下來」</h2>
+        <p>市面上的待辦事項軟體大多只能記錄事情，卻無法協助使用者決定下一步該做什麼。清單越長，越花力氣挑選，結果是拖延，或是把精力耗在「該先做哪個」的決策上。</p>
+        <p>Priorities 想做的是：讓軟體直接告訴你「接下來做什麼」。</p>
       </div>
       <div class="prose reveal">
-        <p class="eyebrow">02 優先順序的邏輯</p>
-        <h2>用圖解說明，而不是程式碼</h2>
-        <div class="ph">優先順序邏輯圖解</div>
-        <div class="todo" style="margin-top:12px">待補：邏輯圖（輸入哪些條件、如何排序、為什麼這樣設計）。</div>
+        <p class="eyebrow">目標使用者</p>
+        <h2>四種都被待辦淹沒的人</h2>
+        <ul class="facts">
+          <li><strong>大學生</strong>作業、報告、考試同時存在，不知道先做哪件事。</li>
+          <li><strong>研究生</strong>論文進度管理，長期（數月到一年）任務需要拆解。</li>
+          <li><strong>自由工作者</strong>多專案並行，截止壓力高。</li>
+          <li><strong>上班族</strong>日常忙碌，容易錯過重要的待辦，想建立生活規律。</li>
+        </ul>
       </div>
+    </div>
+    <div class="todo" style="margin-top:20px">待補：你自己的觀察或訪談（怎麼發現這個問題）。以上使用者描述來自 PRD，文字為草稿。</div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">02 核心概念</p>
+    <h2>用三個維度，算出「最可能來不及」的任務</h2>
+    <p class="lead">系統依<strong>截止日期</strong>、<strong>預估工時</strong>、<strong>任務重要性</strong>三個維度評估每個任務的風險：越可能來不及完成，風險越高，就越應該優先做。</p>
+    <svg class="diagram reveal" viewBox="0 0 760 200" role="img" aria-label="截止日期、預估工時、任務重要性，經過風險評估，產生今日任務的排序">
+      <rect class="box" x="20" y="20" width="200" height="44" rx="10"/><text x="120" y="48" text-anchor="middle">截止日期</text>
+      <rect class="box" x="20" y="78" width="200" height="44" rx="10"/><text x="120" y="106" text-anchor="middle">預估工時</text>
+      <rect class="box" x="20" y="136" width="200" height="44" rx="10"/><text x="120" y="164" text-anchor="middle">任務重要性</text>
+      <line class="arrow" x1="228" y1="42" x2="300" y2="90"/><line class="arrow" x1="228" y1="100" x2="300" y2="100"/><line class="arrow" x1="228" y1="158" x2="300" y2="110"/>
+      <rect class="box" x="306" y="62" width="170" height="76" rx="12"/><text x="391" y="95" text-anchor="middle" font-weight="700">風險評估</text><text class="small" x="391" y="118" text-anchor="middle">越可能來不及，越高</text>
+      <line class="arrow" x1="484" y1="100" x2="540" y2="100"/><polygon class="arrow-head" points="548,100 536,93 536,107"/>
+      <rect class="box" x="554" y="62" width="190" height="76" rx="12"/><text x="649" y="95" text-anchor="middle" font-weight="700">今日任務</text><text class="small" x="649" y="118" text-anchor="middle">預排序，使用者可調整</text>
+    </svg>
+    <p class="muted" style="margin-top:16px">評估方式仍在調整中，這裡只說明概念。核心的設計取捨是：演算法只負責「預排」，最後的決定權留給使用者。</p>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <p class="eyebrow">03 架構</p>
+      <h2>五個分頁，一條資料線</h2>
+      <p class="lead">介面分成五個分頁，共用同一份任務資料。</p>
+      <div class="arch">
+        <div class="reveal"><strong>今天</strong><span>接下來做什麼、今日任務總覽、快速新增；一天結束時回顧今天做了什麼。</span></div>
+        <div class="reveal"><strong>任務</strong><span>所有任務與子任務、風險排序結果（可編輯）、進度環形圖、搜尋。</span></div>
+        <div class="reveal"><strong>計時器</strong><span>今日可工作時間、當前任務剩餘時間、番茄鐘與休息規劃、護眼小提示。</span></div>
+        <div class="reveal"><strong>行事曆</strong><span>今日任務安排（可編輯）；之後加入課表與營業時間。</span></div>
+        <div class="reveal"><strong>關於</strong><span>版本資訊、GitHub 連結、資料備份／匯出／同步。</span></div>
+      </div>
+      <div class="two-col" style="margin-top:40px">
+        <div class="prose">
+          <h3>資料結構</h3>
+          <p>每個<strong>任務</strong>包含名稱、說明、截止日期、預估工時、優先級、完成狀態與建立日期；完成狀態由數個<strong>子任務</strong>加總，或依時間自動流動。</p>
+        </div>
+        <div class="prose">
+          <h3>平台</h3>
+          <p>MVP 先支援 macOS 與 Windows，並預留 iOS、Android 的相容架構；目標是支援雲端同步與跨裝置更新。</p>
+        </div>
+      </div>
+      <ul class="roadmap">
+        <li class="is-now"><strong>MVP（進行中）</strong>新增任務、風險排序、今日任務、有效工作時間、計時器。</li>
+        <li><strong>v1.5</strong>子任務、基礎介面、行事曆、進度環形圖。</li>
+        <li><strong>v2</strong>課表、營業時間、匯入既有提醒與行事曆、AI 功能與自訂權重。</li>
+      </ul>
+      <p class="muted" style="margin-top:16px">版本規劃來自 PRD，進度以實際為準。</p>
     </div>
   </section>
 
   <section class="section wrap">
-    <p class="eyebrow">03 介面流程與關鍵畫面</p>
-    <h2>畫面與流程</h2>
-    <div class="cards">
-      <figure class="card"><div class="ph ph--tall">畫面 1</div><figcaption class="card__body">待補說明</figcaption></figure>
-      <figure class="card"><div class="ph ph--tall">畫面 2</div><figcaption class="card__body">待補說明</figcaption></figure>
+    <p class="eyebrow">04 使用情境</p>
+    <h2>從一句需求，到一個下一步</h2>
+    <ol class="flow">
+      <li class="reveal">輸入任務<small>名稱、截止日、預估工時、重要性</small></li>
+      <li class="reveal">系統預排<small>依風險產生今日任務順序</small></li>
+      <li class="reveal">看到下一步<small>「接下來做什麼？」直接給答案</small></li>
+      <li class="reveal">計時完成<small>番茄鐘切分工作與休息</small></li>
+    </ol>
+    <div class="prose" style="margin-top:28px">
+      <ul>
+        <li>身為學生，我希望輸入作業截止日期，系統能提醒我何時該開始做。</li>
+        <li>身為拖延症患者，我希望系統直接告訴我下一步，不用花心思決定。</li>
+        <li>身為忙碌的社會人，我希望能快速記下洗衣服、回家拿東西這類瑣事，不消耗太多心力。</li>
+      </ul>
     </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">05 介面設計</p>
+    <h2>草稿與成品</h2>
+    <p class="lead">桌面版的介面草稿：左側是任務卡片，中央是「接下來做什麼？」、今日任務、月曆與時鐘，下方是時間軸。</p>
+    <div class="compare compare--stack">
+      <figure class="compare__item reveal">
+        <img src="/assets/img/priorities-ui-draft.webp" width="1800" height="987" loading="lazy" alt="Priorities 桌面版介面草稿：左側任務卡片，中央今日任務、月曆與時鐘，下方甘特時間軸">
+        <figcaption><span class="compare__label">Sketch</span>介面草稿，含元件尺寸、配色（每種任務一個高彩主色用於小圓點、一個低彩輔色用於大面積）與各區塊的功能說明。</figcaption>
+      </figure>
+      <!-- 成品截圖：把 .ph 換成 <img> -->
+      <figure class="compare__item reveal">
+        <div class="ph ph--wide">成品截圖（待補）</div>
+        <figcaption><span class="compare__label">Result</span>實作後的畫面：哪些保留、哪些調整，以及為什麼。</figcaption>
+      </figure>
+    </div>
+    <ul class="facts" style="margin-top:28px">
+      <li><strong>任務卡片</strong>顯示進度、剩餘時間與重要性，子任務可直接勾選。</li>
+      <li><strong>月曆</strong>以半透明色塊覆蓋各任務的時程，「顯示選項」可選擇要看哪些任務。</li>
+      <li><strong>時鐘與計時</strong>支援番茄鐘、現在時間、倒數計時，樣式可選指針式或數字式。</li>
+    </ul>
   </section>
 
   <section class="section section--soft" id="demo">
     <div class="wrap">
-      <p class="eyebrow">04 Demo</p>
+      <p class="eyebrow">06 Demo</p>
       <h2>demo 即將上線</h2>
-      <p class="lead">上線後會像 Gym 頁一樣，直接內嵌可操作的版本。</p>
+      <p class="lead">主軟體尚未上線，上線後會像 Gym 頁一樣，直接內嵌可操作的版本。</p>
       <div class="demo" data-demo style="margin-top:32px">
         <div class="phone"><div class="phone__screen"><div class="phone__empty"></div></div></div>
         <div>
@@ -77,7 +160,7 @@
 
   <section class="section wrap">
     <div class="prose">
-      <p class="eyebrow">05 和 Priorities Focus 的關係</p>
+      <p class="eyebrow">07 和 Priorities Focus 的關係</p>
       <h2>同一個系統的兩種觸點</h2>
       <p>Priorities 負責整理與決定；<a href="/work/priorities-focus/">Priorities Focus</a> 把結果放在桌上，讓人看一眼就知道現在該做什麼。</p>
     </div>
