@@ -99,13 +99,39 @@
     <p class="todo" style="margin-top:20px">待補：Jerry 的 UI 草圖與成品截圖。要加更多組，複製上面兩個 &lt;figure class="compare__item"&gt; 即可。</p>
   </section>
 
+  <section class="section wrap">
+    <p class="eyebrow">功能一覽</p>
+    <h2>三個 App 各做什麼</h2>
+    <div class="todo" style="margin-bottom:20px">草稿：以下文字整理自三個 App 的 README，之後由 Jerry 修改。</div>
+    <div class="two-col">
+      <div class="prose reveal">
+        <h3>GymReco · 記錄</h3>
+        <ul class="facts">
+          <li><strong>文字為主的訓練日記</strong>記錄重量、組數、次數與當次感受；每個動作可保存長期筆記。</li>
+          <li><strong>月曆與規律</strong>以顏色標示訓練類型，也能設定每週／每月目標。</li>
+          <li><strong>為 AI 分析設計的匯出</strong>一鍵複製單日訓練，或匯出長期紀錄為結構化 Markdown。</li>
+          <li><strong>隱私優先</strong>不需帳號，資料只存在瀏覽器 localStorage，可匯出／匯入 JSON 備份。</li>
+        </ul>
+      </div>
+      <div class="prose reveal">
+        <h3>GymStats · 分析與整合</h3>
+        <ul class="facts">
+          <li><strong>圖表與成就</strong>讀取 GymReco 匯出的備份，整理成圖表與獎章。</li>
+          <li><strong>GymSuite</strong>用 Git submodules 把兩者包進同一個 PWA 外殼，共用 localStorage，記錄完不必匯出匯入，兩個專案仍各自獨立維護。</li>
+          <li><strong>資料留在裝置上</strong>沒有雲端資料庫，也沒有伺服器端的訓練紀錄。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--soft" id="demo">
     <div class="wrap">
       <p class="eyebrow">05 Demo</p>
       <h2>直接試試看</h2>
-      <p class="lead">預設是整合版 GymSuite，也可以切換看兩個獨立版本。</p>
+      <p class="lead">預設是整合版 GymSuite，在 GymReco 記錄、到 GymStats 看分析；也可以切換看兩個獨立版本。</p>
 
-      <!-- 每個按鈕的 data-src 填入 demo 網址（例如 /demos/gymsuite/ 或其他網域）。留空會顯示佔位。 -->
+      <!-- 每個按鈕的 data-src 直接指向 App 自己的 GitHub Pages 線上版（同網域的子路徑）。
+           App 或 GymSuite 更新、重新部署後，這裡自動顯示最新版，不需要回來改作品集。 -->
       <div class="demo" data-demo style="margin-top:32px">
         <div class="phone">
           <div class="phone__screen">
@@ -114,11 +140,12 @@
         </div>
         <div>
           <div class="demo-tabs" role="group" aria-label="切換 demo">
-            <button type="button" data-src="" aria-pressed="true">GymSuite</button>
-            <button type="button" data-src="" aria-pressed="false">GymReco</button>
-            <button type="button" data-src="" aria-pressed="false">GymStats</button>
+            <button type="button" data-src="/gymsuite/" aria-pressed="true">GymSuite</button>
+            <button type="button" data-src="/gymreco/" aria-pressed="false">GymReco</button>
+            <button type="button" data-src="/gymstats/" aria-pressed="false">GymStats</button>
           </div>
-          <p class="muted">demo 版會預載範例資料，操作不會影響到真實紀錄。</p>
+          <p class="muted">這是 App 的線上版本，內容會隨更新自動同步。GymReco 預設顯示範例資料；你在這裡輸入的內容只會存在你自己的瀏覽器，不會上傳。</p>
+          <p class="muted">GymStats 單獨開啟時需要匯入備份才有資料；直接看 GymSuite 版，就能看到 GymReco 的記錄即時變成圖表。</p>
           <div class="btn-row"><a class="btn" data-demo-open href="#" aria-disabled="true" target="_blank" rel="noopener">開啟完整版 ↗</a></div>
         </div>
       </div>
