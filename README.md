@@ -1,16 +1,45 @@
-## Hi there 👋
+# 陳昱任 Ruby Chen — 作品集網站
 
-<!--
-**RubyChenHaii/rubychenhaii** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+網址：<https://rubychenhaii.github.io>
 
-Here are some ideas to get you started:
+純 HTML / CSS / JavaScript 的靜態網站，部署在 GitHub Pages。
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## 授權
+
+本儲存庫**不是**開源專案，保留一切權利（見 [LICENSE](LICENSE)），並依內容類型分別規範如下：
+
+| 內容 | 授權 |
+| --- | --- |
+| 作品內容：文字、圖片、影像、3D 模型、設計稿 | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant)（姓名標示、非商業性、禁止改作） |
+| 網站程式碼：HTML、CSS、JavaScript | [PolyForm Strict 1.0.0](LICENSES/PolyForm-Strict-1.0.0.md) |
+| GymReco、GymStats、GymSuite 等 App | 獨立專案，各自採用自己的授權（例如 MIT），不受本儲存庫約束 |
+| 衣構學 | 三位創作者共同擁有；網站僅列名，不公開組員照片 |
+
+## 結構
+
+```
+index.html              首頁
+about/                  關於
+work/gym/               GymReco · GymStats · GymSuite
+demo/                   <annotated-model> 3D 標註元件範例（開發用，noindex）
+assets/css/style.css    全站樣式（最上面是設計變數，要調外觀先改這裡）
+assets/css/annotated-model.css
+assets/js/main.js       捲動淡入、手機外框 demo 切換
+assets/js/annotated-model.js   3D 標註元件（用法在檔案開頭註解）
+assets/models/          GLB 模型（目前只有佔位模型）
+```
+
+## 本機預覽
+
+```sh
+python3 -m http.server 8000
+# 開啟 http://localhost:8000
+```
+
+頁面路徑都用根目錄絕對路徑（`/assets/...`），請從專案根目錄啟動伺服器。
+
+## 待補內容
+
+頁面中以橘色虛線框標示的 `.todo` 區塊都是待補內容，上線前請全部處理並刪除。
+另外：首頁與 Gym 頁的 Email、CV 連結、Gym demo 網址（`data-src`）、
+草圖與成品圖，以及尚未完成的作品頁（Priorities Focus、Priorities、衣構學）。

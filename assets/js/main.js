@@ -1,0 +1,54 @@
+/* 全站共用腳本：捲動淡入、手機外框 demo 切換 */
+
+// ---------- 1. 捲動淡入：給元素加 class="reveal" 就會生效 ----------
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("is-visible"));
+}
+
+// ---------- 2. 手機外框 demo ----------
+// 結構：<div data-demo> 裡面有按鈕 [data-src][data-title]，以及一個 .phone__screen
+// 按鈕的 data-src 是 demo 網址；沒有填（空字串）就顯示「待上線」佔位。
+// iframe 在使用者第一次切到該 App 時才載入，避免一進頁面就抓三個 App。
+document.querySelectorAll("[data-demo]").forEach((root) => {
+  const tabs = [...root.querySelectorAll(".demo-tabs button")];
+  const screen = root.querySelector(".phone__screen");
+  const empty = screen.querySelector(".phone__empty");
+  const openLink = root.querySelector("[data-demo-open]");
+  let frame = null;
+
+  function show(btn) {
+    tabs.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+    const src = btn.dataset.src;
+    if (openLink) {
+      openLink.href = src || "#";
+      openLink.setAttribute("aria-disabled", src ? "false" : "true");
+    }
+    if (!src) {                        // 還沒有 demo
+      if (frame) frame.hidden = true;
+      empty.hidden = false;
+      empty.textContent = `${btn.textContent} 的 demo 將放在這裡`;
+      return;
+    }
+    empty.hidden = true;
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.loading = "lazy";
+      frame.setAttribute("allow", "fullscreen");
+      screen.appendChild(frame);
+    }
+    frame.hidden = false;
+    frame.title = `${btn.textContent} demo`;
+    if (frame.getAttribute("src") !== src) frame.src = src;
+  }
+
+  tabs.forEach((b) => b.addEventListener("click", () => show(b)));
+  show(tabs.find((b) => b.getAttribute("aria-pressed") === "true") || tabs[0]);
+});

@@ -1,0 +1,72 @@
+/* ==========================================================================
+   <annotated-model> 3D 標註元件樣式（對應 assets/js/annotated-model.js）
+   用法與屬性說明請看 demo/index.html 與 js 檔最上面的註解。
+   ========================================================================== */
+
+annotated-model {
+  --am-accent: var(--accent, #e8590c);
+  --am-line: var(--text, #1c1c1e);
+  --am-height: 520px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  position: relative;
+}
+
+/* 桌機：左標註 | 模型 | 右標註 */
+@media (min-width: 900px) {
+  annotated-model { grid-template-columns: 200px minmax(0, 1fr) 200px; align-items: center; gap: 24px; }
+  annotated-model .am__col--left  { grid-column: 1; grid-row: 1; }
+  annotated-model .am__stage      { grid-column: 2; grid-row: 1; }
+  annotated-model .am__col--right { grid-column: 3; grid-row: 1; }
+}
+
+annotated-model .am__stage { position: relative; min-height: 320px; }
+annotated-model model-viewer {
+  width: 100%; height: var(--am-height); max-height: 70vh;
+  background: transparent; --poster-color: transparent;
+}
+
+/* 標註卡片 */
+annotated-model .am__col { display: flex; flex-direction: column; gap: 28px; justify-content: center; }
+annotated-model .am__col--right { text-align: left; }
+@media (min-width: 900px) { annotated-model .am__col--left { text-align: right; } }
+
+annotated-model .am__label { font-size: 14px; line-height: 1.6; transition: opacity .25s; }
+annotated-model .am__label strong { display: block; font-size: 15px; margin-bottom: 2px; }
+annotated-model .am__label span { color: var(--text-soft, #6b6b70); }
+annotated-model .am__label.is-hidden { opacity: .25; }   /* 熱點轉到模型背面時淡出 */
+
+/* 模型上的小圓點（model-viewer 的 hotspot） */
+annotated-model .am__dot {
+  width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; padding: 0;
+  background: var(--am-accent); box-shadow: 0 0 0 1px rgba(0,0,0,.25);
+  cursor: pointer; transition: opacity .25s, transform .2s;
+  font-size: 0;   /* 桌機不顯示編號，窄螢幕才顯示 */
+}
+annotated-model .am__dot:not([data-visible]) { opacity: 0; pointer-events: none; transform: scale(.5); }
+annotated-model .am__dot:hover, annotated-model .am__dot.is-active { transform: scale(1.35); }
+
+/* 指引線（SVG 蓋在整個元件上，不擋滑鼠） */
+annotated-model .am__svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+annotated-model .am__svg line { stroke: var(--am-line); stroke-width: 1; transition: opacity .25s; }
+annotated-model .am__svg circle { fill: var(--am-accent); }
+
+/* 手機／窄螢幕：不畫指引線，標註改成模型下方的編號清單，圓點顯示編號 */
+@media (max-width: 899px) {
+  annotated-model .am__svg { display: none; }
+  annotated-model .am__stage { order: -1; }   /* 模型在上，編號清單在下 */
+  annotated-model .am__col { gap: 12px; }
+  annotated-model .am__dot {
+    width: 22px; height: 22px; font-size: 12px; font-weight: 700; color: #fff; line-height: 1;
+  }
+  annotated-model .am__label { counter-increment: am; padding-left: 28px; position: relative; }
+  annotated-model .am__label::before {
+    content: attr(data-n); position: absolute; left: 0; top: 2px;
+    width: 20px; height: 20px; border-radius: 50%; background: var(--am-accent); color: #fff;
+    font-size: 12px; display: grid; place-items: center;
+  }
+}
+
+annotated-model .am__hint { font-size: 12px; color: var(--text-soft, #6b6b70); text-align: center; grid-column: 1 / -1; margin: 0; }
