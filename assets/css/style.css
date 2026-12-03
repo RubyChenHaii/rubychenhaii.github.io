@@ -210,6 +210,7 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
   width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #fff; position: relative;
 }
 .phone__screen iframe { width: 100%; height: 100%; border: 0; }
+.phone__empty[hidden], .phone__screen iframe[hidden] { display: none; }  /* display:grid 會蓋掉 hidden 屬性，讓空白層擋住 iframe 的點擊與捲動 */
 .phone__empty {
   position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
   padding: 32px; color: var(--text-soft); font-size: 14px; line-height: 1.6;
