@@ -42,4 +42,4 @@ python3 -m http.server 8000
 
 頁面中以橘色虛線框標示的 `.todo` 區塊都是待補內容，上線前請全部處理並刪除。
 另外：首頁與 Gym 頁的 Email、CV 連結、Gym demo 網址（`data-src`）、
-草圖與成品圖，以及尚未完成的作品頁（Priorities Focus、Priorities、衣構學）。
+草圖與成品圖。
