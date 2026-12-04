@@ -20,13 +20,15 @@
 ```
 index.html              首頁
 about/                  關於
-work/gym/               GymReco · GymStats · GymSuite
+work/gymsuite/          GymSuite（整合 GymReco、GymStats）
+work/gym/               舊網址，轉址到 work/gymsuite/
 demo/                   <annotated-model> 3D 標註元件範例（開發用，noindex）
 assets/css/style.css    全站樣式（最上面是設計變數，要調外觀先改這裡）
 assets/css/annotated-model.css
 assets/js/main.js       捲動淡入、手機外框 demo 切換
 assets/js/annotated-model.js   3D 標註元件（用法在檔案開頭註解）
-assets/models/          GLB 模型（目前只有佔位模型）
+assets/images/          所有圖片（檔名清單見 assets/images/README.md）
+assets/models/          GLB 模型（檔名清單見 assets/models/README.md）
 ```
 
 ## 本機預覽
@@ -41,5 +43,4 @@ python3 -m http.server 8000
 ## 待補內容
 
 頁面中以橘色虛線框標示的 `.todo` 區塊都是待補內容，上線前請全部處理並刪除。
-另外：首頁與 Gym 頁的 Email、CV 連結、Gym demo 網址（`data-src`）、
-草圖與成品圖。
+另外：首頁的 Email、CV 連結，以及各頁圖片與 3D 模型（照 `assets/images/README.md`、`assets/models/README.md` 的檔名放進去即可）。

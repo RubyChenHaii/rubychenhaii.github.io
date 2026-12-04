@@ -13,6 +13,22 @@ if ("IntersectionObserver" in window) {
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }
 
+// ---------- 圖片槽 ----------
+// 任何帶 data-img 的元素（.ph 佔位圖、.app-icon 圖示）：檔案存在才換成圖片，不存在就保留佔位內容。
+// 所以只要把圖片放進 assets/images/ 並用指定檔名，不需要改 HTML。檔名清單見 assets/images/README.md。
+document.querySelectorAll("[data-img]").forEach((slot) => {
+  const img = new Image();
+  img.className = "ph__img";
+  img.alt = slot.dataset.alt || "";
+  img.decoding = "async";
+  img.onload = () => {
+    slot.replaceChildren(img);
+    slot.classList.add("has-img");
+    slot.removeAttribute("aria-hidden");
+  };
+  img.src = slot.dataset.img;   // 404 時 onload 不會觸發，佔位內容原樣保留
+});
+
 // ---------- 2. 手機外框 demo ----------
 // 結構：<div data-demo> 裡面有按鈕 [data-src][data-title]，以及一個 .phone__screen
 // 按鈕的 data-src 是 demo 網址；沒有填（空字串）就顯示「待上線」佔位。
