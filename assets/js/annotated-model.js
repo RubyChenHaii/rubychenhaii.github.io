@@ -4,7 +4,7 @@
    用法（需要先載入 model-viewer、annotated-model.css 與這支 js）：
 
      <annotated-model src="/assets/models/xxx.glb" alt="模型說明"
-                      poster="/assets/img/xxx.webp" auto-rotate>
+                      poster="/assets/images/priorities-focus/poster.webp" auto-rotate>
        <annotation position="0m 0.5m 0.1m" normal="0 1 0" side="right"
                    title="實體旋鈕">轉動切換任務</annotation>
        <annotation position="-0.28m 0.52m 0.28m" side="left" title="按鈕">…</annotation>

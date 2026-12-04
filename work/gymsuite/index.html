@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GymSuite — 陳昱任 Ruby Chen</title>
+  <meta name="description" content="GymSuite：整合運動紀錄與表現分析的 App 套件。GymReco 記錄、GymStats 分析，共享同一份資料，未來可加入更多 App。">
+  <meta property="og:title" content="GymSuite — 陳昱任 Ruby Chen">
+  <meta property="og:description" content="GymSuite：整合運動紀錄與表現分析的 App 套件。GymReco 記錄、GymStats 分析，共享同一份資料，未來可加入更多 App。">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8590c'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ER%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261204a">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">陳昱任<span>Ruby Chen</span></a>
+    <nav class="nav" aria-label="主選單">
+      <a href="/#work">作品</a>
+      <a href="/work/gymsuite/" aria-current="page">GymSuite</a>
+      <a href="/about/">關於</a>
+    </nav>
+  </div>
+</header>
+
+
+<main>
+  <section class="page-head wrap">
+    <p class="eyebrow">Software · 已上線</p>
+    <div class="title-row">
+      <span class="app-icon app-icon--xl" data-img="/assets/images/gymsuite/icon-gymsuite.png" aria-hidden="true">S</span>
+      <h1>GymSuite</h1>
+    </div>
+    <p class="lead">整合運動紀錄與表現分析的 App 套件：在 GymReco 記錄訓練，在 GymStats 回顧成果。所有 App 共用同一份資料，不必匯出匯入，也能隨時再加入新的 App。</p>
+    <p><span class="tag">產品設計</span><span class="tag">資料結構</span><span class="tag">系統整合</span><span class="tag">PWA</span><span class="tag">Offline First</span></p>
+  </section>
+
+  <section class="section wrap">
+    <div class="two-col">
+      <div class="prose reveal">
+        <p class="eyebrow">01 問題</p>
+        <h2>記錄與分析，不該是兩件事</h2>
+        <p>健身紀錄 App 最常見的痛點是重複輸入：每一組都要重填動作、重量、次數；訓練的地方又常常沒有訊號。更麻煩的是，記錄和分析通常分散在不同工具，要靠匯出匯入才能接起來，久了就沒人想做。</p>
+      </div>
+      <div class="prose reveal">
+        <p class="eyebrow">02 設計回應</p>
+        <h2>一個套件，一份資料</h2>
+        <ul class="facts">
+          <li><strong>記錄不打斷訓練</strong>常做的動作與上次的重量直接帶出，只需要修改有變的地方。</li>
+          <li><strong>Offline First</strong>所有紀錄先存在裝置上，沒網路也完整可用。</li>
+          <li><strong>共享資料</strong>套件內的 App 共用同一份訓練紀錄，記錄完立刻能分析。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">03 系統關係</p>
+    <h2>套件結構：App 可以增加，資料只有一份</h2>
+    <p class="lead">GymSuite 是外殼，GymReco、GymStats 是裝在裡面的 App。之後新增的 App 也會放進同一個外殼，直接使用已經存在的資料。</p>
+    <svg class="diagram reveal" viewBox="0 0 760 300" role="img" aria-label="GymSuite 外殼內有 GymReco、GymStats 與未來的 App，下方是共享的 localStorage 資料層；GymReco 的訓練紀錄流向 GymStats">
+      <rect class="box box--suite" x="10" y="10" width="740" height="280" rx="18"/>
+      <text x="30" y="38">GymSuite（整合外殼）</text>
+      <rect class="box" x="40" y="66" width="200" height="110" rx="14"/>
+      <text x="140" y="116" text-anchor="middle" font-weight="700">GymReco</text>
+      <text class="small" x="140" y="140" text-anchor="middle">記錄訓練</text>
+      <rect class="box" x="280" y="66" width="200" height="110" rx="14"/>
+      <text x="380" y="116" text-anchor="middle" font-weight="700">GymStats</text>
+      <text class="small" x="380" y="140" text-anchor="middle">分析與回顧</text>
+      <rect class="box box--future" x="520" y="66" width="200" height="110" rx="14"/>
+      <text x="620" y="116" text-anchor="middle" font-weight="700">未來的 App</text>
+      <text class="small" x="620" y="140" text-anchor="middle">同樣使用共享資料</text>
+      <line class="arrow" x1="246" y1="121" x2="268" y2="121"/>
+      <polygon class="arrow-head" points="276,121 264,114 264,128"/>
+      <line class="link" x1="140" y1="176" x2="140" y2="212"/>
+      <line class="link" x1="380" y1="176" x2="380" y2="212"/>
+      <line class="link link--dash" x1="620" y1="176" x2="620" y2="212"/>
+      <rect class="box box--store" x="40" y="212" width="680" height="52" rx="12"/>
+      <text x="380" y="243" text-anchor="middle" font-weight="700">共享資料（localStorage）：同一份訓練紀錄</text>
+    </svg>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">04 套件裡的 App</p>
+    <h2>目前的兩個 App</h2>
+    <div class="todo" style="margin-bottom:20px">草稿：以下文字整理自 README，之後由 Jerry 修改。</div>
+    <div class="app-cards">
+      <article class="app-card reveal">
+        <span class="app-icon app-icon--lg" data-img="/assets/images/gymsuite/icon-gymreco.png" aria-hidden="true">R</span>
+        <div>
+          <h3>GymReco</h3>
+          <p class="muted">輕量、簡約、以文字記錄為核心的健身日記。</p>
+          <ul class="facts">
+            <li><strong>訓練動作庫</strong>記錄重量、組數、次數與當次感受；每個動作可保存長期筆記。</li>
+            <li><strong>月曆與規律</strong>以顏色標示訓練類型，也能設定每週／每月目標。</li>
+            <li><strong>為 AI 分析設計的匯出</strong>一鍵複製單日訓練，或匯出長期紀錄為結構化 Markdown。</li>
+          </ul>
+        </div>
+      </article>
+      <article class="app-card reveal">
+        <span class="app-icon app-icon--lg" data-img="/assets/images/gymsuite/icon-gymstats.png" aria-hidden="true">S</span>
+        <div>
+          <h3>GymStats</h3>
+          <p class="muted">GymReco 的夥伴 App，把訓練紀錄整理成圖表與成就。</p>
+          <ul class="facts">
+            <li><strong>圖表與成就</strong>讀取 GymReco 的訓練紀錄，整理成圖表與獎章。</li>
+            <li><strong>在套件內即時讀取</strong>在 GymSuite 裡不必匯入備份；單獨使用時可匯入 GymReco 匯出的 JSON。</li>
+            <li><strong>資料留在裝置上</strong>沒有雲端資料庫，也沒有伺服器端的訓練紀錄。</li>
+          </ul>
+        </div>
+      </article>
+      <article class="app-card app-card--future reveal">
+        <span class="app-icon app-icon--lg app-icon--empty" aria-hidden="true">＋</span>
+        <div>
+          <h3>更多 App</h3>
+          <p class="muted">GymSuite 預留了擴充空間：新的 App 會用 Git submodules 加進套件，各自獨立維護，並使用同一份資料。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">05 設計過程</p>
+    <h2>草圖與成品</h2>
+    <p class="lead">介面、資料結構都是先在紙或 iPad 上畫過才開始寫。左邊是草圖，右邊是上線後的畫面。</p>
+
+    <!-- 每一組對照：左草圖、右成品。圖片放進 assets/images/gymsuite/ 並用指定檔名，頁面會自動顯示（見 assets/images/README.md）。 -->
+    <div class="compare">
+      <figure class="compare__item reveal">
+        <div class="ph ph--tall" data-img="/assets/images/gymsuite/sketch-gymreco.webp" data-alt="GymReco 介面草圖">GymReco 介面草圖</div>
+        <figcaption><span class="compare__label">Sketch</span>訓練紀錄畫面的草圖：說明我當時想解決的問題。</figcaption>
+      </figure>
+      <figure class="compare__item reveal">
+        <div class="ph ph--tall" data-img="/assets/images/gymsuite/result-gymreco.webp" data-alt="GymReco 成品截圖">GymReco 成品截圖</div>
+        <figcaption><span class="compare__label">Result</span>上線後的畫面：哪些地方保留、哪些地方改了，以及為什麼。</figcaption>
+      </figure>
+      <figure class="compare__item reveal">
+        <div class="ph ph--tall" data-img="/assets/images/gymsuite/sketch-gymstats.webp" data-alt="GymStats 介面草圖">GymStats 介面草圖</div>
+        <figcaption><span class="compare__label">Sketch</span>分析頁的草圖。</figcaption>
+      </figure>
+      <figure class="compare__item reveal">
+        <div class="ph ph--tall" data-img="/assets/images/gymsuite/result-gymstats.webp" data-alt="GymStats 成品截圖">GymStats 成品截圖</div>
+        <figcaption><span class="compare__label">Result</span>上線後的畫面。</figcaption>
+      </figure>
+    </div>
+    <p class="todo" style="margin-top:20px">待補：Jerry 的 UI 草圖與成品截圖。要加更多組，複製上面兩個 &lt;figure class="compare__item"&gt; 即可。</p>
+  </section>
+
+  <section class="section section--soft" id="demo">
+    <div class="wrap">
+      <p class="eyebrow">06 Demo</p>
+      <h2>直接試試看</h2>
+      <p class="lead">預設是整合版 GymSuite：在 GymReco 記錄、到 GymStats 看分析；也可以切換看兩個獨立版本。</p>
+
+      <!-- 每個按鈕的 data-src 直接指向 App 自己的 GitHub Pages 線上版（同網域的子路徑）。
+           App 或 GymSuite 更新、重新部署後，這裡自動顯示最新版，不需要回來改作品集。 -->
+      <div class="demo" data-demo style="margin-top:32px">
+        <div class="phone">
+          <div class="phone__screen">
+            <div class="phone__empty"></div>
+          </div>
+        </div>
+        <div>
+          <div class="demo-tabs" role="group" aria-label="切換 demo">
+            <button type="button" data-src="/gymsuite/" aria-pressed="true">GymSuite</button>
+            <button type="button" data-src="/gymreco/?embed=1" data-open="/gymreco/" aria-pressed="false">GymReco</button>
+            <button type="button" data-src="/gymstats/" aria-pressed="false">GymStats</button>
+          </div>
+          <p class="muted">這是 App 的線上版本，內容會隨更新自動同步。GymReco 預設顯示範例資料；你在這裡輸入的內容只會存在你自己的瀏覽器，不會上傳。</p>
+          <p class="muted">GymStats 單獨開啟時需要匯入備份才有資料；直接看 GymSuite 版，就能看到 GymReco 的記錄即時變成圖表。</p>
+          <div class="btn-row"><a class="btn" data-demo-open href="#" aria-disabled="true" target="_blank" rel="noopener">開啟完整版 ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="two-col">
+      <div class="prose">
+        <p class="eyebrow">07 迭代紀錄</p>
+        <h2>上線之後</h2>
+        <div class="todo">待補：上線後依使用回饋改了什麼（若有），例如日期＋一句話＋對應畫面。</div>
+      </div>
+      <div class="prose">
+        <p class="eyebrow">08 關於這個專案</p>
+        <h2>獨立專案</h2>
+        <p>GymSuite、GymReco、GymStats 是獨立於這個作品集網站的專案，原始碼公開在 GitHub，各自採用自己的授權：GymSuite 外殼與 GymReco 採 MIT，GymStats 程式碼採 GPL-3.0-or-later、圖像素材採 CC BY-NC 4.0；與本站的作品內容授權不同。</p>
+        <div class="btn-row">
+          <a class="btn" href="https://github.com/RubyChenHaii/gymsuite">GymSuite ↗</a>
+          <a class="btn" href="https://github.com/RubyChenHaii/gymreco">GymReco ↗</a>
+          <a class="btn" href="https://github.com/RubyChenHaii/gymstats">GymStats ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 陳昱任 Ruby Chen</p>
+    <p>作品內容 <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant">CC BY-NC-ND 4.0</a>・網站程式碼 <a href="https://polyformproject.org/licenses/strict/1.0.0">PolyForm Strict 1.0.0</a>・Gym 系列 App 為獨立專案，各自採用自己的授權</p>
+  </div>
+</footer>
+<script src="/assets/js/main.js?v=20261204a" type="module"></script>
+</body>
+</html>

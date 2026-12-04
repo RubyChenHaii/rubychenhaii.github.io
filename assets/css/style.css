@@ -146,6 +146,9 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
   color: var(--text-soft); font-size: 13px; line-height: 1.5;
 }
 .ph--square { aspect-ratio: 1; }
+/* 圖片槽：有 data-img 的 .ph，檔案存在時 main.js 會換成圖片（見 assets/images/README.md） */
+.ph.has-img { display: block; padding: 0; background: none; }
+.ph__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ph--tall { aspect-ratio: 9 / 16; }
 
 /* 待補內容提示（只有 Jerry 看得懂的標記，上線前要清掉） */
@@ -183,6 +186,32 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
 .diagram .small { font-size: 12.5px; fill: var(--text-soft); }
 .diagram .arrow { stroke: var(--accent); stroke-width: 2; fill: none; }
 .diagram .arrow-head { fill: var(--accent); }
+.diagram .box--future { stroke-dasharray: 6 5; stroke: var(--text-soft); }
+.diagram .box--store { fill: var(--accent-soft); stroke: var(--accent); }
+.diagram .link { stroke: var(--text); stroke-width: 1.5; }
+.diagram .link--dash { stroke: var(--text-soft); stroke-dasharray: 4 4; }
+
+/* App 圖示：圓角裁切（iOS 風格約 22.5%）；圖片槽沒檔案時顯示首字色塊 */
+.app-icon {
+  flex: none; display: grid; place-items: center; overflow: hidden;
+  width: 64px; height: 64px; border-radius: 22.5%;
+  background: var(--accent-soft); color: var(--accent);
+  font-family: var(--font-en); font-weight: 700; font-size: 26px;
+}
+.app-icon--lg { width: 72px; height: 72px; }
+.app-icon--xl { width: 104px; height: 104px; font-size: 40px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.app-icon--empty { background: transparent; border: 1.5px dashed var(--text-soft); color: var(--text-soft); }
+.app-icon .ph__img { width: 100%; height: 100%; object-fit: cover; }
+.title-row { display: flex; align-items: center; gap: 20px; margin-bottom: 1rem; }
+.title-row h1 { margin: 0; }
+
+/* GymSuite 頁：套件裡的 App 卡片 */
+.app-cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .app-cards { grid-template-columns: 1fr 1fr; } .app-card--future { grid-column: 1 / -1; } }
+.app-card { display: flex; gap: 18px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg); }
+.app-card h3 { margin-bottom: .2em; }
+.app-card .facts { margin-top: 14px; font-size: 15px; }
+.app-card--future { border-style: dashed; align-items: center; }
 
 /* ---------- 8. 草圖對照成品 ---------- */
 .compare { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 28px; }
