@@ -272,3 +272,13 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
 .roadmap li { border-left: 3px solid var(--line); padding-left: 14px; }
 .roadmap li strong { display: block; }
 .roadmap li.is-now { border-left-color: var(--accent); }
+
+/* ---------- GymSuite 頁：GymStats 亮點 ---------- */
+.shots { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; margin-top: 28px; }
+@media (min-width: 1000px) { .shots { grid-template-columns: repeat(5, 1fr); } }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.shot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.shot figcaption strong { display: block; color: var(--text); font-size: 15px; }
+.medal-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.medal-row img { image-rendering: pixelated; }

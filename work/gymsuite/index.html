@@ -103,11 +103,12 @@
         <span class="app-icon app-icon--lg" data-img="/assets/images/gymsuite/icon-gymstats.png" aria-hidden="true">S</span>
         <div>
           <h3>GymStats</h3>
-          <p class="muted">GymReco 的夥伴 App，把訓練紀錄整理成圖表與成就。</p>
+          <p class="muted">GymReco 的夥伴 App，把訓練紀錄整理成會說話的圖表、目標與成就。v1 已完成。</p>
           <ul class="facts">
-            <li><strong>圖表與成就</strong>讀取 GymReco 的訓練紀錄，整理成圖表與獎章。</li>
-            <li><strong>在套件內即時讀取</strong>在 GymSuite 裡不必匯入備份；單獨使用時可匯入 GymReco 匯出的 JSON。</li>
-            <li><strong>資料留在裝置上</strong>沒有雲端資料庫，也沒有伺服器端的訓練紀錄。</li>
+            <li><strong>讀得懂你訓練的短句</strong>從最近的訓練挑出趨勢，每天輪換一句；用語隨事情多久以前調整，部分附重點數字或迷你圖。</li>
+            <li><strong>貼合動作的圖表與理想區間</strong>負重用堆疊長條加折線，跑步看距離或配速；達到目標的長條戴上皇冠。</li>
+            <li><strong>成就與專屬首頁</strong>四個稀有度的像素風成就，加上可自由排列的 Tile 首頁。</li>
+            <li><strong>隱私優先</strong>沒有帳號與後端，資料留在裝置上；PWA、可離線、深淺色跟隨系統、中英雙語。在套件內即時唯讀讀取 GymReco，單獨使用則匯入 JSON。</li>
           </ul>
         </div>
       </article>
@@ -122,7 +123,42 @@
   </section>
 
   <section class="section wrap">
-    <p class="eyebrow">05 設計過程</p>
+    <p class="eyebrow">05 GymStats v1</p>
+    <h2>GymStats 的設計重點</h2>
+    <p class="lead">訓練紀錄本身只是一堆數字。GymStats 要回答的是：我有沒有進步？今天值得開心什麼？</p>
+    <div class="shots">
+      <figure class="shot reveal">
+        <img src="/assets/images/gymstats/home.webp" alt="GymStats 首頁截圖" loading="lazy" width="540" height="1174">
+        <figcaption><strong>專屬首頁</strong>首頁是自由排列的 Tile：長按拖曳、調整大小或新增；日期格用本月運動的顏色畫出漸層。</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="/assets/images/gymstats/stats.webp" alt="GymStats 統計頁：臥推每組 reps 長條圖與理想區間皇冠" loading="lazy" width="540" height="1170">
+        <figcaption><strong>貼合動作的圖表</strong>每組 reps 用堆疊長條呈現；設定理想區間後，達標的長條會戴上皇冠（圖為作者九個月的真實訓練資料）。</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="/assets/images/gymstats/stats-line.webp" alt="GymStats 統計頁：背下拉總 reps 折線圖與理想區間色帶" loading="lazy" width="540" height="1170">
+        <figcaption><strong>總量與理想區間</strong>切到「總計」，依重量分線；色帶標出目標範圍，一眼看出哪幾天落在區間內。</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="/assets/images/gymstats/medals.webp" alt="GymStats 成就頁截圖" loading="lazy" width="540" height="1174">
+        <figcaption><strong>成就（Medals）</strong>由規則驅動，從每週規律訓練到累計跑完一個馬拉松距離；每次取得依稀有度噴出不同的彩花。</figcaption>
+      </figure>
+      <figure class="shot reveal">
+        <img src="/assets/images/gymstats/day.webp" alt="GymStats 單日頁截圖" loading="lazy" width="540" height="1174">
+        <figcaption><strong>一眼看完歷史</strong>日曆標出運動日，年到月的清單往下找，每一天都有自己的單日頁。</figcaption>
+      </figure>
+    </div>
+    <div class="medal-row reveal" aria-label="四個稀有度的成就圖示">
+      <img src="/assets/images/gymstats/medal-bronze.png" alt="Bronze" width="64" height="64">
+      <img src="/assets/images/gymstats/medal-silver.png" alt="Silver" width="64" height="64">
+      <img src="/assets/images/gymstats/medal-gold.png" alt="Gold" width="64" height="64">
+      <img src="/assets/images/gymstats/medal-platinum.png" alt="Platinum" width="64" height="64">
+      <span class="muted">Bronze · Silver · Gold · Platinum</span>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">06 設計過程</p>
     <h2>草圖與成品</h2>
     <p class="lead">介面、資料結構都是先在紙或 iPad 上畫過才開始寫。左邊是草圖，右邊是上線後的畫面。</p>
 
@@ -150,7 +186,7 @@
 
   <section class="section section--soft" id="demo">
     <div class="wrap">
-      <p class="eyebrow">06 Demo</p>
+      <p class="eyebrow">07 Demo</p>
       <h2>直接試試看</h2>
       <p class="lead">預設是整合版 GymSuite：在 GymReco 記錄、到 GymStats 看分析；也可以切換看兩個獨立版本。</p>
 
@@ -179,12 +215,18 @@
   <section class="section wrap">
     <div class="two-col">
       <div class="prose">
-        <p class="eyebrow">07 迭代紀錄</p>
-        <h2>上線之後</h2>
-        <div class="todo">待補：上線後依使用回饋改了什麼（若有），例如日期＋一句話＋對應畫面。</div>
+        <p class="eyebrow">08 迭代紀錄</p>
+        <h2>GymStats v1 的迭代</h2>
+        <ul class="facts">
+          <li><strong>洞察短句</strong>從單純的數字圖表，加上每天輪換的一句話，讓人不用自己解讀曲線。</li>
+          <li><strong>理想區間</strong>讓使用者替實際做過的重量設目標，達標的長條戴上皇冠。</li>
+          <li><strong>成就系統</strong>用規則驅動並分四個稀有度；第一次匯入時，整份歷史成就一次重播。</li>
+          <li><strong>自訂首頁</strong>首頁改為可拖曳、縮放的 Tile，每個人最在意的資訊不同。</li>
+        </ul>
+        <div class="todo" style="margin-top:16px">待補：Jerry 補上每筆的日期，以及當時的使用回饋。</div>
       </div>
       <div class="prose">
-        <p class="eyebrow">08 關於這個專案</p>
+        <p class="eyebrow">09 關於這個專案</p>
         <h2>獨立專案</h2>
         <p>GymSuite、GymReco、GymStats 是獨立於這個作品集網站的專案，原始碼公開在 GitHub，各自採用自己的授權：GymSuite 外殼與 GymReco 採 MIT，GymStats 程式碼採 GPL-3.0-or-later、圖像素材採 CC BY-NC 4.0；與本站的作品內容授權不同。</p>
         <div class="btn-row">
