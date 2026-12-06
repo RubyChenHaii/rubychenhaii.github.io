@@ -160,28 +160,53 @@
   <section class="section wrap">
     <p class="eyebrow">06 設計過程</p>
     <h2>草圖與成品</h2>
-    <p class="lead">介面、資料結構都是先在紙或 iPad 上畫過才開始寫。左邊是草圖，右邊是上線後的畫面。</p>
-
-    <!-- 每一組對照：左草圖、右成品。圖片放進 assets/images/gymsuite/ 並用指定檔名，頁面會自動顯示（見 assets/images/README.md）。 -->
-    <div class="compare">
-      <figure class="compare__item reveal">
-        <div class="ph ph--tall" data-img="/assets/images/gymsuite/sketch-gymreco.webp" data-alt="GymReco 介面草圖">GymReco 介面草圖</div>
-        <figcaption><span class="compare__label">Sketch</span>訓練紀錄畫面的草圖：說明我當時想解決的問題。</figcaption>
-      </figure>
-      <figure class="compare__item reveal">
-        <div class="ph ph--tall" data-img="/assets/images/gymsuite/result-gymreco.webp" data-alt="GymReco 成品截圖">GymReco 成品截圖</div>
-        <figcaption><span class="compare__label">Result</span>上線後的畫面：哪些地方保留、哪些地方改了，以及為什麼。</figcaption>
-      </figure>
-      <figure class="compare__item reveal">
-        <div class="ph ph--tall" data-img="/assets/images/gymsuite/sketch-gymstats.webp" data-alt="GymStats 介面草圖">GymStats 介面草圖</div>
-        <figcaption><span class="compare__label">Sketch</span>分析頁的草圖。</figcaption>
-      </figure>
-      <figure class="compare__item reveal">
-        <div class="ph ph--tall" data-img="/assets/images/gymsuite/result-gymstats.webp" data-alt="GymStats 成品截圖">GymStats 成品截圖</div>
-        <figcaption><span class="compare__label">Result</span>上線後的畫面。</figcaption>
-      </figure>
+    <p class="lead">GymStats 的每個畫面都先在草圖階段想清楚版面與資訊順序。左邊是草圖，右邊是上線後的畫面。</p>
+    <div class="pairs">
+      <h3 class="pair-title reveal">首頁</h3>
+      <div class="pair reveal">
+        <figure>
+          <img src="/assets/images/gymstats/sketch-home.webp" alt="GymStats 首頁草圖" loading="lazy" width="800" height="1739">
+          <figcaption><span class="compare__label">Sketch</span>首頁不該只是選單。我想用可自由排列的格子，讓日期、重點動作的趨勢和一句話同時出現。</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/gymstats/result-home.webp" alt="GymStats 首頁成品" loading="lazy" width="800" height="1738">
+          <figcaption><span class="compare__label">Result</span>保留格子與日期漸層的概念；固定文字改成由資料推算的洞察（例如「+44%」），並多了「3 天前」的最近訓練格與依動作配色的圖表格。</figcaption>
+        </figure>
+      </div>
+      <h3 class="pair-title reveal">統計</h3>
+      <div class="pair reveal">
+        <figure>
+          <img src="/assets/images/gymstats/sketch-stats.webp" alt="GymStats 統計頁草圖" loading="lazy" width="800" height="1739">
+          <figcaption><span class="compare__label">Sketch</span>想在同一張圖看到總量變化和目標範圍，所以用折線加上色帶，並依重量分線。</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/gymstats/result-stats.webp" alt="GymStats 統計頁成品" loading="lazy" width="800" height="1738">
+          <figcaption><span class="compare__label">Result</span>加入「每組／總計」切換與可左右滑動的日期軸，配色改為深色版本，下方補上「最近一次」格。</figcaption>
+        </figure>
+      </div>
+      <h3 class="pair-title reveal">單日</h3>
+      <div class="pair reveal">
+        <figure>
+          <img src="/assets/images/gymstats/sketch-day.webp" alt="GymStats 單日頁草圖" loading="lazy" width="800" height="1739">
+          <figcaption><span class="compare__label">Sketch</span>一天做了幾個動作，就放在同一張圖裡比較，用圓點標示理想區間，再用一句話總結。</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/gymstats/result-day.webp" alt="GymStats 單日頁成品" loading="lazy" width="800" height="1738">
+          <figcaption><span class="compare__label">Result</span>保留這個結構；洞察句改為站在那一天往回看（「到這天為止」），理想區間格列出每個動作的目標，達標的長條戴上皇冠。</figcaption>
+        </figure>
+      </div>
+      <h3 class="pair-title reveal">成就</h3>
+      <div class="pair reveal">
+        <figure>
+          <img src="/assets/images/gymstats/sketch-medals.webp" alt="GymStats 成就頁草圖" loading="lazy" width="800" height="1739">
+          <figcaption><span class="compare__label">Sketch</span>先決定清單的骨架：圖示在左、名稱與規則在右，依稀有度排序。圖示內容當時還是空白。</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/gymstats/result-medals.webp" alt="GymStats 成就頁成品" loading="lazy" width="800" height="1738">
+          <figcaption><span class="compare__label">Result</span>補上像素風圖示、每個成就的取得條件與次數（×N），並加上排序與篩選。</figcaption>
+        </figure>
+      </div>
     </div>
-    <p class="todo" style="margin-top:20px">待補：Jerry 的 UI 草圖與成品截圖。要加更多組，複製上面兩個 &lt;figure class="compare__item"&gt; 即可。</p>
   </section>
 
   <section class="section section--soft" id="demo">

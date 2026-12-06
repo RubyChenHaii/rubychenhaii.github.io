@@ -282,3 +282,12 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
 .shot figcaption strong { display: block; color: var(--text); font-size: 15px; }
 .medal-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .medal-row img { image-rendering: pixelated; }
+
+/* ---------- GymSuite 頁：草圖／成品並排（手機上下排） ---------- */
+.pairs { margin-top: 28px; }
+.pair-title { margin: 36px 0 12px; }
+.pair { display: grid; gap: 20px; grid-template-columns: 1fr; max-width: 340px; margin: 0 auto 8px; }
+@media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; max-width: 760px; gap: 28px; align-items: start; } }
+.pair figure { margin: 0; }
+.pair img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.pair figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
