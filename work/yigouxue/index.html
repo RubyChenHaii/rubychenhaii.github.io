@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261204a">
+  <link rel="stylesheet" href="/assets/css/booklet.css">
 </head>
 <body>
 <header class="site-header">
@@ -80,12 +81,15 @@
   <section class="section wrap">
     <p class="eyebrow">05 敘事讀本</p>
     <h2>把作品連回理念</h2>
-    <div class="cards">
-      <figure class="card"><div class="ph ph--tall" data-img="/assets/images/yigouxue/booklet-01.webp" data-alt="讀本內頁 1">讀本內頁 1</div></figure>
-      <figure class="card"><div class="ph ph--tall" data-img="/assets/images/yigouxue/booklet-02.webp" data-alt="讀本內頁 2">讀本內頁 2</div></figure>
+    <p class="lead">共 36 頁，可用按鈕、鍵盤左右鍵或手機滑動翻頁。圖文由我獨立編排。</p>
+    <div class="flip" id="flip" aria-label="衣構學讀本翻頁預覽">
+      <button class="flip__nav" id="flip-prev" aria-label="上一頁">‹</button>
+      <div class="flip__stage" id="flip-stage" tabindex="0"></div>
+      <button class="flip__nav" id="flip-next" aria-label="下一頁">›</button>
     </div>
-    <div class="btn-row"><a class="btn" href="#" aria-disabled="true">下載完整讀本 PDF（準備中）</a></div>
-    <p class="todo" style="margin-top:20px">待補：由 PDF 轉出的內頁圖片（翻頁預覽）與 PDF 檔。</p>
+    <p class="flip__count" id="flip-count" aria-live="polite"></p>
+    <noscript><p>此預覽需要開啟 JavaScript。</p></noscript>
+    <p class="note">讀本由陳昱任獨立編排，內含素材皆由本人處理。為避免檔案過大，網站僅提供預覽，不提供原始檔下載。</p>
   </section>
 
   <section class="section wrap">
@@ -106,5 +110,6 @@
   </div>
 </footer>
 <script src="/assets/js/main.js?v=20261204a" type="module"></script>
+<script src="/assets/js/booklet.js" defer></script>
 </body>
 </html>

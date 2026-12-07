@@ -67,7 +67,7 @@
 | `plan-3d.webp` | Blender 展場 3D 圖 | 16:10 |
 | `built-photo.webp` | 展場實景照片 | 16:10 |
 | `structure.webp` | 結構分解圖 | 16:10 |
-| `booklet-01.webp`、`booklet-02.webp` … | 讀本內頁（由 PDF 轉出） | 3:4 |
+| `booklet/01.webp` … `36.webp` | 讀本翻頁預覽（由 PDF 轉出，寬 900px） | A5 直式 |
 | `photo-01.webp`、`photo-02.webp` … | 作品與展場照片（最多 10 張） | 1:1 |
 
 ### `about/`：關於頁
