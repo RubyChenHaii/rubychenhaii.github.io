@@ -1,0 +1,9 @@
+.flip { display: flex; align-items: center; gap: 8px; margin-top: 24px; }
+.flip__stage { flex: 1; display: flex; justify-content: center; gap: 2px; background: #f3f3f1; border: 1px solid var(--line); border-radius: 8px; padding: 16px; touch-action: pan-y; min-height: 200px; }
+.flip__stage img { display: block; width: auto; max-width: 100%; height: auto; max-height: 78vh; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.12); min-width: 0; flex: 0 1 auto; }
+.flip__nav { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+.flip__nav:hover:not(:disabled) { background: var(--text); color: #fff; }
+.flip__nav:disabled { opacity: .3; cursor: default; }
+.flip__count { text-align: center; font-size: 14px; color: var(--text-soft); margin-top: 12px; }
+.section .note { font-size: 14px; color: var(--text-soft); margin-top: 8px; }
+@media (max-width: 640px) { .flip__nav { width: 36px; height: 36px; } .flip__stage { padding: 8px; } }
