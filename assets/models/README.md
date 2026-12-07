@@ -12,9 +12,8 @@
 
 | 檔名 | 用在哪裡 | 狀態 |
 | --- | --- | --- |
-| `priorities-focus.glb` | Priorities Focus 頁的可拖曳 3D 標註 | 待提供 |
+| `priorities-focus.glb` | Priorities Focus 頁的可拖曳 3D 標註 | 草模（FreeCAD 匯出，已轉 GLB） |
 | `yigouxue-venue.glb` | 衣構學頁的展場 3D 圖（可選，之後可換成可拖曳的 3D） | 可選 |
-| `placeholder.glb` | 目前頁面使用的佔位模型 | 正式模型就位後可刪除 |
 
 ## 換上正式模型
 
