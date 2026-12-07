@@ -4,14 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Priorities — 陳昱任 Ruby Chen</title>
-  <meta name="description" content="Priorities：把一天要做的事整理成可依序執行的優先順序。介面與流程。（進行中）">
+  <meta name="description" content="Priorities：把一天要做的事整理成可依序執行的優先順序，以及它的實體延伸 Priorities Focus。（進行中）">
   <meta property="og:title" content="Priorities — 陳昱任 Ruby Chen">
-  <meta property="og:description" content="Priorities：把一天要做的事整理成可依序執行的優先順序。介面與流程。（進行中）">
+  <meta property="og:description" content="Priorities：把一天要做的事整理成可依序執行的優先順序，以及它的實體延伸 Priorities Focus。（進行中）">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23e8590c'/%3E%3Ctext x='16' y='22' font-size='17' font-weight='700' text-anchor='middle' fill='white' font-family='sans-serif'%3ER%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="/assets/css/style.css?v=20261204a">
+  <link rel="stylesheet" href="/assets/css/annotated-model.css">
 </head>
 <body>
 <header class="site-header">
@@ -28,10 +29,10 @@
 
 <main>
   <section class="page-head wrap">
-    <p class="eyebrow">Software · 進行中</p>
+    <p class="eyebrow">Software + Physical Product · 進行中</p>
     <h1>Priorities</h1>
-    <p class="lead">把一天要做的事，整理成可以依序執行的優先順序。目前尚未上線，這裡先展示設計概念、架構與介面草稿。</p>
-    <p><span class="tag">問題定義</span><span class="tag">系統設計</span><span class="tag">介面</span></p>
+    <p class="lead">把一天要做的事，整理成可以依序執行的優先順序。目前尚未上線，這裡先展示設計概念、架構與介面草稿，並在最後介紹它的實體延伸 Priorities Focus。</p>
+    <p><span class="tag">問題定義</span><span class="tag">系統設計</span><span class="tag">介面</span><a class="tag" href="#focus">實體延伸 Focus</a></p>
   </section>
 
   <section class="section wrap">
@@ -94,6 +95,17 @@
           <p>MVP 先支援 macOS 與 Windows，並預留 iOS、Android 的相容架構；目標是支援雲端同步與跨裝置更新。</p>
         </div>
       </div>
+      <div class="two-col" style="margin-top:40px">
+        <div class="prose">
+          <h3>產品樣貌</h3>
+          <p>現代化的介面，把<strong>風險排序、任務系統、甘特圖與行事曆</strong>放在同一個畫面：時間軸的直觀程度參考 GanttProject，日程的操作手感參考 Apple 行事曆。</p>
+          <p>未來規劃以外掛（plugin）形式，接入 Marktext、Logseq、Obsidian 等開源筆記軟體。</p>
+        </div>
+        <div class="prose">
+          <h3>計時器與護眼提示</h3>
+          <p>計時器以圓形按鈕為中心，支援番茄鐘、每日有效工作時間切分與休息間隔規劃（例如工作 30 分鐘、休息 10 分鐘）。休息時會隨機輪播護眼小提示，例如「每看螢幕 20 分鐘，看向 6 公尺外休息 20 秒」。</p>
+        </div>
+      </div>
       <ul class="roadmap">
         <li class="is-now"><strong>MVP（進行中）</strong>新增任務、風險排序、今日任務、有效工作時間、計時器。</li>
         <li><strong>v1.5</strong>子任務、基礎介面、行事曆、進度環形圖。</li>
@@ -116,6 +128,8 @@
       <ul>
         <li>身為學生，我希望輸入作業截止日期，系統能提醒我何時該開始做。</li>
         <li>身為拖延症患者，我希望系統直接告訴我下一步，不用花心思決定。</li>
+        <li>身為研究生，我希望把論文拆成小任務，這樣能逐步完成。</li>
+        <li>身為工作繁雜的上班族，我希望輸入公司或健身房的營業時間，這樣能記住何時該到哪裡、何時該離開。</li>
         <li>身為忙碌的社會人，我希望能快速記下洗衣服、回家拿東西這類瑣事，不消耗太多心力。</li>
       </ul>
     </div>
@@ -166,11 +180,97 @@
     </div>
   </section>
 
+  <section class="section section--soft" id="focus">
+    <div class="wrap">
+      <p class="eyebrow">07 實體延伸 · Physical Product</p>
+      <h2>Priorities Focus：把進度放在桌上</h2>
+      <p class="lead">不必打開手機，也能看見今天任務的進度。Priorities 負責整理與決定，Focus 把結果擺在桌上，讓人看一眼就知道現在該做什麼。</p>
+      <p><span class="tag">產品設計</span><span class="tag">人因</span><span class="tag">互動邏輯</span><span class="tag tag--status">初步構想，待驗證</span></p>
+      <div class="two-col" style="margin-top:32px">
+        <div class="prose reveal">
+          <h3>為什麼要做實體版</h3>
+          <p>Priorities App 幫我整理每天的優先順序，但每次要確認進度，都得先拿起手機，然後被通知和其他 App 拉走。螢幕時間因此變長，專注被打斷。</p>
+          <p>Focus 想回答的問題是：如果進度本身就擺在桌上，需要時看一眼就夠，是不是就不必打開手機？</p>
+        </div>
+        <div class="prose reveal">
+          <h3>使用者與情境</h3>
+          <ul class="facts">
+            <li><strong>書桌</strong>工作中瞄一眼，確認現在該做什麼。</li>
+            <li><strong>床頭</strong>睡前看今天完成了多少，也可當作鬧鐘。</li>
+            <li><strong>工作室</strong>雙手忙碌時，不需要碰手機就能切換任務。</li>
+          </ul>
+          <div class="todo">待補：使用者訪談或觀察的實際內容。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section wrap">
-    <div class="prose">
-      <p class="eyebrow">07 和 Priorities Focus 的關係</p>
-      <h2>同一個系統的兩種觸點</h2>
-      <p>Priorities 負責整理與決定；<a href="/work/priorities-focus/">Priorities Focus</a> 把結果放在桌上，讓人看一眼就知道現在該做什麼。</p>
+    <p class="eyebrow">造型</p>
+    <h2>從形體草稿到 3D 草模</h2>
+    <annotated-model src="/assets/models/priorities-focus.glb" alt="Priorities Focus 的 3D 草模，可拖曳旋轉" auto-rotate camera-orbit="28deg 80deg auto">
+      <annotation position="0.055m 0m -0.0126m" normal="0 0 1" side="right" title="實體旋鈕">轉動來切換任務。</annotation>
+      <annotation position="0m 0.102m -0.015m" normal="0 0 1" side="left" title="頂部按鈕">按鈕數量刻意壓低，只保留最常用的一個。</annotation>
+      <annotation position="0m -0.0245m 0.001m" normal="0 0 1" side="left" title="電子紙顯示面">在不同光線下都清楚的任務與進度。</annotation>
+    </annotated-model>
+    <p class="muted" style="margin-top:20px">3D 草模，持續迭代中，造型與細節尚未定案。可以拖曳旋轉。</p>
+    <div class="compare" style="margin-top:32px;align-items:start">
+      <figure class="compare__item reveal">
+        <img src="/assets/images/priorities-focus/form-sketch.webp" loading="lazy" style="width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff" alt="Priorities Focus 形體草稿：弧頂機身、圓形錶面、側邊旋鈕">
+        <figcaption><span class="compare__label">Sketch</span>形體草稿：弧頂的機身、圓形錶面、側邊的旋鈕與下方的顯示區。</figcaption>
+      </figure>
+      <div class="prose reveal">
+        <h3>為什麼是這個形狀</h3>
+        <p>弧頂讓機身像一個能握在手裡的小物件，而不是一塊螢幕；圓形錶面對應時間與進度；旋鈕放在側邊，單手就能轉。</p>
+        <p>3D 草模先確認比例、旋鈕與按鈕的位置關係，細節之後再依草稿精修。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--soft">
+    <div class="wrap">
+      <div class="two-col">
+        <div class="prose reveal">
+          <p class="eyebrow">人因考量</p>
+          <h3>手怎麼握、眼睛怎麼看</h3>
+          <ul>
+            <li>旋鈕直徑與握持：單手可以舒服轉動。</li>
+            <li>按鈕位置與觸及距離：不必移動手掌就按得到。</li>
+            <li>電子紙在不同光線下的可讀性。</li>
+            <li>操作的認知負荷：一眼能懂，不需要學習。</li>
+          </ul>
+          <div class="todo">待補：尺寸示意圖與實際數值（旋鈕直徑、按鈕間距、字級）。</div>
+        </div>
+        <div class="prose reveal">
+          <p class="eyebrow">互動邏輯</p>
+          <h3>每個操作都有一個理由</h3>
+          <ul>
+            <li><strong>Affordance</strong>：圓形旋鈕自然讓人想轉。</li>
+            <li><strong>Mapping</strong>：轉動的方向對應任務清單的前後。</li>
+            <li><strong>Feedback</strong>：轉過一個任務，就有一次震動，形成段落感。</li>
+            <li><strong>Constraints</strong>：按鈕數量刻意壓低，避免功能蔓延。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="two-col">
+      <div class="prose">
+        <p class="eyebrow">材料與製程構想</p>
+        <h3>初步構想，待驗證</h3>
+        <ul>
+          <li>外殼：射出成型的可能性與成本取捨。</li>
+          <li>旋鈕：包膠或金屬件的手感差異。</li>
+          <li>內部：電子紙模組與電池的配置。</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <p class="eyebrow">目前進度與下一步</p>
+        <h3>走到哪、接下來做什麼</h3>
+        <div class="todo">待補：目前的進度（3D 模型第幾版、是否有試作）與下一步。</div>
+      </div>
     </div>
   </section>
 </main>
@@ -183,5 +283,6 @@
   </div>
 </footer>
 <script src="/assets/js/main.js?v=20261204a" type="module"></script>
+<script src="/assets/js/annotated-model.js" type="module"></script>
 </body>
 </html>
