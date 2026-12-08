@@ -24,3 +24,9 @@
 .board.is-empty .board__video { display: none; }
 .board.is-empty .board__empty { display: flex; }
 .board__cap { text-align: center; font-size: 14px; color: var(--text-soft); margin-top: 12px; }
+
+/* 作品照片：2-2 排列，每排下方一行置中說明 */
+.gallery { margin-top: 28px; }
+.gallery__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gallery-gap); }
+.gallery__cap { text-align: center; font-size: 14px; color: var(--text-soft); margin: var(--gallery-cap-gap) 0 calc(var(--gallery-cap-gap) * 2); }
+.gallery__cap:last-child { margin-bottom: 0; }
