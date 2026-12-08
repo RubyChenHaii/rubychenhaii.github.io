@@ -11,10 +11,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap">
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261208a">
+  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261209a">
   <link rel="stylesheet" href="/assets/css/base.css?v=20261208a">
   <link rel="stylesheet" href="/assets/css/project.css?v=20261208a">
-  <link rel="stylesheet" href="/assets/css/yigouxue.css?v=20261208a">
+  <link rel="stylesheet" href="/assets/css/yigouxue.css?v=20261209a">
 </head>
 <body>
 <header class="site-header">
@@ -84,6 +84,15 @@
       <p>走近之後，最前方有動態展板，再搭配讀本的解說，或是我們現場的講解，觀眾會慢慢了解這些服飾背後的故事。</p>
       <p>最後我們希望觀眾開始反思：現代社會中，是不是也有和這些服飾類似、對美的盲目追求？</p>
     </div>
+    <figure class="board" id="board">
+      <div class="board__frame">
+        <video class="board__video" controls muted loop playsinline preload="metadata" poster="/assets/video/yigouxue/display-board-poster.webp" aria-label="展場最前方的動態展板（無限循環影片）">
+          <source src="/assets/video/yigouxue/display-board.mp4" type="video/mp4" onerror="document.getElementById('board').classList.add('is-empty')">
+        </video>
+        <div class="board__empty">影片準備中</div>
+      </div>
+      <figcaption class="board__cap">展場最前方的動態展板，現場為無限循環播放。</figcaption>
+    </figure>
   </section>
 
   <section class="section wrap">
