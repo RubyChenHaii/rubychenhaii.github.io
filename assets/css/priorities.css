@@ -2,5 +2,7 @@
 .title-row h1 {
   font-family: var(--font-serif);
   font-weight: 700;
+  font-size: var(--priorities-title-size);
+  line-height: 1.1;
   color: var(--priorities-blue);
 }
