@@ -1,0 +1,11 @@
+/* ==========================================================================
+   about.css：關於頁專用
+   能力分組。
+   ========================================================================== */
+
+/* 能力分組 */
+.skills { display: grid; gap: 28px 40px; grid-template-columns: 1fr; }
+@media (min-width: 720px) { .skills { grid-template-columns: 1fr 1fr; } }
+.skills h3 { font-size: 17px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.skills ul { margin: 0; padding-left: 1.2em; color: var(--text-soft); font-size: 15px; }
+
