@@ -14,6 +14,7 @@
   --accent: #e8590c;         /* 唯一的強調色 */
   --accent-soft: #fff1e8;
   --priorities-blue: #124563;  /* Priorities 圖示的深藍（取自 icon） */
+  --priorities-title-size: clamp(44px, 8.4vw, 78px);  /* Priorities 頁標題（約為一般標題的 1.4 倍） */
   --white: #ffffff;           /* 深色底上的字、白色卡面 */
   --stage-bg: #f3f3f1;        /* 翻頁讀本的舞台底色 */
   --phone-body: #111;         /* 手機外框 */
