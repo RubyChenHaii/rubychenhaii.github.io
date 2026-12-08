@@ -27,7 +27,7 @@ assets/css/tokens.css  設計變數（顏色、字體、寬度、圓角）：想
 assets/css/base.css    全站共用元件（導覽列、按鈕、卡片、頁尾、淡入…）
 assets/css/home.css    首頁專用
 assets/css/project.css 所有作品頁共用（標題區、草圖對照、系統圖…）
-assets/css/about.css、gymsuite.css、yigouxue.css   單頁專用
+assets/css/about.css、gymsuite.css、yigouxue.css、priorities.css   單頁專用
 assets/css/annotated-model.css  3D 標註元件（Priorities 頁用）
 assets/js/main.js       捲動淡入、手機外框 demo 切換
 assets/js/annotated-model.js   3D 標註元件（用法在檔案開頭註解）
