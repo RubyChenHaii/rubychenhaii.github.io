@@ -16,7 +16,7 @@
   --priorities-blue: #124563;  /* Priorities 圖示的深藍（取自 icon） */
   --priorities-title-size: clamp(44px, 8.4vw, 78px);  /* Priorities 頁標題（約為一般標題的 1.4 倍） */
   --white: #ffffff;           /* 深色底上的字、白色卡面 */
-  --video-width: 400px;       /* 直式影片顯示寬度（衣構學動態展板） */
+  --video-width: 440px;       /* 直式影片顯示寬度（衣構學動態展板） */
   --stage-bg: #f3f3f1;        /* 翻頁讀本的舞台底色 */
   --phone-body: #111;         /* 手機外框 */
   --phone-edge: #333;
