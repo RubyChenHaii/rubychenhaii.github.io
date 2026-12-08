@@ -274,8 +274,8 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
 .roadmap li.is-now { border-left-color: var(--accent); }
 
 /* ---------- GymSuite 頁：GymStats 亮點 ---------- */
-.shots { display: grid; gap: 20px; grid-template-columns: 1fr 1fr; margin-top: 28px; }
-@media (min-width: 1000px) { .shots { grid-template-columns: repeat(5, 1fr); } }
+.shots { display: grid; gap: 28px; grid-template-columns: 1fr; max-width: 420px; margin: 28px auto 0; }
+@media (min-width: 1100px) { .shots { grid-template-columns: repeat(5, 1fr); gap: 20px; max-width: none; width: min(1400px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); } }
 .shot { margin: 0; }
 .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .shot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
@@ -286,8 +286,8 @@ figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-hei
 /* ---------- GymSuite 頁：草圖／成品並排（手機上下排） ---------- */
 .pairs { margin-top: 28px; }
 .pair-title { margin: 36px 0 12px; }
-.pair { display: grid; gap: 20px; grid-template-columns: 1fr; max-width: 340px; margin: 0 auto 8px; }
-@media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; max-width: 760px; gap: 28px; align-items: start; } }
+.pair { display: grid; gap: 20px; grid-template-columns: 1fr; max-width: 306px; margin: 0 auto 8px; }
+@media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; max-width: 684px; gap: 25px; align-items: start; } }
 .pair figure { margin: 0; }
 .pair img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .pair figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
