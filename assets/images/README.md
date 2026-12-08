@@ -64,7 +64,7 @@
 
 | 檔名 | 內容 | 比例 |
 | --- | --- | --- |
-| `plan-3d.webp` | Blender 展場 3D 圖 | 16:10 |
+| `plan-3d.webp` | Blender 展場 3D 圖（四視角，白底置中） | 4:3 |
 | `built-photo.webp` | 展場實景照片 | 16:10 |
 | `structure.webp` | 結構分解圖 | 16:10 |
 | `booklet/01.webp` … `36.webp` | 讀本翻頁預覽（由 PDF 轉出，寬 900px） | A5 直式 |
