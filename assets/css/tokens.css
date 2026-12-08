@@ -1,0 +1,37 @@
+/* ==========================================================================
+   tokens.css：設計變數
+   全站共用：顏色、字體、版面寬度、圓角。改這個檔案，所有頁面一起變。
+   新增樣式時，顏色／字體／間距請引用這裡的變數，不要在別處寫死數值。
+   ========================================================================== */
+
+:root {
+  /* 顏色 */
+  --bg: #ffffff;
+  --bg-soft: #f5f5f4;        /* 淺灰底區塊 */
+  --text: #1c1c1e;
+  --text-soft: #6b6b70;      /* 次要文字 */
+  --line: #e4e4e2;           /* 分隔線、卡片邊框 */
+  --accent: #e8590c;         /* 唯一的強調色 */
+  --accent-soft: #fff1e8;
+  --white: #ffffff;           /* 深色底上的字、白色卡面 */
+  --stage-bg: #f3f3f1;        /* 翻頁讀本的舞台底色 */
+  --phone-body: #111;         /* 手機外框 */
+  --phone-edge: #333;
+
+  /* 字體 */
+  --font-zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-en: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;   /* 衣構學英文副標 */
+  --font: var(--font-en), var(--font-zh);
+
+  /* 版面 */
+  --max: 1080px;             /* 內容最大寬度 */
+  --gutter: 20px;            /* 左右留白（手機） */
+  --section-gap: clamp(64px, 10vw, 120px);
+  --radius: 14px;
+}
+
+@media (min-width: 720px) {
+  :root { --gutter: 40px; }
+}
+

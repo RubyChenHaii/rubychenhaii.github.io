@@ -1,0 +1,60 @@
+/* ==========================================================================
+   gymsuite.css：GymSuite 頁專用
+   App 卡片、手機外框 demo、截圖排列、草圖／成品並排。
+   ========================================================================== */
+
+/* GymSuite 頁：套件裡的 App 卡片 */
+.app-cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 820px) { .app-cards { grid-template-columns: 1fr 1fr; } .app-card--future { grid-column: 1 / -1; } }
+.app-card { display: flex; gap: 18px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg); }
+.app-card h3 { margin-bottom: .2em; }
+.app-card .facts { margin-top: 14px; font-size: 15px; }
+.app-card--future { border-style: dashed; align-items: center; }
+
+/* ---------- 9. 手機外框 demo ---------- */
+.demo { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; justify-items: center; }
+@media (min-width: 820px) { .demo { grid-template-columns: 410px 1fr; justify-items: start; } }
+
+.phone {
+  width: 372px; max-width: 100%;   /* 338px 的 110%（螢幕區約 360px），高度由 aspect-ratio 等比例（約 752px） */
+  aspect-ratio: 440 / 890;
+  padding: 6px; border-radius: 48px;
+  background: var(--phone-body); box-shadow: 0 24px 60px rgba(0,0,0,.18), inset 0 0 0 1px var(--phone-edge);
+  position: relative;
+}
+.phone__screen {
+  width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: var(--white); position: relative;
+}
+.phone__screen iframe { width: 100%; height: 100%; border: 0; }
+.phone__empty[hidden], .phone__screen iframe[hidden] { display: none; }  /* display:grid 會蓋掉 hidden 屬性，讓空白層擋住 iframe 的點擊與捲動 */
+.phone__empty {
+  pointer-events: none;   /* 保險：就算 hidden 失效，佔位層也不會擋住 iframe */
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  padding: 32px; color: var(--text-soft); font-size: 14px; line-height: 1.6;
+}
+
+.demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.demo-tabs button {
+  font: inherit; font-size: 14px; cursor: pointer;
+  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text-soft);
+}
+.demo-tabs button[aria-pressed="true"] { background: var(--text); color: var(--white); border-color: var(--text); }
+
+/* ---------- GymSuite 頁：GymStats 亮點 ---------- */
+.shots { display: grid; gap: 28px; grid-template-columns: 1fr; max-width: 420px; margin: 28px auto 0; }
+@media (min-width: 1100px) { .shots { grid-template-columns: repeat(5, 1fr); gap: 20px; max-width: none; width: min(1400px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); } }
+.shot { margin: 0; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.shot figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.shot figcaption strong { display: block; color: var(--text); font-size: 15px; }
+.medal-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.medal-row img { image-rendering: pixelated; }
+
+/* ---------- GymSuite 頁：草圖／成品並排（手機上下排） ---------- */
+.pairs { margin-top: 28px; }
+.pair-title { margin: 36px 0 12px; }
+.pair { display: grid; gap: 20px; grid-template-columns: 1fr; max-width: 306px; margin: 0 auto 8px; }
+@media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; max-width: 684px; gap: 25px; align-items: start; } }
+.pair figure { margin: 0; }
+.pair img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.pair figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }

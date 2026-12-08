@@ -23,8 +23,12 @@ about/                  關於
 work/gymsuite/          GymSuite（整合 GymReco、GymStats）
 work/gym/               舊網址，轉址到 work/gymsuite/
 demo/                   <annotated-model> 3D 標註元件範例（開發用，noindex）
-assets/css/style.css    全站樣式（最上面是設計變數，要調外觀先改這裡）
-assets/css/annotated-model.css
+assets/css/tokens.css  設計變數（顏色、字體、寬度、圓角）：想全站調色或換字體，只改這個
+assets/css/base.css    全站共用元件（導覽列、按鈕、卡片、頁尾、淡入…）
+assets/css/home.css    首頁專用
+assets/css/project.css 所有作品頁共用（標題區、草圖對照、系統圖…）
+assets/css/about.css、gymsuite.css、yigouxue.css   單頁專用
+assets/css/annotated-model.css  3D 標註元件（Priorities 頁用）
 assets/js/main.js       捲動淡入、手機外框 demo 切換
 assets/js/annotated-model.js   3D 標註元件（用法在檔案開頭註解）
 assets/images/          所有圖片（檔名清單見 assets/images/README.md）
@@ -44,3 +48,12 @@ python3 -m http.server 8000
 
 頁面中以橘色虛線框標示的 `.todo` 區塊都是待補內容，上線前請全部處理並刪除。
 另外：首頁的 Email、CV 連結，以及各頁圖片與 3D 模型（照 `assets/images/README.md`、`assets/models/README.md` 的檔名放進去即可）。
+
+## CSS 架構規則（新增樣式請照這個放）
+
+每頁載入順序：`tokens.css` → `base.css` → `home.css` 或 `project.css` → 該頁自己的檔案。
+
+1. 顏色、字體、間距、圓角先加到 `tokens.css` 變成變數，其他檔案只用 `var(--…)`，不要寫死數值。
+2. 兩頁以上共用的放 `base.css`（全站）或 `project.css`（作品頁）；首頁專用放 `home.css`。
+3. 只有一頁用到的放該頁自己的檔案（`gymsuite.css`、`yigouxue.css`…）。新頁面就新增 `頁名.css`。
+4. 不在 HTML 裡寫 `<style>`；一次性的小微調可以暫時用 inline style。
