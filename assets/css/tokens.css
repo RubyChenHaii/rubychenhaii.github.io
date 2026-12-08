@@ -13,6 +13,7 @@
   --line: #e4e4e2;           /* 分隔線、卡片邊框 */
   --accent: #e8590c;         /* 唯一的強調色 */
   --accent-soft: #fff1e8;
+  --priorities-blue: #124563;  /* Priorities 圖示的深藍（取自 icon） */
   --white: #ffffff;           /* 深色底上的字、白色卡面 */
   --stage-bg: #f3f3f1;        /* 翻頁讀本的舞台底色 */
   --phone-body: #111;         /* 手機外框 */
