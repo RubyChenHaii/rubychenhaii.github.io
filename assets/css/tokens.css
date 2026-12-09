@@ -34,6 +34,11 @@
   --gutter: 20px;            /* 左右留白（手機） */
   --section-gap: clamp(64px, 10vw, 120px);
   --radius: 14px;
+
+  /* 文字行寬（1em ≈ 一個中文字寬，約等於一行最多幾個字）。套用方式見 base.css 的 .measure-* */
+  --measure-narrow: 28em;    /* 窄：引言、短說明 */
+  --measure: 40em;           /* 標準：一般說明段落（.prose、.lead 用這個） */
+  --measure-wide: 56em;      /* 寬：較長的敘述 */
 }
 
 @media (min-width: 720px) {

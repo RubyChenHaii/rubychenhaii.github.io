@@ -57,3 +57,7 @@ python3 -m http.server 8000
 2. 兩頁以上共用的放 `base.css`（全站）或 `project.css`（作品頁）；首頁專用放 `home.css`。
 3. 只有一頁用到的放該頁自己的檔案（`gymsuite.css`、`yigouxue.css`…）。新頁面就新增 `頁名.css`。
 4. 不在 HTML 裡寫 `<style>`；一次性的小微調可以暫時用 inline style。
+
+### 文字行寬
+
+行寬有三組固定值，定義在 `tokens.css`：`--measure-narrow`（28em）、`--measure`（40em，標準）、`--measure-wide`（56em）。在文字區塊加上 class 即可套用：`measure-narrow`、`measure`、`measure-wide`，或 `measure-none`（不限寬）。`.lead` 與 `.prose` 預設使用標準值；一般 `<p>` 不限寬。

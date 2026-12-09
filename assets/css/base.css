@@ -41,7 +41,7 @@ p  { margin: 0 0 1em; }
   font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
   color: var(--text-soft); margin-bottom: 10px;
 }
-.lead { font-size: clamp(17px, 2vw, 20px); color: var(--text-soft); max-width: 36em; }
+.lead { font-size: clamp(17px, 2vw, 20px); color: var(--text-soft); max-width: var(--measure); }
 .muted { color: var(--text-soft); }
 
 /* ---------- 3. 導覽列與頁尾 ---------- */
@@ -138,7 +138,12 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
 /* 雙欄、內文寬度、圖說（首頁與作品頁共用） */
 .two-col { display: grid; gap: 28px; grid-template-columns: 1fr; }
 @media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; gap: 48px; } }
-.prose { max-width: 40em; }
+.prose { max-width: var(--measure); }
+/* 行寬工具 class：加在任何文字區塊（p、div、.prose…）上即可，數值在 tokens.css */
+.measure-narrow { max-width: var(--measure-narrow); }
+.measure        { max-width: var(--measure); }
+.measure-wide   { max-width: var(--measure-wide); }
+.measure-none   { max-width: none; }
 .prose h2 { margin-top: 0; }
 figure { margin: 0; }
 figcaption { font-size: 13px; color: var(--text-soft); margin-top: 8px; line-height: 1.6; }
