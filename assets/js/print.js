@@ -1,0 +1,395 @@
+/* ==========================================================================
+   print.js：作品集 PDF 彙整頁
+   --------------------------------------------------------------------------
+   做法：開啟 /print/ 時，用 fetch 讀取「目前線上的」各作品頁，取出 <main>，
+   清掉互動元件（導覽列、demo、影片、3D 模型、待補提示），換成靜態內容，
+   再加上封面與目錄，排成一份可直接用瀏覽器「列印 → 另存為 PDF」的文件。
+   所以網站內容更新後，重新開啟 /print/ 就是最新版，不必另外維護 PDF 版內容。
+
+   要新增／調整作品：改下面的 WORKS。
+   要調整版面（邊界、間距、字級…）：改 assets/css/tokens.css 最下面的 --print-* 變數，
+   或直接用頁面上方的面板暫時調整（會記在這台瀏覽器）。
+   ========================================================================== */
+
+// ---------- 1. 作品清單（順序 = PDF 順序） ----------
+const WORKS = [
+  {
+    key: "gymsuite",
+    url: "/work/gymsuite/",
+    drop: ["#demo"],                       // 要整段拿掉的區塊（CSS 選擇器）：線上 demo 在紙上沒有意義
+  },
+  {
+    key: "priorities",
+    url: "/work/priorities/",
+    drop: ["#demo"],
+    // 3D 模型：以目前的 .glb 即時截圖（失敗時用 fallback 圖），標註改成文字清單
+    modelFallback: "/assets/images/priorities-focus/form-sketch.webp",
+  },
+  {
+    key: "yigouxue",
+    url: "/work/yigouxue/",
+    // 團隊作品：臺科等簡章要求註明個人貢獻，這段會放在標題區下方
+    role: {
+      title: "個人貢獻",
+      html: "本作品為黃于珊、黃炫予與我三人共同創作、共同擁有。我負責：<strong>整體視覺設計</strong>（動態展板影片、展場海報、讀本編排）、<strong>摺紙 LOGO</strong>、<strong>展場規劃與 Blender 展場 3D 圖</strong>、<strong>內部骨架與加固</strong>，以及<strong>敘事讀本的圖文</strong>。",
+    },
+    booklet: { base: "/assets/images/yigouxue/booklet/", ext: "webp" },   // 翻頁讀本 → 縮圖總覽（頁數取自頁面文字「共 N 頁」）
+  },
+  {
+    key: "about",
+    url: "/about/",
+    optional: true,                        // 預設不勾選，可在面板勾選加入
+    drop: ["#podcast"],
+  },
+];
+
+// 封面文字（作者名固定；一句話介紹取自首頁）
+const AUTHOR = "陳昱任 Ruby Chen";
+
+// ---------- 2. 調整面板的欄位（變數名都在 tokens.css） ----------
+const CONTROLS = [
+  { group: "紙張與邊界", items: [
+    { v: "--print-page-size", label: "紙張", type: "select", options: [["A4 landscape", "A4 橫式"], ["A4 portrait", "A4 直式"], ["A3 landscape", "A3 橫式"], ["A3 portrait", "A3 直式"]] },
+    { v: "--print-margin-top", label: "上邊界 (mm)", unit: "mm", min: 0, max: 60, step: 1 },
+    { v: "--print-margin-right", label: "右邊界 (mm)", unit: "mm", min: 0, max: 60, step: 1 },
+    { v: "--print-margin-bottom", label: "下邊界 (mm)", unit: "mm", min: 0, max: 60, step: 1 },
+    { v: "--print-margin-left", label: "左邊界 (mm)", unit: "mm", min: 0, max: 60, step: 1 },
+  ]},
+  { group: "文字與間距", items: [
+    { v: "--print-font-size", label: "內文字級 (pt)", unit: "pt", min: 7, max: 16, step: 0.5 },
+    { v: "--print-line-height", label: "行高", unit: "", min: 1.2, max: 2.4, step: 0.05 },
+    { v: "--print-para-gap", label: "段落間距 (em)", unit: "em", min: 0, max: 2, step: 0.1 },
+    { v: "--print-block-gap", label: "區塊內間距 (mm)", unit: "mm", min: 0, max: 30, step: 1 },
+    { v: "--print-section-gap", label: "區塊之間 (mm)", unit: "mm", min: 0, max: 50, step: 1 },
+    { v: "--print-col-gap", label: "左右欄間距 (mm)", unit: "mm", min: 0, max: 30, step: 1 },
+  ]},
+  { group: "圖片與換頁", items: [
+    { v: "--print-img-max-h", label: "圖片最大高度 (mm)", unit: "mm", min: 40, max: 250, step: 5 },
+    { v: "--print-shot-max-h", label: "App 截圖最大高度 (mm)", unit: "mm", min: 40, max: 250, step: 5 },
+    { v: "--print-image-dpi", label: "圖片解析度 (dpi，越低檔案越小)", unit: "", min: 72, max: 400, step: 10 },
+    { v: "--print-image-quality", label: "圖片品質 (0.1–1，越低檔案越小)", unit: "", min: 0.3, max: 1, step: 0.05 },
+    { v: "--print-booklet-cols", label: "讀本縮圖每排頁數", unit: "", min: 2, max: 12, step: 1 },
+    { v: "--print-section-break", label: "每個區塊另起一頁", type: "select", options: [["auto", "否（自動排版）"], ["page", "是"]] },
+  ]},
+];
+
+const PAPER_MM = { A4: [210, 297], A3: [297, 420] };
+const STORE = "print-settings-v1";
+const root = document.documentElement;
+const $ = (s, el = document) => el.querySelector(s);
+const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (html) e.innerHTML = html; return e; };
+
+// ---------- 3. 設定（預設值讀 tokens.css，覆寫存 localStorage） ----------
+const defaults = {};
+const cs = getComputedStyle(root);
+CONTROLS.forEach((g) => g.items.forEach((c) => { defaults[c.v] = cs.getPropertyValue(c.v).trim(); }));
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { /* ignore */ }
+let enabled = saved.__pages || WORKS.filter((w) => !w.optional).map((w) => w.key);
+let options = { footer: true, toc: true, ...(saved.__opts || {}) };
+const settings = () => Object.fromEntries(CONTROLS.flatMap((g) => g.items).map((c) => [c.v, saved[c.v] ?? defaults[c.v]]));
+const persist = () => localStorage.setItem(STORE, JSON.stringify({ ...saved, __pages: enabled, __opts: options }));
+
+const num = (s) => parseFloat(s);
+
+function applySettings() {
+  const s = settings();
+  Object.entries(s).forEach(([k, v]) => root.style.setProperty(k, v));
+  const [size, orient] = s["--print-page-size"].split(/\s+/);
+  const [pw, ph] = PAPER_MM[size] || PAPER_MM.A4;
+  const landscape = orient === "landscape";
+  const W = landscape ? ph : pw, H = landscape ? pw : ph;
+  const innerW = W - num(s["--print-margin-left"]) - num(s["--print-margin-right"]);
+  const innerH = H - num(s["--print-margin-top"]) - num(s["--print-margin-bottom"]);
+  root.style.setProperty("--pp-paper-w", innerW + "mm");
+  root.style.setProperty("--pp-page-h", innerH - 2 + "mm");
+  const doc = $(".pp-doc"); if (doc) doc.dataset.orient = orient;
+  // @page 規則不能用 var()，所以每次把實際數值寫成 <style>
+  let st = $("#pp-page-style");
+  if (!st) { st = el("style", { id: "pp-page-style" }); document.head.appendChild(st); }
+  const footer = options.footer ? `
+    @bottom-left { content: "${AUTHOR}　作品集"; font: 8pt var(--font-en); color: var(--print-footer-color); }
+    @bottom-right { content: counter(page); font: 8pt var(--font-en); color: var(--print-footer-color); }` : "";
+  st.textContent = `
+    @page { size: ${s["--print-page-size"]}; margin: ${s["--print-margin-top"]} ${s["--print-margin-right"]} ${s["--print-margin-bottom"]} ${s["--print-margin-left"]}; ${footer} }
+    @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }`;
+}
+
+// ---------- 4. 取得並清理各作品頁 ----------
+async function fetchMain(url) {
+  const res = await fetch(url, { cache: "no-cache" });
+  if (!res.ok) throw new Error(url + " " + res.status);
+  const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+  return { doc, main: doc.querySelector("main") };
+}
+
+function loadImg(src) {
+  return new Promise((ok) => { const i = new Image(); i.decoding = "async"; i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+}
+
+async function cleanWork(work, main) {
+  // 整段拿掉：共用規則 + 該作品指定
+  const dropSel = [".todo", "script", "noscript", "iframe", "[data-demo]", ".site-header", ".site-footer", ...(work.drop || [])];
+  dropSel.forEach((sel) => main.querySelectorAll(sel).forEach((n) => (n.closest("section") && sel !== ".todo" && /^(#|\[data-demo|iframe)/.test(sel) ? n.closest("section") : n).remove()));
+  // 含 demo 的整個 section 拿掉（#demo 這類）
+  (work.drop || []).forEach((sel) => main.querySelectorAll(sel).forEach((n) => n.remove()));
+
+  main.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-visible"));
+  main.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));   // 避免不同頁的 id 撞名
+  main.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
+
+  // 圖片槽（data-img）：檔案存在才放圖；不存在（還沒補圖）就整塊拿掉，不把「待補」佔位字印出來
+  await Promise.all([...main.querySelectorAll("[data-img]")].map(async (slot) => {
+    const img = await loadImg(slot.dataset.img);
+    if (!img) { (slot.closest("figure") || slot).remove(); return; }
+    img.className = "ph__img"; img.alt = slot.dataset.alt || ""; img.loading = "eager";
+    slot.replaceChildren(img); slot.classList.add("has-img"); slot.removeAttribute("aria-hidden");
+  }));
+
+  // 影片 → 海報圖
+  main.querySelectorAll("video").forEach((v) => {
+    const fig = v.closest("figure");
+    if (v.poster) {
+      const img = el("img", { src: v.poster, alt: v.getAttribute("aria-label") || "", loading: "eager" });
+      const box = el("div", { class: "pp-board" }); box.appendChild(img);
+      (v.closest(".board__frame") || v).replaceWith(box);
+    } else (fig || v).remove();
+  });
+  main.querySelectorAll(".board__empty").forEach((n) => n.remove());
+
+  // 3D 模型 → 靜態圖 + 標註文字
+  for (const m of main.querySelectorAll("annotated-model")) {
+    const notes = [...m.querySelectorAll("annotation")].map((a) => `<li><strong>${a.getAttribute("title") || ""}</strong>${a.innerHTML}</li>`).join("");
+    const shot = await snapshotModel(m.getAttribute("src"), m.getAttribute("camera-orbit")) || (work.modelFallback ? work.modelFallback : null);
+    const wrap = el("div", { class: "pp-model" });
+    if (shot) wrap.appendChild(el("img", { src: shot, alt: m.getAttribute("alt") || "", loading: "eager" }));
+    wrap.appendChild(el("ol", {}, notes));
+    m.replaceWith(wrap);
+  }
+
+  // 翻頁讀本 → 縮圖總覽
+  if (work.booklet) {
+    const flip = main.querySelector(".flip");
+    if (flip) {
+      const text = main.textContent;
+      const n = +(text.match(/共\s*(\d+)\s*頁/) || [])[1] || 36;
+      const grid = el("div", { class: "pp-booklet" });
+      for (let i = 1; i <= n; i++) grid.appendChild(el("img", { src: `${work.booklet.base}${String(i).padStart(2, "0")}.${work.booklet.ext}`, alt: `讀本第 ${i} 頁`, loading: "eager" }));
+      flip.replaceWith(grid);
+      main.querySelectorAll(".flip__count, .note").forEach((x) => x.remove());
+    }
+  }
+
+  // 連結：站內連結（導覽、#錨點）在紙上沒有用，拆成純文字；外部連結保留（PDF 裡可點）
+  main.querySelectorAll("a[href]").forEach((a) => {
+    const h = a.getAttribute("href");
+    if (/^https?:/.test(h)) return;
+    if (a.classList.contains("btn")) a.remove(); else a.replaceWith(...a.childNodes);
+  });
+  main.querySelectorAll(".btn-row").forEach((r) => { if (!r.querySelector("a")) r.remove(); });
+  main.querySelectorAll("a[target]").forEach((a) => a.removeAttribute("target"));
+}
+
+// 以 model-viewer 即時把 .glb 截成圖；任何一步失敗都回傳 null（由 fallback 圖頂替）
+async function snapshotModel(src, orbit) {
+  try {
+    await new Promise((ok, no) => {
+      if (customElements.get("model-viewer")) return ok();
+      const s = el("script", { type: "module", src: "https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js" });
+      s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    });
+    await customElements.whenDefined("model-viewer");
+    const mv = document.createElement("model-viewer");
+    mv.setAttribute("src", src);
+    mv.setAttribute("camera-orbit", orbit || "28deg 80deg auto");
+    mv.setAttribute("environment-image", "neutral");
+    mv.setAttribute("shadow-intensity", "0.6");
+    mv.style.cssText = "position:fixed;left:0;top:0;width:900px;height:900px;opacity:0;pointer-events:none;z-index:-1;background:#fff";
+    document.body.appendChild(mv);
+    await Promise.race([new Promise((ok) => mv.addEventListener("load", ok, { once: true })), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 15000))]);
+    await new Promise((r) => setTimeout(r, 600));   // 等第一幀畫好
+    const blob = await mv.toBlob({ mimeType: "image/png" });
+    mv.remove();
+    return URL.createObjectURL(blob);
+  } catch (e) {
+    console.warn("3D 模型截圖失敗，改用備用圖：", e);
+    return null;
+  }
+}
+
+// ---------- 圖片瘦身 ----------
+// Chrome 輸出 PDF 時會把 WebP／大圖以幾乎無損方式嵌入，整份檔案很容易超過 30MB。
+// 這裡依「圖片在紙上實際的大小 × 解析度 (dpi)」縮小後，用 JPEG（有透明度的用 PNG）重新編碼再交給列印。
+let optToken = 0;
+async function optimizeImages(status) {
+  const token = ++optToken;
+  const s = settings();
+  const dpi = num(s["--print-image-dpi"]) || 200, q = num(s["--print-image-quality"]) || 0.85;
+  const imgs = [...document.querySelectorAll(".pp-doc img")];
+  let done = 0, before = 0, after = 0;
+  for (const img of imgs) {
+    if (token !== optToken) return;                       // 設定又改了，這一輪作廢
+    const orig = img.dataset.orig || (img.dataset.orig = img.currentSrc || img.src);
+    const r = img.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    const src = await loadImg(orig);
+    if (!src) continue;
+    // 以顯示寬度為準；object-fit 的圖片框可能比圖片小，取寬高兩者較大的需求
+    const need = Math.max((r.width / 96 * dpi) / src.naturalWidth, (r.height / 96 * dpi) / src.naturalHeight);
+    const w = Math.max(1, Math.round(src.naturalWidth * Math.min(1, need)));
+    const h = Math.max(1, Math.round(src.naturalHeight * (w / src.naturalWidth)));
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(src, 0, 0, w, h);
+    const px = ctx.getImageData(0, 0, w, h).data;
+    let alpha = false; for (let i = 3; i < px.length; i += 4 * 7) if (px[i] < 250) { alpha = true; break; }
+    if (!alpha) { ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+    const blob = await new Promise((ok) => c.toBlob(ok, alpha ? "image/png" : "image/jpeg", q));
+    if (!blob) continue;
+    if (token !== optToken) return;
+    if (img.dataset.blobUrl) URL.revokeObjectURL(img.dataset.blobUrl);
+    const url = URL.createObjectURL(blob);
+    img.dataset.blobUrl = url;
+    img.src = url; img.removeAttribute("srcset");
+    after += blob.size; done++;
+    if (done % 10 === 0) status(`圖片最佳化 ${done}/${imgs.length}…`);
+  }
+  await Promise.all(imgs.map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
+  status(`完成：${imgs.length} 張圖片，最佳化後約 ${(after / 1048576).toFixed(1)} MB（不含文字與向量）。`);
+}
+let optTimer;
+const scheduleOptimize = (status) => { clearTimeout(optTimer); optTimer = setTimeout(() => optimizeImages(status), 500); };
+
+// ---------- 5. 組合整份文件 ----------
+async function build(status) {
+  const doc = $(".pp-doc");
+  doc.replaceChildren();
+  status("讀取網站內容…");
+  const [home, ...pages] = await Promise.all([
+    fetchMain("/").catch(() => null),
+    ...WORKS.filter((w) => enabled.includes(w.key)).map((w) => fetchMain(w.url).then((r) => ({ ...r, work: w }))),
+  ]);
+
+  const works = [];
+  for (const p of pages) {
+    status(`整理：${p.work.key}…`);
+    await cleanWork(p.work, p.main);
+    const h1 = p.main.querySelector("h1");
+    const title = h1 ? (h1.textContent.trim() || h1.querySelector("img")?.alt || p.work.key) : p.work.key;
+    const lead = p.main.querySelector(".lead")?.textContent.trim() || "";
+    const subs = [...p.main.querySelectorAll("h2")].map((h) => h.textContent.trim());
+    const section = el("section", { class: "pp-work", id: "pp-" + p.work.key });
+    section.append(...p.main.children);
+    if (p.work.role) {
+      const head = section.querySelector(".page-head");
+      const box = el("aside", { class: "pp-role" }, `<h3>${p.work.role.title}</h3><p>${p.work.role.html}</p>`);
+      (head && head.parentNode === section ? head : section.firstChild).after(box);
+    }
+    works.push({ key: p.work.key, title, lead, subs, section });
+  }
+
+  // 封面
+  const heroLead = home && home.main.querySelector(".hero .lead")?.textContent.trim();
+  const tagline = home && home.main.querySelector(".hero h1")?.textContent.replace(/\s+/g, "").trim();
+  const cover = el("section", { class: "pp-cover" }, `
+    <p class="pp-eyebrow">Portfolio</p>
+    <h1>${AUTHOR.replace(" ", "<br>")}</h1>
+    <p class="pp-sub">${tagline || ""}${heroLead ? "<br>" + heroLead : ""}</p>
+    <div class="pp-bar"></div>
+    <p class="pp-meta">作品集 · ${new Date().getFullYear()}.${String(new Date().getMonth() + 1).padStart(2, "0")}　·　互動版本：${location.host}</p>`);
+  doc.appendChild(cover);
+
+  // 目錄
+  if (options.toc) {
+    const toc = el("section", { class: "pp-toc" }, `<p class="eyebrow">Contents</p><h2>目錄</h2>`);
+    const ol = el("ol");
+    works.forEach((w, i) => {
+      const li = el("li", {}, `<a href="#pp-${w.key}"><span>${String(i + 1).padStart(2, "0")}</span>${w.title}</a><p>${w.lead.slice(0, 90)}${w.lead.length > 90 ? "…" : ""}</p><ul>${w.subs.slice(0, 8).map((s) => `<li>${s}</li>`).join("")}</ul>`);
+      ol.appendChild(li);
+    });
+    toc.appendChild(ol);
+    doc.appendChild(toc);
+  }
+  works.forEach((w) => doc.appendChild(w.section));
+
+  status("載入圖片…");
+  await Promise.all([...doc.querySelectorAll("img")].map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
+  const n = doc.querySelectorAll("img").length;
+  status(`完成：${works.length} 個作品、${n} 張圖片。`);
+  return doc;
+}
+
+// ---------- 6. 調整面板 ----------
+function buildPanel(rebuild) {
+  const panel = el("div", { class: "pp-panel" });
+  panel.innerHTML = `<h1>作品集 PDF 輸出</h1>
+    <p>這頁會讀取網站上目前的內容，排成可列印的版本。調整下方設定後，按「列印／另存 PDF」，在 Chrome 列印視窗：<strong>目的地選「另存為 PDF」</strong>、<strong>邊界選「預設」</strong>（尺寸與邊界已由本頁設定）、<strong>勾選「背景圖形」</strong>、<strong>關閉「頁首和頁尾」</strong>（本頁已有自己的頁碼）。</p>`;
+  const checks = el("div", { class: "pp-checks" });
+  WORKS.forEach((w) => {
+    const l = el("label", {}, `<input type="checkbox" value="${w.key}" ${enabled.includes(w.key) ? "checked" : ""}> ${w.key}`);
+    l.firstChild.addEventListener("change", () => { enabled = WORKS.map((x) => x.key).filter((k) => (k === w.key ? l.firstChild.checked : enabled.includes(k))); persist(); rebuild(); });
+    checks.appendChild(l);
+  });
+  [["toc", "目錄"], ["footer", "頁碼"]].forEach(([k, label]) => {
+    const l = el("label", {}, `<input type="checkbox" ${options[k] ? "checked" : ""}> ${label}`);
+    l.firstChild.addEventListener("change", () => { options[k] = l.firstChild.checked; persist(); k === "toc" ? rebuild() : applySettings(); });
+    checks.appendChild(l);
+  });
+  panel.appendChild(el("div", {}, "<strong>內容</strong>")); panel.appendChild(checks);
+
+  const det = el("details"); det.appendChild(el("summary", {}, "版面設定（邊界、間距、字級…）"));
+  const s = settings();
+  CONTROLS.forEach((g) => {
+    det.appendChild(el("div", {}, `<strong>${g.group}</strong>`));
+    const grid = el("div", { class: "pp-grid" });
+    g.items.forEach((c) => {
+      const cur = s[c.v];
+      const lab = el("label", {}, c.label);
+      let input;
+      if (c.type === "select") {
+        input = el("select"); c.options.forEach(([val, name]) => input.appendChild(el("option", { value: val }, name))); input.value = cur;
+      } else {
+        input = el("input", { type: "number", min: c.min, max: c.max, step: c.step }); input.value = num(cur);
+      }
+      input.dataset.v = c.v;
+      input.addEventListener("input", () => {
+        if (c.type === "select") saved[c.v] = input.value;
+        else if (input.value !== "") saved[c.v] = input.value + (c.unit || "");
+        persist(); applySettings(); scheduleOptimize(ui.setStatus);
+      });
+      lab.appendChild(input); grid.appendChild(lab);
+    });
+    det.appendChild(grid);
+  });
+  panel.appendChild(det);
+
+  const act = el("div", { class: "pp-actions" });
+  const printBtn = el("button", { class: "primary", type: "button" }, "列印／另存 PDF");
+  printBtn.addEventListener("click", () => window.print());
+  const reset = el("button", { type: "button" }, "還原預設值");
+  reset.addEventListener("click", () => { Object.keys(saved).filter((k) => k.startsWith("--")).forEach((k) => { delete saved[k]; root.style.removeProperty(k); }); persist(); location.reload(); });
+  const status = el("span", { class: "pp-status" });
+  act.append(printBtn, reset, status);
+  panel.appendChild(act);
+  return { panel, printBtn, setStatus: (t) => (status.textContent = t) };
+}
+
+// ---------- 啟動 ----------
+(async function main() {
+  const holder = el("div", { class: "pp-doc" });
+  let ui;
+  let running = false, again = false;
+  const rebuild = async () => {
+    if (running) { again = true; return; }
+    running = true; ui.printBtn.disabled = true;
+    try { await build(ui.setStatus); } catch (e) { ui.setStatus("讀取失敗：" + e.message); console.error(e); }
+    applySettings(); await optimizeImages(ui.setStatus); running = false; ui.printBtn.disabled = false;
+    if (again) { again = false; rebuild(); }
+  };
+  ui = buildPanel(rebuild);
+  document.body.append(ui.panel, holder);
+  applySettings();
+  window.addEventListener("beforeprint", applySettings);
+  await rebuild();
+  document.body.dataset.ready = "1";
+})();
