@@ -319,11 +319,39 @@ async function build(status) {
   return doc;
 }
 
-// ---------- 6. 調整面板 ----------
+// ---------- 6. 調整面板（浮動視窗） ----------
+function makeFloating(panel, head) {
+  const KEY = "print-panel-v1";
+  let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { /* ignore */ }
+  const btn = head.querySelector("button");
+  const place = (x, y) => {
+    const r = panel.getBoundingClientRect();
+    x = Math.min(Math.max(0, x), window.innerWidth - Math.min(r.width, 80));
+    y = Math.min(Math.max(0, y), window.innerHeight - 40);
+    panel.style.left = x + "px"; panel.style.top = y + "px"; panel.style.right = "auto";
+    return [x, y];
+  };
+  const collapse = (on) => { panel.classList.toggle("is-collapsed", on); btn.textContent = on ? "+" : "−"; st.collapsed = on; localStorage.setItem(KEY, JSON.stringify(st)); };
+  if (st.x != null) requestAnimationFrame(() => place(st.x, st.y));
+  if (st.collapsed) collapse(true);
+  btn.addEventListener("click", () => collapse(!panel.classList.contains("is-collapsed")));
+  head.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    const r = panel.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top;
+    head.setPointerCapture(e.pointerId);
+    const move = (ev) => place(ev.clientX - dx, ev.clientY - dy);
+    const up = () => { head.removeEventListener("pointermove", move); head.removeEventListener("pointerup", up); const r2 = panel.getBoundingClientRect(); st.x = r2.left; st.y = r2.top; localStorage.setItem(KEY, JSON.stringify(st)); };
+    head.addEventListener("pointermove", move); head.addEventListener("pointerup", up);
+  });
+}
+
 function buildPanel(rebuild) {
   const panel = el("div", { class: "pp-panel" });
-  panel.innerHTML = `<h1>作品集 PDF 輸出</h1>
-    <p>這頁會讀取網站上目前的內容，排成可列印的版本。調整下方設定後，按「列印／另存 PDF」，在 Chrome 列印視窗：<strong>目的地選「另存為 PDF」</strong>、<strong>邊界選「預設」</strong>（尺寸與邊界已由本頁設定）、<strong>勾選「背景圖形」</strong>、<strong>關閉「頁首和頁尾」</strong>（本頁已有自己的頁碼）。</p>`;
+  const head = el("div", { class: "pp-head" }, `<h1>作品集 PDF 輸出</h1><button type="button" aria-label="收合或展開視窗" title="收合／展開">−</button>`);
+  const body = el("div", { class: "pp-body" });
+  panel.append(head, body);
+  body.innerHTML = `<p>這頁會讀取網站上目前的內容，排成可列印的版本。調整下方設定後，按「列印／另存 PDF」，在 Chrome 列印視窗：<strong>目的地選「另存為 PDF」</strong>、<strong>邊界選「預設」</strong>（尺寸與邊界已由本頁設定）、<strong>勾選「背景圖形」</strong>、<strong>關閉「頁首和頁尾」</strong>（本頁已有自己的頁碼）。</p>`;
+  makeFloating(panel, head);
   const checks = el("div", { class: "pp-checks" });
   WORKS.forEach((w) => {
     const l = el("label", {}, `<input type="checkbox" value="${w.key}" ${enabled.includes(w.key) ? "checked" : ""}> ${w.key}`);
@@ -335,12 +363,12 @@ function buildPanel(rebuild) {
     l.firstChild.addEventListener("change", () => { options[k] = l.firstChild.checked; persist(); k === "toc" ? rebuild() : applySettings(); });
     checks.appendChild(l);
   });
-  panel.appendChild(el("div", {}, "<strong>內容</strong>")); panel.appendChild(checks);
+  body.appendChild(el("div", { class: "pp-sub" }, "內容")); body.appendChild(checks);
 
   const det = el("details"); det.appendChild(el("summary", {}, "版面設定（邊界、間距、字級…）"));
   const s = settings();
   CONTROLS.forEach((g) => {
-    det.appendChild(el("div", {}, `<strong>${g.group}</strong>`));
+    det.appendChild(el("div", { class: "pp-sub" }, g.group));
     const grid = el("div", { class: "pp-grid" });
     g.items.forEach((c) => {
       const cur = s[c.v];
@@ -361,7 +389,7 @@ function buildPanel(rebuild) {
     });
     det.appendChild(grid);
   });
-  panel.appendChild(det);
+  body.appendChild(det);
 
   const act = el("div", { class: "pp-actions" });
   const printBtn = el("button", { class: "primary", type: "button" }, "列印／另存 PDF");
@@ -370,7 +398,7 @@ function buildPanel(rebuild) {
   reset.addEventListener("click", () => { Object.keys(saved).filter((k) => k.startsWith("--")).forEach((k) => { delete saved[k]; root.style.removeProperty(k); }); persist(); location.reload(); });
   const status = el("span", { class: "pp-status" });
   act.append(printBtn, reset, status);
-  panel.appendChild(act);
+  body.appendChild(act);
   return { panel, printBtn, setStatus: (t) => (status.textContent = t) };
 }
 
