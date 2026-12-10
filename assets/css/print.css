@@ -1,0 +1,114 @@
+/* ==========================================================================
+   print.css：「/print/ PDF 彙整頁」專用
+   - 只在 body.print-page 底下生效，不影響其他頁面。
+   - 版面、間距、邊界全部讀 tokens.css 的 --print-* 變數（頁面上的調整面板也是改這些變數）。
+   - 螢幕上顯示「紙張預覽」，列印時去掉面板，輸出同樣的版面。
+   ========================================================================== */
+
+body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-height: var(--print-line-height); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---------- 調整面板（只在螢幕上） ---------- */
+.pp-panel { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); padding: 12px 20px; font-size: 13px; line-height: 1.5; font-family: var(--font); }
+.pp-panel h1 { font-size: 16px; margin: 0 0 6px; }
+.pp-panel p { margin: 0 0 8px; color: var(--text-soft); }
+.pp-panel details { margin: 6px 0; }
+.pp-panel summary { cursor: pointer; font-weight: 700; }
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 18px; margin: 8px 0; }
+.pp-grid label { display: flex; flex-direction: column; gap: 2px; }
+.pp-grid input[type=number], .pp-grid select { font: inherit; padding: 3px 6px; width: 100%; }
+.pp-checks { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0; }
+.pp-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.pp-actions button { font: inherit; padding: 7px 18px; border-radius: 999px; border: 1px solid var(--text); background: var(--bg); cursor: pointer; }
+.pp-actions button.primary { background: var(--text); color: var(--white); }
+.pp-actions button:disabled { opacity: .4; cursor: wait; }
+.pp-status { color: var(--text-soft); }
+
+/* ---------- 紙張預覽（螢幕）：寬度由 JS 依紙張大小與左右邊界寫進 --pp-paper-w ---------- */
+.pp-doc { width: var(--pp-paper-w, 1000px); max-width: none; margin: 20px auto 60px; background: #fff; padding: 12mm 0; }
+.pp-doc, .pp-doc * { box-sizing: border-box; }
+
+/* ---------- 把網站頁面攤平成紙上的樣子 ---------- */
+.pp-doc .wrap { max-width: none; padding: 0; margin: 0; }
+.pp-doc .section { padding-top: var(--print-section-gap); }
+.pp-doc .section--soft { background: var(--bg-soft); padding: var(--print-section-gap) 4mm; margin-top: var(--print-section-gap); }
+.pp-doc .section--soft > .wrap { padding: 0; }
+.pp-doc .page-head { padding-top: 0; }
+.pp-doc h1 { font-size: 30pt; }
+.pp-doc .title-row h1 { font-size: 40pt; }
+.pp-doc h2 { font-size: 17pt; margin-bottom: var(--print-block-gap); }
+.pp-doc h3 { font-size: 12.5pt; }
+.pp-doc p { margin-bottom: var(--print-para-gap); }
+.pp-doc .lead { font-size: 12pt; max-width: var(--measure-wide); }
+.pp-doc .eyebrow { font-size: 8pt; }
+.pp-doc .prose { max-width: none; }
+.pp-doc .two-col { grid-template-columns: 1fr 1fr; gap: var(--print-col-gap); }
+.pp-doc .cards, .pp-doc .compare, .pp-doc .app-cards, .pp-doc .skills { grid-template-columns: 1fr 1fr; gap: var(--print-block-gap); }
+.pp-doc .compare--stack { grid-template-columns: 1fr; }
+.pp-doc .app-card--future { grid-column: 1 / -1; }
+.pp-doc .arch { grid-template-columns: repeat(5, 1fr); gap: 3mm; }
+.pp-doc .flow { grid-template-columns: repeat(4, 1fr); }
+.pp-doc .shots { grid-template-columns: repeat(5, 1fr); gap: 4mm; max-width: none; width: auto; left: 0; transform: none; margin: var(--print-block-gap) 0 0; }
+.pp-doc .pair { grid-template-columns: 1fr 1fr; max-width: none; gap: var(--print-col-gap); margin: 0; }
+.pp-doc .pair-title { margin: var(--print-block-gap) 0 3mm; }
+.pp-doc[data-orient="portrait"] .arch { grid-template-columns: repeat(3, 1fr); }
+.pp-doc[data-orient="portrait"] .shots { grid-template-columns: repeat(3, 1fr); }
+.pp-doc[data-orient="portrait"] .two-col { gap: 7mm; }
+
+.pp-doc img { max-height: var(--print-img-max-h); object-fit: contain; }
+.pp-doc .shot img, .pp-doc .pair img { max-height: var(--print-shot-max-h); width: auto; max-width: 100%; margin: 0 auto; }
+.pp-doc .ph { aspect-ratio: auto; background: none; padding: 0; display: block; }
+.pp-doc .ph .ph__img { height: auto; max-height: var(--print-img-max-h); object-fit: contain; }
+.pp-doc .app-icon .ph__img { max-height: none; object-fit: cover; }
+.pp-doc .app-icon--xl { box-shadow: none; }
+.pp-doc .gallery__row { gap: var(--print-block-gap); }
+.pp-doc .gallery__row .ph__img { max-height: 90mm; }
+.pp-doc .ph--square .ph__img { aspect-ratio: 1; object-fit: cover; }
+.pp-doc .compare__item, .pp-doc .card, .pp-doc .app-card, .pp-doc .arch > div { border-radius: 3mm; }
+.pp-doc .facts { gap: 3mm; }
+.pp-doc .card__body { padding: 4mm 5mm 5mm; }
+
+/* 不該出現在紙上的互動元件（保險：JS 已移除大部分） */
+.pp-doc .site-header, .pp-doc .site-footer, .pp-doc .todo, .pp-doc [data-demo], .pp-doc iframe, .pp-doc video, .pp-doc .btn[aria-disabled="true"] { display: none !important; }
+.pp-doc .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* ---------- 封面、目錄、作品間的說明 ---------- */
+.pp-cover { min-height: var(--pp-page-h, 170mm); display: flex; flex-direction: column; justify-content: center; }
+.pp-cover .pp-eyebrow { font-family: var(--font-en); letter-spacing: .2em; text-transform: uppercase; font-size: 10pt; color: var(--text-soft); }
+.pp-cover h1 { font-size: 46pt; margin: 6mm 0 3mm; }
+.pp-cover .pp-sub { font-size: 14pt; color: var(--text-soft); max-width: var(--measure-wide); }
+.pp-cover .pp-meta { margin-top: 14mm; font-size: 10pt; color: var(--text-soft); }
+.pp-cover .pp-bar { width: 24mm; height: 1.2mm; background: var(--accent); margin-top: 8mm; }
+.pp-toc h2 { margin-bottom: var(--print-block-gap); }
+.pp-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--print-block-gap); }
+.pp-toc li > a { font-size: 14pt; font-weight: 700; text-decoration: none; }
+.pp-toc li > a span { font-family: var(--font-en); color: var(--accent); margin-right: 3mm; }
+.pp-toc li p { margin: 1mm 0 0; color: var(--text-soft); font-size: 10pt; }
+.pp-toc ul { list-style: none; margin: 1mm 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 9.5pt; color: var(--text-soft); }
+.pp-role { border-left: 1.2mm solid var(--accent); background: var(--accent-soft); padding: 4mm 5mm; margin: var(--print-block-gap) 0 0; border-radius: 0 3mm 3mm 0; }
+.pp-role h3 { margin: 0 0 2mm; }
+.pp-role p { margin: 0; }
+.pp-model { display: grid; grid-template-columns: 1fr 1fr; gap: var(--print-col-gap); align-items: center; margin-top: var(--print-block-gap); }
+.pp-model img { width: 100%; max-height: 120mm; object-fit: contain; background: var(--bg-soft); border-radius: 3mm; }
+.pp-model ol { margin: 0; padding-left: 1.4em; }
+.pp-model li { margin-bottom: 3mm; }
+.pp-board img { max-height: 120mm; width: auto; margin: 0 auto; }
+.pp-booklet { display: grid; grid-template-columns: repeat(var(--print-booklet-cols), 1fr); gap: 3mm; margin-top: var(--print-block-gap); }
+.pp-booklet img { width: 100%; height: auto; max-height: none; box-shadow: 0 0 0 .3mm var(--line); }
+
+/* ---------- 換頁規則 ---------- */
+.pp-work, .pp-cover, .pp-toc { break-before: page; }
+.pp-cover { break-before: auto; }
+.pp-doc h1, .pp-doc h2, .pp-doc h3, .pp-doc .eyebrow, .pp-doc .pair-title, .pp-doc .lead { break-after: avoid; }
+.pp-doc .arch, .pp-doc .flow, .pp-doc .roadmap, .pp-doc .two-col > .prose { break-inside: avoid; }
+.pp-doc figure, .pp-doc .card, .pp-doc .app-card, .pp-doc .pair, .pp-doc .shot, .pp-doc .arch > div, .pp-doc .flow li,
+.pp-doc .facts li, .pp-doc .diagram, .pp-doc .pp-role, .pp-doc .pp-model, .pp-doc .skills > div, .pp-doc .gallery__row, .pp-doc .shots, .pp-doc .pp-booklet img, .pp-doc li, .pp-doc p { break-inside: avoid; }
+.pp-doc .pp-booklet, .pp-doc .shots { break-inside: auto; }
+.pp-doc .shot { break-inside: avoid; }
+.pp-work > .section + .section, .pp-work > .section--soft { break-before: var(--print-section-break); }
+
+/* ---------- 列印 ---------- */
+@media print {
+  body.print-page { background: #fff; }
+  .pp-panel { display: none !important; }
+  .pp-doc { width: auto; margin: 0; padding: 0; }
+}

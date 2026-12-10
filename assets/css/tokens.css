@@ -45,3 +45,40 @@
   :root { --gutter: 40px; }
 }
 
+
+/* ==========================================================================
+   列印／PDF 輸出（/print/ 頁使用）
+   這一區的數值是「預設值」。/print/ 頁的調整面板可以暫時覆寫（存在瀏覽器裡），
+   想改預設就改這裡。長度單位用 mm 或 pt。
+   ========================================================================== */
+:root {
+  /* 紙張與邊界（@page） */
+  --print-page-size: A4 landscape;   /* A4 landscape（橫式）／A4 portrait（直式）／A3 landscape … */
+  --print-margin-top: 14mm;
+  --print-margin-right: 16mm;
+  --print-margin-bottom: 16mm;
+  --print-margin-left: 16mm;
+
+  /* 文字 */
+  --print-font-size: 10.5pt;
+  --print-line-height: 1.7;
+
+  /* 間距 */
+  --print-section-gap: 12mm;         /* 區塊（section）與區塊之間 */
+  --print-block-gap: 6mm;            /* 區塊內：標題與內容、圖與圖之間 */
+  --print-para-gap: 0.7em;           /* 段落與段落之間 */
+  --print-col-gap: 10mm;             /* 左右欄之間 */
+
+  /* 圖片 */
+  --print-img-max-h: 150mm;          /* 一般圖片的最大高度 */
+  --print-shot-max-h: 105mm;         /* App 截圖（直式手機畫面）的最大高度 */
+
+  /* 換頁 */
+  --print-section-break: auto;       /* 每個區塊是否另起一頁：auto（自動）或 page（每個區塊都換頁） */
+  --print-booklet-cols: 6;           /* 衣構學讀本縮圖每排幾頁 */
+  --print-image-dpi: 200;            /* 圖片輸出解析度：越低檔案越小（臺科等要求 PDF ≤ 30MB） */
+  --print-image-quality: 0.85;       /* JPEG 品質 0.1–1 */
+
+  /* 顏色（紙上用；保持和網站一致） */
+  --print-footer-color: #8a8a8e;
+}

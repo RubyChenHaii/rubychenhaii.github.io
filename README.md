@@ -61,3 +61,11 @@ python3 -m http.server 8000
 ### 文字行寬
 
 行寬有三組固定值，定義在 `tokens.css`：`--measure-narrow`（28em）、`--measure`（40em，標準）、`--measure-wide`（56em）。在文字區塊加上 class 即可套用：`measure-narrow`、`measure`、`measure-wide`，或 `measure-none`（不限寬）。`.lead` 與 `.prose` 預設使用標準值；一般 `<p>` 不限寬。
+
+## 輸出 PDF 作品集
+
+開啟 `/print/`（本機：`python3 -m http.server 8000` 後開 `http://localhost:8000/print/`）。這頁會讀取目前網站上的各作品頁，去掉導覽列、影片、3D 模型、線上 demo 與「待補」註解，排成可直接列印的版本；網站更新後重新開啟即為最新版。
+
+- 順序與要收錄的作品：`assets/js/print.js` 最上方的 `WORKS`。
+- 邊界、間距、字級、圖片解析度等預設值：`assets/css/tokens.css` 最下方的 `--print-*` 變數；頁面上的面板也可以暫時調整。
+- 版面規則：`assets/css/print.css`（只作用於 `/print/`）。
