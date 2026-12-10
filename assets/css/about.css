@@ -9,3 +9,7 @@
 .skills h3 { font-size: 17px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
 .skills ul { margin: 0; padding-left: 1.2em; color: var(--text-soft); font-size: 15px; }
 
+
+/* 頁面最底下的小入口：進入 /print/ PDF 輸出頁 */
+.print-entry { margin-top: var(--section-gap); text-align: right; }
+.btn--small { padding: 6px 14px; font-size: 13px; color: var(--text-soft); border-color: var(--line); }
