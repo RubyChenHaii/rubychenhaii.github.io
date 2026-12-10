@@ -1,5 +1,5 @@
-/* Priorities 頁專用 */
-.title-row h1 {
+/* Priorities 頁專用（只套用在標題區加了 title-row--priorities 的地方，避免 /print/ 彙整時影響其他作品） */
+.title-row--priorities h1 {
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: var(--priorities-title-size);

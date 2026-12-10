@@ -86,7 +86,7 @@ CONTROLS.forEach((g) => g.items.forEach((c) => { defaults[c.v] = cs.getPropertyV
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { /* ignore */ }
 let enabled = saved.__pages || WORKS.filter((w) => !w.optional).map((w) => w.key);
-let options = { footer: true, toc: true, ...(saved.__opts || {}) };
+let options = { footer: true, toc: true, zoom: 50, booklet: "none", ...(saved.__opts || {}) };
 const settings = () => Object.fromEntries(CONTROLS.flatMap((g) => g.items).map((c) => [c.v, saved[c.v] ?? defaults[c.v]]));
 const persist = () => localStorage.setItem(STORE, JSON.stringify({ ...saved, __pages: enabled, __opts: options }));
 
@@ -110,10 +110,43 @@ function applySettings() {
   const footer = options.footer ? `
     @bottom-left { content: "${AUTHOR}　作品集"; font: 8pt var(--font-en); color: var(--print-footer-color); }
     @bottom-right { content: counter(page); font: 8pt var(--font-en); color: var(--print-footer-color); }` : "";
+  root.style.setProperty("--pp-screen-break", s["--print-section-break"] === "page" ? "column" : "auto");
+  scheduleLayout();
   st.textContent = `
     @page { size: ${s["--print-page-size"]}; margin: ${s["--print-margin-top"]} ${s["--print-margin-right"]} ${s["--print-margin-bottom"]} ${s["--print-margin-left"]}; ${footer} }
     @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }`;
 }
+
+// ---------- 逐頁預覽 ----------
+// 做法：用 CSS 多欄（每一欄 = 一張紙的內容區，欄高 = 紙高）讓瀏覽器照分頁規則切開內容，
+// 再用背景畫出每張紙；寬度依頁數撐開。列印時（@media print）這些全部還原成一般流動排版。
+let layoutRaf;
+function scheduleLayout() { cancelAnimationFrame(layoutRaf); layoutRaf = requestAnimationFrame(layoutPages); }
+function layoutPages() {
+  const doc = $(".pp-doc"), scale = $(".pp-scale");
+  if (!doc || !scale) return;
+  const s = settings();
+  const [size, orient] = s["--print-page-size"].split(/\s+/);
+  const [pw, ph] = PAPER_MM[size] || PAPER_MM.A4;
+  const W = orient === "landscape" ? ph : pw, H = orient === "landscape" ? pw : ph;
+  const mT = num(s["--print-margin-top"]), mR = num(s["--print-margin-right"]), mB = num(s["--print-margin-bottom"]), mL = num(s["--print-margin-left"]);
+  const innerW = W - mL - mR, innerH = H - mT - mB, gap = mL + mR, unit = innerW + gap;
+  const st = doc.style;
+  st.transform = "none";
+  st.padding = `${mT}mm ${mR}mm ${mB}mm ${mL}mm`;
+  st.height = innerH + "mm"; st.columnGap = gap + "mm"; st.columnWidth = "auto"; st.columnCount = "1"; st.width = innerW + "mm";
+  const mmPx = 96 / 25.4;
+  const extent = doc.scrollWidth - mL * mmPx;                 // 第一輪：一欄寬、其餘溢出，量出總寬
+  const n = Math.max(1, Math.round((extent + gap * mmPx) / (unit * mmPx)));
+  st.columnCount = String(n); st.width = n * innerW + (n - 1) * gap + "mm";
+  st.backgroundSize = `${unit}mm 100%`;
+  doc.dataset.pages = n;
+  const z = options.zoom / 100;
+  st.transform = `scale(${z})`;
+  scale.style.width = doc.offsetWidth * z + "px"; scale.style.height = doc.offsetHeight * z + "px";
+  const info = $(".pp-pages"); if (info) info.textContent = `預覽共 ${n} 頁（${size} ${orient === "landscape" ? "橫式" : "直式"}）`;
+}
+window.addEventListener("resize", () => scheduleLayout());
 
 // ---------- 4. 取得並清理各作品頁 ----------
 async function fetchMain(url) {
@@ -167,18 +200,28 @@ async function cleanWork(work, main) {
     m.replaceWith(wrap);
   }
 
-  // 翻頁讀本 → 縮圖總覽
+  // 翻頁讀本：預設整段不放；選「縮圖總覽」才把全部頁面排成縮圖
   if (work.booklet) {
     const flip = main.querySelector(".flip");
     if (flip) {
-      const text = main.textContent;
-      const n = +(text.match(/共\s*(\d+)\s*頁/) || [])[1] || 36;
-      const grid = el("div", { class: "pp-booklet" });
-      for (let i = 1; i <= n; i++) grid.appendChild(el("img", { src: `${work.booklet.base}${String(i).padStart(2, "0")}.${work.booklet.ext}`, alt: `讀本第 ${i} 頁`, loading: "eager" }));
-      flip.replaceWith(grid);
-      main.querySelectorAll(".flip__count, .note").forEach((x) => x.remove());
+      if (options.booklet === "none") {
+        (flip.closest("section") || flip).remove();
+      } else {
+        const n = +(main.textContent.match(/共\s*(\d+)\s*頁/) || [])[1] || 36;
+        const grid = el("div", { class: "pp-booklet" });
+        for (let i = 1; i <= n; i++) grid.appendChild(el("img", { src: `${work.booklet.base}${String(i).padStart(2, "0")}.${work.booklet.ext}`, alt: `讀本第 ${i} 頁`, loading: "eager" }));
+        flip.replaceWith(grid);
+        main.querySelectorAll(".flip__count, .note").forEach((x) => x.remove());
+      }
     }
   }
+
+  // 區塊編號（01、02…）：拿掉 demo、讀本等區塊後會跳號，這裡依順序重排
+  let k = 0;
+  main.querySelectorAll(".eyebrow").forEach((e) => {
+    const m = e.textContent.match(/^(\d\d)(\s.*)$/);
+    if (m) { k++; e.textContent = String(k).padStart(2, "0") + m[2]; }
+  });
 
   // 連結：站內連結（導覽、#錨點）在紙上沒有用，拆成純文字；外部連結保留（PDF 裡可點）
   main.querySelectorAll("a[href]").forEach((a) => {
@@ -230,7 +273,7 @@ async function optimizeImages(status) {
   for (const img of imgs) {
     if (token !== optToken) return;                       // 設定又改了，這一輪作廢
     const orig = img.dataset.orig || (img.dataset.orig = img.currentSrc || img.src);
-    const r = img.getBoundingClientRect();
+    const zr = img.getBoundingClientRect(), zf = options.zoom / 100, r = { width: zr.width / zf, height: zr.height / zf };
     if (!r.width || !r.height) continue;
     const src = await loadImg(orig);
     if (!src) continue;
@@ -255,6 +298,7 @@ async function optimizeImages(status) {
     if (done % 10 === 0) status(`圖片最佳化 ${done}/${imgs.length}…`);
   }
   await Promise.all(imgs.map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
+  scheduleLayout();
   status(`完成：${imgs.length} 張圖片，最佳化後約 ${(after / 1048576).toFixed(1)} MB（不含文字與向量）。`);
 }
 let optTimer;
@@ -364,6 +408,13 @@ function buildPanel(rebuild) {
     checks.appendChild(l);
   });
   body.appendChild(el("div", { class: "pp-sub" }, "內容")); body.appendChild(checks);
+  const bk = el("label", { class: "pp-inline" }, `衣構學讀本 <select><option value="none">不放（排除）</option><option value="thumbs">放縮圖總覽</option></select>`);
+  bk.lastChild.value = options.booklet;
+  bk.lastChild.addEventListener("change", () => { options.booklet = bk.lastChild.value; persist(); rebuild(); });
+  body.appendChild(bk);
+  const zm = el("label", { class: "pp-inline" }, `預覽縮放 <input type="range" min="25" max="100" step="5" value="${options.zoom}"> <span>${options.zoom}%</span>`);
+  zm.querySelector("input").addEventListener("input", (e) => { options.zoom = +e.target.value; zm.querySelector("span").textContent = options.zoom + "%"; persist(); layoutPages(); });
+  body.appendChild(zm);
 
   const det = el("details"); det.appendChild(el("summary", {}, "版面設定（邊界、間距、字級…）"));
   const s = settings();
@@ -397,6 +448,7 @@ function buildPanel(rebuild) {
   const reset = el("button", { type: "button" }, "還原預設值");
   reset.addEventListener("click", () => { Object.keys(saved).filter((k) => k.startsWith("--")).forEach((k) => { delete saved[k]; root.style.removeProperty(k); }); persist(); location.reload(); });
   const status = el("span", { class: "pp-status" });
+  body.appendChild(el("p", { class: "pp-pages" }));
   act.append(printBtn, reset, status);
   body.appendChild(act);
   return { panel, printBtn, setStatus: (t) => (status.textContent = t) };
@@ -405,6 +457,8 @@ function buildPanel(rebuild) {
 // ---------- 啟動 ----------
 (async function main() {
   const holder = el("div", { class: "pp-doc" });
+  const stage = el("div", { class: "pp-stage" }), scaleBox = el("div", { class: "pp-scale" });
+  scaleBox.appendChild(holder); stage.appendChild(scaleBox);
   let ui;
   let running = false, again = false;
   const rebuild = async () => {
@@ -415,7 +469,7 @@ function buildPanel(rebuild) {
     if (again) { again = false; rebuild(); }
   };
   ui = buildPanel(rebuild);
-  document.body.append(ui.panel, holder);
+  document.body.append(ui.panel, stage);
   applySettings();
   window.addEventListener("beforeprint", applySettings);
   await rebuild();
