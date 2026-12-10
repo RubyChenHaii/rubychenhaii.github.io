@@ -30,9 +30,17 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-actions button:disabled { opacity: .4; cursor: wait; }
 .pp-status { color: var(--text-soft); }
 
-/* ---------- 紙張預覽（螢幕）：寬度由 JS 依紙張大小與左右邊界寫進 --pp-paper-w ---------- */
-.pp-doc { width: var(--pp-paper-w, 1000px); max-width: none; margin: 20px auto 60px; box-shadow: 0 2px 20px rgba(0,0,0,.12); background: #fff; padding: 12mm 0; }
-.pp-doc, .pp-doc * { box-sizing: border-box; }
+/* ---------- 逐頁預覽（螢幕）----------
+   .pp-doc 是多欄容器：每欄 = 一張紙的內容區，欄與欄之間 = 右邊界 + 下一張的左邊界。
+   尺寸、欄數由 print.js 的 layoutPages() 依紙張與邊界設定；背景畫出每張紙。 */
+.pp-stage { overflow: auto; padding: 24px; min-height: 100vh; }
+.pp-scale { position: relative; }
+.pp-doc { box-sizing: content-box; transform-origin: 0 0; column-fill: auto; position: absolute; left: 0; top: 0; background-color: #e9e9e7; background-image: linear-gradient(to right, #fff calc(100% - 6px), transparent 0); background-repeat: repeat-x; box-shadow: 0 2px 20px rgba(0,0,0,.12); }
+.pp-doc * { box-sizing: border-box; }
+.pp-pages { font-size: 12px; }
+.pp-inline { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.pp-inline select { font: inherit; padding: 3px 6px; }
+.pp-inline input[type=range] { flex: 1; }
 
 /* ---------- 把網站頁面攤平成紙上的樣子 ---------- */
 .pp-doc .wrap { max-width: none; padding: 0; margin: 0; }
@@ -103,7 +111,8 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-booklet img { width: 100%; height: auto; max-height: none; box-shadow: 0 0 0 .3mm var(--line); }
 
 /* ---------- 換頁規則 ---------- */
-.pp-work, .pp-cover, .pp-toc { break-before: page; }
+/* 螢幕預覽是多欄排版，強制換頁要用 column；列印時才是真正的 page（見檔尾 @media print） */
+.pp-work, .pp-toc { break-before: column; }
 .pp-cover { break-before: auto; }
 .pp-doc h1, .pp-doc h2, .pp-doc h3, .pp-doc .eyebrow, .pp-doc .pair-title, .pp-doc .lead { break-after: avoid; }
 .pp-doc .arch, .pp-doc .flow, .pp-doc .roadmap, .pp-doc .two-col > .prose { break-inside: avoid; }
@@ -111,11 +120,15 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-doc .facts li, .pp-doc .diagram, .pp-doc .pp-role, .pp-doc .pp-model, .pp-doc .skills > div, .pp-doc .gallery__row, .pp-doc .shots, .pp-doc .pp-booklet img, .pp-doc li, .pp-doc p { break-inside: avoid; }
 .pp-doc .pp-booklet, .pp-doc .shots { break-inside: auto; }
 .pp-doc .shot { break-inside: avoid; }
-.pp-work > .section + .section, .pp-work > .section--soft { break-before: var(--print-section-break); }
+.pp-work > .section + .section, .pp-work > .section--soft { break-before: var(--pp-screen-break, auto); }
 
 /* ---------- 列印 ---------- */
 @media print {
+  .pp-work, .pp-toc { break-before: page; }
+  .pp-work > .section + .section, .pp-work > .section--soft { break-before: var(--print-section-break); }
   body.print-page { background: #fff; }
   .pp-panel { display: none !important; }
-  .pp-doc { width: auto; margin: 0; padding: 0; }
+  .pp-stage { overflow: visible; padding: 0; min-height: 0; }
+  .pp-scale { width: auto !important; height: auto !important; position: static; }
+  .pp-doc { position: static; width: auto !important; height: auto !important; padding: 0 !important; transform: none !important; columns: auto !important; column-gap: normal !important; background: none !important; box-shadow: none; }
 }
