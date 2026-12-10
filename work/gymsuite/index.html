@@ -91,7 +91,6 @@
   <section class="section wrap">
     <p class="eyebrow">04 套件裡的 App</p>
     <h2>目前的兩個 App</h2>
-    <div class="todo" style="margin-bottom:20px">草稿：以下文字整理自 README，之後由 Jerry 修改。</div>
     <div class="app-cards">
       <article class="app-card reveal">
         <span class="app-icon app-icon--lg" data-img="/assets/images/gymsuite/icon-gymreco.png" aria-hidden="true">R</span>
@@ -164,7 +163,59 @@
   </section>
 
   <section class="section wrap">
-    <p class="eyebrow">06 設計過程</p>
+    <p class="eyebrow">06 資訊設計</p>
+    <h2>從一筆紀錄到一張圖、一句話</h2>
+    <p class="lead">GymStats 不直接畫原始資料。每筆紀錄先被整理成統一的格式，再分流成圖表、洞察短句與成就，三者讀同一份整理後的資料，所以看到的數字永遠一致。</p>
+    <svg class="diagram reveal" viewBox="0 0 760 270" role="img" aria-label="資料流程：GymReco 的訓練紀錄經過正規化，分成圖表資料、洞察短句規則、成就規則三條路，最後呈現在畫面上">
+      <rect class="box" x="10" y="95" width="150" height="80" rx="12"/>
+      <text x="85" y="130" text-anchor="middle" font-weight="700">訓練紀錄</text>
+      <text class="small" x="85" y="152" text-anchor="middle">GymReco 的 JSON</text>
+      <line class="arrow" x1="164" y1="135" x2="196" y2="135"/>
+      <polygon class="arrow-head" points="204,135 192,128 192,142"/>
+      <rect class="box box--suite" x="208" y="95" width="150" height="80" rx="12"/>
+      <text x="283" y="130" text-anchor="middle" font-weight="700">正規化</text>
+      <text class="small" x="283" y="152" text-anchor="middle">單位換算、依日期整理</text>
+      <line class="arrow" x1="362" y1="120" x2="418" y2="50"/>
+      <line class="arrow" x1="362" y1="135" x2="418" y2="135"/>
+      <line class="arrow" x1="362" y1="150" x2="418" y2="220"/>
+      <rect class="box" x="424" y="16" width="170" height="68" rx="12"/>
+      <text x="509" y="46" text-anchor="middle" font-weight="700">圖表資料</text>
+      <text class="small" x="509" y="66" text-anchor="middle">依動作類型決定畫法</text>
+      <rect class="box" x="424" y="101" width="170" height="68" rx="12"/>
+      <text x="509" y="131" text-anchor="middle" font-weight="700">洞察短句</text>
+      <text class="small" x="509" y="151" text-anchor="middle">比較最近與先前的表現</text>
+      <rect class="box" x="424" y="186" width="170" height="68" rx="12"/>
+      <text x="509" y="216" text-anchor="middle" font-weight="700">成就</text>
+      <text class="small" x="509" y="236" text-anchor="middle">規則逐條檢查</text>
+      <line class="arrow" x1="598" y1="50" x2="636" y2="120"/>
+      <line class="arrow" x1="598" y1="135" x2="636" y2="135"/>
+      <line class="arrow" x1="598" y1="220" x2="636" y2="150"/>
+      <rect class="box box--store" x="642" y="95" width="108" height="80" rx="12"/>
+      <text x="696" y="130" text-anchor="middle" font-weight="700">畫面</text>
+      <text class="small" x="696" y="152" text-anchor="middle">首頁・統計・成就</text>
+    </svg>
+    <div class="two-col" style="margin-top:32px">
+      <div class="prose reveal">
+        <h3>圖表：形式跟著動作走</h3>
+        <ul class="facts">
+          <li><strong>不同動作，不同畫法</strong>負重與徒手動作看「每組幾下」，用堆疊長條；總量用折線並依重量分線；跑步則看距離或配速，配速越快、線畫得越高，讓「變好」永遠是往上。</li>
+          <li><strong>縱軸跟著畫面走</strong>只依目前看得到的日期自動縮放刻度，刻度取 1、2、5、10 的倍數，滑動時上限平順地靠過去，不讓一次極端值把其他日子壓扁。</li>
+          <li><strong>細節按需出現</strong>預設只顯示趨勢；長按任一點才跳出確切數字，畫面保持乾淨。</li>
+        </ul>
+      </div>
+      <div class="prose reveal">
+        <h3>文字：把曲線翻成一句話</h3>
+        <ul class="facts">
+          <li><strong>規則清單，不是寫死的句子</strong>每條短句都是「判斷條件＋措辭＋呈現樣式」：例如把最近三次的平均，和更早三次的平均比較，差距在 ±10% 內算穩定，超過才說上升或下降。</li>
+          <li><strong>時間用語會變</strong>14 天內說「最近」「上次」，更久以前改寫日期；在單日頁則站在那一天說「到這天為止」，避免過期的資訊誤導。</li>
+          <li><strong>同一句話，四種分量</strong>依重要性呈現為引言、重點數字、狀態圖示或迷你圖；只有大尺寸的 Tile 才放得下迷你圖。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <p class="eyebrow">07 設計過程</p>
     <h2>草圖與成品</h2>
     <p class="lead">GymStats 的每個畫面都先在草圖階段想清楚版面與資訊順序。左邊是草圖，右邊是上線後的畫面。</p>
     <div class="pairs">
@@ -217,7 +268,7 @@
 
   <section class="section section--soft" id="demo">
     <div class="wrap">
-      <p class="eyebrow">07 Demo</p>
+      <p class="eyebrow">08 Demo</p>
       <h2>直接試試看</h2>
       <p class="lead">預設是整合版 GymSuite：在 GymReco 記錄、到 GymStats 看分析；也可以切換看兩個獨立版本。</p>
 
@@ -246,7 +297,7 @@
   <section class="section wrap">
     <div class="two-col">
       <div class="prose">
-        <p class="eyebrow">08 迭代紀錄</p>
+        <p class="eyebrow">09 迭代紀錄</p>
         <h2>GymStats v1 的迭代</h2>
         <ul class="facts">
           <li><strong>洞察短句</strong>從單純的數字圖表，加上每天輪換的一句話，讓人不用自己解讀曲線。</li>
@@ -257,7 +308,7 @@
         <div class="todo" style="margin-top:16px">待補：Jerry 補上每筆的日期，以及當時的使用回饋。</div>
       </div>
       <div class="prose">
-        <p class="eyebrow">09 關於這個專案</p>
+        <p class="eyebrow">10 關於這個專案</p>
         <h2>獨立專案</h2>
         <p>GymSuite、GymReco、GymStats 是獨立於這個作品集網站的專案，原始碼公開在 GitHub，各自採用自己的授權：GymSuite 外殼與 GymReco 採 MIT，GymStats 程式碼採 GPL-3.0-or-later、圖像素材採 CC BY-NC 4.0；與本站的作品內容授權不同。</p>
         <div class="btn-row">
