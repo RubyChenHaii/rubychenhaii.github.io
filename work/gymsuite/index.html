@@ -68,13 +68,16 @@
     <p class="lead">GymSuite 是外殼，GymReco、GymStats 是裝在裡面的 App。之後新增的 App 也會放進同一個外殼，直接使用已經存在的資料。</p>
     <svg class="diagram reveal" viewBox="0 0 760 300" role="img" aria-label="GymSuite 外殼內有 GymReco、GymStats 與未來的 App，下方是共享的 localStorage 資料層；GymReco 的訓練紀錄流向 GymStats">
       <rect class="box box--suite" x="10" y="10" width="740" height="280" rx="18"/>
-      <text x="30" y="38">GymSuite（整合外殼）</text>
+      <image href="/assets/images/gymsuite/icon-gymsuite.png" x="26" y="20" width="30" height="30" clip-path="inset(0 round 7px)"/>
+      <text x="64" y="42">GymSuite（整合外殼）</text>
       <rect class="box" x="40" y="66" width="200" height="110" rx="14"/>
-      <text x="140" y="116" text-anchor="middle" font-weight="700">GymReco</text>
-      <text class="small" x="140" y="140" text-anchor="middle">記錄訓練</text>
+      <image href="/assets/images/gymsuite/icon-gymreco.png" x="118" y="76" width="44" height="44" clip-path="inset(0 round 10px)"/>
+      <text x="140" y="144" text-anchor="middle" font-weight="700">GymReco</text>
+      <text class="small" x="140" y="164" text-anchor="middle">記錄訓練</text>
       <rect class="box" x="280" y="66" width="200" height="110" rx="14"/>
-      <text x="380" y="116" text-anchor="middle" font-weight="700">GymStats</text>
-      <text class="small" x="380" y="140" text-anchor="middle">分析與回顧</text>
+      <image href="/assets/images/gymsuite/icon-gymstats.png" x="358" y="76" width="44" height="44" clip-path="inset(0 round 10px)"/>
+      <text x="380" y="144" text-anchor="middle" font-weight="700">GymStats</text>
+      <text class="small" x="380" y="164" text-anchor="middle">分析與回顧</text>
       <rect class="box box--future" x="520" y="66" width="200" height="110" rx="14"/>
       <text x="620" y="116" text-anchor="middle" font-weight="700">未來的 App</text>
       <text class="small" x="620" y="140" text-anchor="middle">同樣使用共享資料</text>
@@ -114,8 +117,7 @@
             <li><strong>讀得懂你訓練的短句</strong>從最近的訓練挑出趨勢，每天輪換一句；用語隨事情多久以前調整，部分附重點數字或迷你圖。</li>
             <li><strong>貼合動作的圖表與理想區間</strong>負重用堆疊長條加折線，跑步看距離或配速；達到目標的長條戴上皇冠。</li>
             <li><strong>成就與專屬首頁</strong>四個稀有度的像素風成就，加上可自由排列的 Tile 首頁。</li>
-            <li><strong>隨處可用</strong>PWA、可離線、深淺色跟隨系統、中英雙語。在套件內即時唯讀讀取 GymReco，單獨使用則匯入 JSON。</li>
-          </ul>
+            </ul>
         </div>
       </article>
       <article class="app-card app-card--future reveal">
