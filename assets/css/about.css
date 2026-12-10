@@ -13,3 +13,11 @@
 /* 頁面最底下的小入口：進入 /print/ PDF 輸出頁 */
 .print-entry { margin-top: var(--section-gap); text-align: right; }
 .btn--small { padding: 6px 14px; font-size: 13px; color: var(--text-soft); border-color: var(--line); }
+
+/* DIGI+ 實習成果 */
+.hypo { display: grid; gap: 28px; grid-template-columns: 1fr; margin-top: 28px; }
+@media (min-width: 900px) { .hypo { grid-template-columns: repeat(3, 1fr); } }
+.hypo figure { margin: 0; }
+.hypo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.hypo figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.hypo figcaption strong { display: block; color: var(--text); font-size: 15px; }

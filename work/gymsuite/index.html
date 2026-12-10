@@ -295,18 +295,42 @@
   </section>
 
   <section class="section wrap">
-    <div class="two-col">
-      <div class="prose">
-        <p class="eyebrow">09 迭代紀錄</p>
-        <h2>GymStats v1 的迭代</h2>
-        <ul class="facts">
-          <li><strong>洞察短句</strong>從單純的數字圖表，加上每天輪換的一句話，讓人不用自己解讀曲線。</li>
-          <li><strong>理想區間</strong>讓使用者替實際做過的重量設目標，達標的長條戴上皇冠。</li>
-          <li><strong>成就系統</strong>用規則驅動並分四個稀有度；第一次匯入時，整份歷史成就一次重播。</li>
-          <li><strong>自訂首頁</strong>首頁改為可拖曳、縮放的 Tile，每個人最在意的資訊不同。</li>
-        </ul>
-        <div class="todo" style="margin-top:16px">待補：Jerry 補上每筆的日期，以及當時的使用回饋。</div>
+    <p class="eyebrow">09 設計決策</p>
+    <h2>圖表是怎麼改出來的</h2>
+    <p class="lead">GymReco 完成後，我一直在想：怎麼從它有限的資料結構裡，榨出對使用者真正有意義的分析？我先找幾位同樣健身的朋友使用 GymReco 並給回饋，GymStats 就是我的答案；之後朋友們的回饋也讓我認為這個方向是成功的。下面是三個在草圖與開發中反覆推翻、最後定案的決定。</p>
+    <div class="pairs">
+      <h3 class="pair-title reveal">1. 不重疊，沿用大家看得懂的堆疊長條</h3>
+      <div class="pair reveal">
+        <figure>
+          <img src="/assets/images/gymstats/sketch-day-pre.webp" alt="單日頁早期草圖：不同重量的長條交疊" loading="lazy" width="800" height="1739">
+          <figcaption><span class="compare__label">早期草圖</span>單日頁讓不同重量的長條交疊，只比較總 reps。</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/gymstats/result-day.webp" alt="單日頁成品：每組 reps 堆疊長條" loading="lazy" width="800" height="1738">
+          <figcaption><span class="compare__label">定案</span>交疊的圖容易和既有的「每組 reps 堆疊」長條搞混，三個以上重量時也無法顯示。最後直接沿用已經成熟的堆疊長條。</figcaption>
+        </figure>
       </div>
+      <h3 class="pair-title reveal">2. 把「幾組」變成最大的數字</h3>
+      <div class="pair reveal">
+        <figure>
+          <img src="/assets/images/gymstats/sketch-bars-pre.webp" alt="統計頁早期草圖：長條上方以小字標示重量與組數" loading="lazy" width="800" height="1739">
+          <figcaption><span class="compare__label">早期草圖</span>每個重量與「6 sets」整組文字，都用小字寫在長條上方。</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/images/gymstats/result-stats.webp" alt="統計頁成品：長條上方以粗體數字標示組數" loading="lazy" width="800" height="1738">
+          <figcaption><span class="compare__label">定案</span>保留「標在長條上方」的做法，但把組數改成大型粗體數字、不再寫「sets」。版面更乾淨，相鄰長條也不再互相擠壓。</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="prose reveal" style="margin-top:36px">
+      <h3>3. 理想區間：不只看總量，也看每一組有沒有做夠</h3>
+      <p>重訓常見的做法是分很多組、組間休息，把總 reps 累積起來。但同樣是 30 下，在 5 組內做完，和拆成 7 組才做完，強度完全不同；每組太少，刺激就不夠。所以理想區間除了配速與總量，也加入「在指定組數內達成特定 reps」：達標的長條戴上皇冠。</p>
+      <p>堆疊長條在主色與輔色之間交替，每根長條頂端的大數字標示這個重量用了幾組，讓人一眼看出「做了幾組、做了幾下」，也看得出哪一天達標。</p>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="two-col">
       <div class="prose">
         <p class="eyebrow">10 關於這個專案</p>
         <h2>獨立專案</h2>
