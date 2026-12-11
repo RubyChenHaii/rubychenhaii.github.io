@@ -5,21 +5,29 @@
    ========================================================================== */
 
 :root {
-  /* 顏色 */
-  --bg: #ffffff;
-  --bg-soft: #f5f5f4;        /* 淺灰底區塊 */
-  --text: #1c1c1e;
+  /* ===== 色彩系統 =====
+     分五層，新增樣式時請「依用途」挑變數，不要直接寫色碼。
+     1. 底色與表面：--bg 頁面底色 → --surface 卡片與內容區塊 → --bg-soft 淺色分區帶
+     2. 文字：--text 主要文字 → --text-soft 次要文字 → --on-dark 深色底上的字
+     3. 線條：--line 分隔線與邊框
+     4. 強調：--accent 主色橙 → --accent-soft 淡橙底（標籤、標註、頂端列）
+     5. 特殊：--priorities-blue（Priorities 專用）、--stage-bg（讀本／影片舞台）、--phone-*（手機外框） */
+  --bg: #FAF9F6;             /* 頁面底色（米白） */
+  --surface: #FFFFFF;        /* 作品卡片、內容區塊、按鈕底 */
+  --bg-soft: #F2F0EB;        /* 淺色分區帶、標籤底（比頁面底色深一階） */
+  --text: #252525;           /* 主要文字（非純黑） */
   --text-soft: #6b6b70;      /* 次要文字 */
-  --line: #e4e4e2;           /* 分隔線、卡片邊框 */
-  --accent: #e8590c;         /* 唯一的強調色 */
-  --accent-soft: #fff1e8;
+  --on-dark: #FFFFFF;        /* 深色底（黑按鈕、選中狀態）上的字 */
+  --line: #E6E3DD;           /* 分隔線、卡片邊框 */
+  --accent: #e8590c;         /* 唯一的強調色（主色橙） */
+  --accent-soft: #fff1e8;    /* 淡橙底 */
+  --white: var(--on-dark);   /* 舊名稱，保留相容 */
   --priorities-blue: #124563;  /* Priorities 圖示的深藍（取自 icon） */
   --priorities-title-size: clamp(44px, 8.4vw, 78px);  /* Priorities 頁標題（約為一般標題的 1.4 倍） */
-  --white: #ffffff;           /* 深色底上的字、白色卡面 */
   --gallery-gap: 16px;        /* 作品照片：同排兩張圖的間距 */
   --gallery-cap-gap: 16px;    /* 作品照片：圖與說明、說明與下一排的間距 */
   --video-width: 462px;       /* 直式影片顯示寬度（衣構學動態展板） */
-  --stage-bg: #f3f3f1;        /* 翻頁讀本的舞台底色 */
+  --stage-bg: var(--bg-soft);        /* 翻頁讀本的舞台底色 */
   --phone-body: #111;         /* 手機外框 */
   --phone-edge: #333;
 
@@ -37,10 +45,11 @@
   --font-brand-en: "Cormorant Garamond", Georgia, serif;                       /* 導覽列英文名 */
 
   /* 頂端列 */
-  --header-bg: rgba(255, 241, 232, .88);   /* 淡橙色底（主題色 #e8590c 的淡化版） */
+  --header-bg: rgba(255, 241, 232, .79);   /* 淡橙色底（即 --accent-soft 加透明度） */
+  --header-height: 54px;                   /* 頂端列高度 */
 
   /* 導覽列名字區 */
-  --brand-size: 1.3em;           /* 名字字級（相對內文） */
+  --brand-size: 1.24em;           /* 名字字級（相對內文） */
   --brand-zh-weight: 600;        /* 中文名字重 */
   --brand-logo-size: 1.7em;      /* 名字左側迷你 LOGO */
   --brand-gap-logo: .55em;       /* LOGO 與中文名間距 */
