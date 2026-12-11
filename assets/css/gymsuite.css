@@ -6,7 +6,7 @@
 /* GymSuite 頁：套件裡的 App 卡片 */
 .app-cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
 @media (min-width: 820px) { .app-cards { grid-template-columns: 1fr 1fr; } .app-card--future { grid-column: 1 / -1; } }
-.app-card { display: flex; gap: 18px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--bg); }
+.app-card { display: flex; gap: 18px; align-items: flex-start; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; background: var(--surface); }
 .app-card h3 { margin-bottom: .2em; }
 .app-card .facts { margin-top: 14px; font-size: 15px; }
 .app-card--future { border-style: dashed; align-items: center; }
@@ -23,7 +23,7 @@
   position: relative;
 }
 .phone__screen {
-  width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: var(--white); position: relative;
+  width: 100%; height: 100%; border-radius: 42px; overflow: hidden; background: var(--surface); position: relative;
 }
 .phone__screen iframe { width: 100%; height: 100%; border: 0; }
 .phone__empty[hidden], .phone__screen iframe[hidden] { display: none; }  /* display:grid 會蓋掉 hidden 屬性，讓空白層擋住 iframe 的點擊與捲動 */
@@ -36,7 +36,7 @@
 .demo-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
 .demo-tabs button {
   font: inherit; font-size: 14px; cursor: pointer;
-  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--text-soft);
+  padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text-soft);
 }
 .demo-tabs button[aria-pressed="true"] { background: var(--text); color: var(--white); border-color: var(--text); }
 

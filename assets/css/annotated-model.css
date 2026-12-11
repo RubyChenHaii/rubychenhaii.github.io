@@ -5,7 +5,7 @@
 
 annotated-model {
   --am-accent: var(--accent, #e8590c);
-  --am-line: var(--text, #1c1c1e);
+  --am-line: var(--text, #252525);
   --am-height: 520px;
 
   display: grid;

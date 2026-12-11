@@ -15,7 +15,7 @@
 
 /* 系統關係圖（Gym 頁 inline SVG 用到的顏色） */
 .diagram { width: 100%; height: auto; }
-.diagram .box { fill: var(--bg); stroke: var(--text); stroke-width: 1.5; }
+.diagram .box { fill: var(--surface); stroke: var(--text); stroke-width: 1.5; }
 .diagram .box--suite { fill: var(--bg-soft); stroke: var(--line); stroke-dasharray: 6 5; }
 .diagram text { font-family: var(--font); font-size: 15px; fill: var(--text); }
 .diagram .small { font-size: 12.5px; fill: var(--text-soft); }
@@ -43,7 +43,7 @@
 /* ---------- 8. 草圖對照成品 ---------- */
 .compare { display: grid; gap: 16px; grid-template-columns: 1fr; margin-top: 28px; }
 @media (min-width: 720px) { .compare { grid-template-columns: 1fr 1fr; } }
-.compare__item { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--bg); }
+.compare__item { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
 .compare__item figcaption { padding: 12px 16px 16px; margin: 0; }
 .compare__label { display: block; font-family: var(--font-en); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
 
@@ -54,7 +54,7 @@
 .ph--wide { aspect-ratio: 16 / 9; }
 .arch { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 28px; }
 @media (min-width: 720px) { .arch { grid-template-columns: repeat(5, 1fr); } }
-.arch > div { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; font-size: 14px; line-height: 1.6; background: var(--bg); }
+.arch > div { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; font-size: 14px; line-height: 1.6; background: var(--surface); }
 .arch strong { display: block; font-size: 16px; margin-bottom: 6px; }
 .arch span { color: var(--text-soft); }
 .roadmap { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }

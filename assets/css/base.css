@@ -51,7 +51,7 @@ p  { margin: 0 0 1em; }
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--line);
 }
-.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); }
 .brand, .nav a { white-space: nowrap; }
 .brand { display: inline-flex; flex-shrink: 0; align-items: center; text-decoration: none; font-size: var(--brand-size); }
 .brand__logo { width: var(--brand-logo-size); height: var(--brand-logo-size); margin-right: var(--brand-gap-logo); }
@@ -91,7 +91,7 @@ p  { margin: 0 0 1em; }
 .card {
   display: flex; flex-direction: column;
   border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
-  text-decoration: none; background: var(--bg);
+  text-decoration: none; background: var(--surface);
   transition: transform .25s, box-shadow .25s;
 }
 a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.08); }
