@@ -52,8 +52,12 @@ p  { margin: 0 0 1em; }
   border-bottom: 1px solid var(--line);
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-.brand { font-weight: 700; text-decoration: none; letter-spacing: .02em; }
-.brand span { color: var(--text-soft); font-weight: 400; margin-left: .4em; font-family: var(--font-en); }
+.brand, .nav a { white-space: nowrap; }
+.brand { display: inline-flex; flex-shrink: 0; align-items: center; text-decoration: none; font-size: var(--brand-size); }
+.brand__logo { width: var(--brand-logo-size); height: var(--brand-logo-size); margin-right: var(--brand-gap-logo); }
+.brand__zh { font-family: var(--font-brand-zh), var(--font-zh); font-weight: var(--brand-zh-weight); letter-spacing: .06em; }
+.brand__en { margin-left: var(--brand-gap-name); font-family: var(--font-brand-en); font-weight: 400; font-size: 1.15em; letter-spacing: .03em; color: var(--text-soft); }
+@media (max-width: 480px) { .brand__en { display: none; } }  /* 窄螢幕：只留 LOGO＋中文名，避免與選單擠在一起 */
 .nav { display: flex; gap: clamp(14px, 3vw, 28px); font-size: 15px; }
 .nav a { text-decoration: none; color: var(--text-soft); padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }

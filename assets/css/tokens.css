@@ -25,7 +25,7 @@
 
   /* 首頁入口 LOGO 背景 */
   --hero-logo-opacity: .1;                       /* 透明度 */
-  --hero-logo-size: clamp(320px, 42vw, 560px);   /* 尺寸 */
+  --hero-logo-size: clamp(352px, 46.2vw, 616px);   /* 尺寸 */
   --hero-logo-offset-x: -2%;                     /* 右側位移（負值＝往右、超出內容區） */
 
   /* 字體 */
@@ -33,6 +33,15 @@
   --font-en: "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;   /* 衣構學英文副標 */
   --font: var(--font-en), var(--font-zh);
+  --font-brand-zh: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;   /* 導覽列中文名（思源宋體） */
+  --font-brand-en: "Cormorant Garamond", Georgia, serif;                       /* 導覽列英文名 */
+
+  /* 導覽列名字區 */
+  --brand-size: 1.1em;           /* 名字字級（相對內文） */
+  --brand-zh-weight: 600;        /* 中文名字重 */
+  --brand-logo-size: 1.7em;      /* 名字左側迷你 LOGO */
+  --brand-gap-logo: .55em;       /* LOGO 與中文名間距 */
+  --brand-gap-name: .6em;        /* 中文名與英文名間距 */
 
   /* 版面 */
   --max: 1080px;             /* 內容最大寬度 */
