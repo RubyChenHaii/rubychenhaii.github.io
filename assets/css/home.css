@@ -7,3 +7,14 @@
 .hero h1 { margin-bottom: .3em; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 
+
+/* 入口右側的大型 LOGO 裝飾：低透明度、不擋文字與點擊。手機版先隱藏（待決定） */
+.hero { position: relative; overflow-x: clip; }
+.hero > *:not(.hero__logo) { position: relative; z-index: 1; }
+.hero__logo {
+  position: absolute; z-index: 0; pointer-events: none; user-select: none;
+  right: var(--hero-logo-offset-x); top: 50%; transform: translateY(-45%);
+  width: var(--hero-logo-size); height: auto;
+  opacity: var(--hero-logo-opacity);
+}
+@media (max-width: 760px) { .hero__logo { display: none; } }
