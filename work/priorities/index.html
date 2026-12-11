@@ -73,7 +73,7 @@
         <li>這個任務的「死線」（Deadline）是什麼時候？</li>
       </ul>
       <p>但當待辦事項開始堆積，這個排序機制就會慢慢失靈。許多人看到事情堆積如山且持續增加，會產生挫折或無力感，在最需要繃緊神經的時候心態反而變得消極，最後乾脆躺平放棄。</p>
-      <p>我自己就是重度的拖延症患者，每次都把事情拖到接近最後一刻才開始。我也訪談過幾位朋友，他們絕大多數人都有類似的經歷（或許是臭味相投吧……），因此我認為這是現代人相當普遍的困擾。</p>
+      <p>我自己就是重度的拖延症患者，每次都把事情拖到接近最後一刻才開始。我也問過幾位朋友，他們多半有類似的經歷（或許是臭味相投吧……）。樣本很小，只是初步印象，不是統計，但足以讓我認為這是值得認真處理的困擾。</p>
       <p>Priorities 正是為了處理這個困擾而誕生。它的核心機制是一套「風險衡量演算法」，依據每條任務的「重要程度」、「任務進度」、「距離死線的時間」等多項指標為任務排序，直接替你決定接下來該做什麼，以及完成之後該接著做哪一件。同時提供配備時間線的甘特圖、番茄鐘、休息時間設定等實用功能。</p>
       <p>Priorities 期待降低人們在「排序任務」這一層的決策疲勞，把更多心思和專注力放回任務本身。</p>
     </div>
@@ -92,7 +92,7 @@
       <line class="arrow" x1="484" y1="100" x2="540" y2="100"/><polygon class="arrow-head" points="548,100 536,93 536,107"/>
       <rect class="box" x="554" y="62" width="190" height="76" rx="12"/><text x="649" y="95" text-anchor="middle" font-weight="700">今日任務</text><text class="small" x="649" y="118" text-anchor="middle">預排序，使用者可調整</text>
     </svg>
-    <p class="muted" style="margin-top:16px">評估方式仍在調整中，這裡只說明概念。核心的設計取捨是：演算法只負責「預排」，最後的決定權留給使用者。</p>
+    <p class="muted" style="margin-top:16px">評估方式仍在調整中，這裡只說明概念。之後想加入幾組帶點幽默感的排序 Presets（延續 GymStats 的風格），例如「work-a-holic」會加重預估工時的權重、對這個數字更敏感，「Last-Minute Person」則大幅提高截止日期的權重。這還是構想，細節未定。核心的設計取捨是：演算法只負責「預排」，最後的決定權留給使用者。</p>
   </section>
 
   <section class="section section--soft">
@@ -213,7 +213,7 @@
           <h3>為什麼要做實體版</h3>
           <p>Priorities App 幫我整理每天的優先順序，但每次要確認進度，都得先拿起手機，然後被通知和其他 App 拉走。螢幕時間因此變長，專注被打斷。</p>
           <p>Focus 想回答的問題是：如果進度本身就擺在桌上，需要時看一眼就夠，是不是就不必打開手機？</p>
-          <p>設計是以桌上的小時鐘或床邊鬧鐘為基礎思考：它不是隨身小物，而是固定放在桌上或床頭的一件擺設。</p>
+          <p>這個方向呼應 Weiser 與 Brown 提出的「平靜科技」（calm technology）：資訊應該待在注意力的邊緣，需要時才移到中心，而不是一直爭奪注意力。因此設計是以桌上的小時鐘或床邊鬧鐘為基礎思考：它不是隨身小物，而是固定放在桌上或床頭的一件擺設。</p>
         </div>
         <div class="prose reveal">
           <h3>使用者與情境</h3>
@@ -229,14 +229,14 @@
   </section>
 
   <section class="section wrap">
-    <p class="eyebrow">造型</p>
+    <p class="eyebrow">08 造型</p>
     <h2>從形體草稿到 3D 草模</h2>
     <annotated-model src="/assets/models/priorities-focus.glb" alt="Priorities Focus 的 3D 草模，可拖曳旋轉" auto-rotate camera-orbit="28deg 80deg auto">
       <annotation position="0.055m 0m -0.0126m" normal="0 0 1" side="right" title="實體旋鈕">轉動來切換任務。</annotation>
       <annotation position="0m 0.102m -0.015m" normal="0 0 1" side="left" title="頂部按鈕">按鈕數量刻意壓低，只保留一個，用來啟動 Power-Break（名稱暫定）。</annotation>
       <annotation position="0m -0.0245m 0.001m" normal="0 0 1" side="left" title="電子紙顯示面">在不同光線下都清楚的任務與進度。</annotation>
     </annotated-model>
-    <p class="muted" style="margin-top:20px">3D 模型持續迭代中，已用 10×5×15 公分紙盒確認放在桌上的尺寸感。造型與細節尚未定案，可以拖曳旋轉。</p>
+    <p class="muted" style="margin-top:20px">3D 模型持續迭代中，造型與細節尚未定案，可以拖曳旋轉。尺寸上，我實際做過 10×5×15 公分的紙盒放在桌上比對，確認這個大小看得清楚又不佔位置。</p>
     <div class="compare" style="margin-top:32px;align-items:start">
       <figure class="compare__item reveal">
         <img src="/assets/images/priorities-focus/form-sketch.webp" loading="lazy" style="width:100%;height:auto;max-height:520px;object-fit:contain;background:#fff" alt="Priorities Focus 形體草稿：弧頂機身、圓形錶面、側邊旋鈕">
@@ -245,7 +245,7 @@
       <div class="prose reveal">
         <h3>為什麼是這個形狀</h3>
         <p>弧頂讓機身像一件放在桌上的小擺設，而不是一塊螢幕；圓形錶面對應時間與進度；旋鈕放在側邊，容易轉動。</p>
-        <p>3D 草模先確認比例（寬 10 × 厚 5 × 高 15 公分）、旋鈕與按鈕的位置關係，細節之後再依草稿精修。</p>
+        <p>3D 草模先確認整體比例、旋鈕與按鈕的位置關係，細節之後再依草稿精修。</p>
       </div>
     </div>
   </section>
@@ -257,7 +257,7 @@
           <p class="eyebrow">人因考量</p>
           <h3>手怎麼握、眼睛怎麼看</h3>
           <ul>
-            <li>整體尺寸：寬 10 × 厚 5 × 高 15 公分，不是太小的物件，適合放在桌面或床頭，現在的 3D 草模就是這個比例。</li>
+            <li>整體尺寸：寬 10 × 厚 5 × 高 15 公分（已用紙盒實測），適合放在桌面或床頭，3D 草模就是這個比例。</li>
             <li>旋鈕直徑與轉動手感：舒服轉動，不易誤觸。</li>
             <li>按鈕位置與觸及距離：放在頂端，伸手就按得到。</li>
             <li>電子紙在不同光線下的可讀性。</li>
@@ -282,7 +282,7 @@
   <section class="section wrap">
     <div class="two-col">
       <div class="prose">
-        <p class="eyebrow">材料與製程構想</p>
+        <p class="eyebrow">09 材料與製程構想</p>
         <h3>初步構想，待驗證</h3>
         <ul>
           <li>外殼：射出成型的可能性與成本取捨。</li>
