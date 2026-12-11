@@ -17,4 +17,13 @@
   width: var(--hero-logo-size); height: auto;
   opacity: var(--hero-logo-opacity);
 }
-@media (max-width: 760px) { .hero__logo { display: none; } }
+/* 手機：LOGO 放在入口區塊下方，往下淡出 */
+@media (max-width: 760px) {
+  .hero { padding-bottom: 62vw; }
+  .hero__logo {
+    top: auto; bottom: 0; right: 50%; transform: translateX(50%);
+    width: 72vw;
+    -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  }
+}
