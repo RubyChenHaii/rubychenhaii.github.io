@@ -47,7 +47,7 @@ p  { margin: 0 0 1em; }
 /* ---------- 3. 導覽列與頁尾 ---------- */
 .site-header {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255,255,255,.88);
+  background: var(--header-bg);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid var(--line);
 }
@@ -56,7 +56,7 @@ p  { margin: 0 0 1em; }
 .brand { display: inline-flex; flex-shrink: 0; align-items: center; text-decoration: none; font-size: var(--brand-size); }
 .brand__logo { width: var(--brand-logo-size); height: var(--brand-logo-size); margin-right: var(--brand-gap-logo); }
 .brand__zh { font-family: var(--font-brand-zh), var(--font-zh); font-weight: var(--brand-zh-weight); letter-spacing: .06em; }
-.brand__en { margin-left: var(--brand-gap-name); font-family: var(--font-brand-en); font-weight: 400; font-size: 1.15em; letter-spacing: .03em; color: var(--text-soft); }
+.brand__en { position: relative; top: var(--brand-en-shift); margin-left: var(--brand-gap-name); font-family: var(--font-brand-en); font-weight: 400; font-size: 1.15em; letter-spacing: .03em; color: var(--text-soft); }
 @media (max-width: 480px) { .brand__en { display: none; } }  /* 窄螢幕：只留 LOGO＋中文名，避免與選單擠在一起 */
 .nav { display: flex; gap: clamp(14px, 3vw, 28px); font-size: 15px; }
 .nav a { text-decoration: none; color: var(--text-soft); padding: 4px 0; border-bottom: 2px solid transparent; }

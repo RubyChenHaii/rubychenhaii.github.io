@@ -36,12 +36,16 @@
   --font-brand-zh: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;   /* 導覽列中文名（思源宋體） */
   --font-brand-en: "Cormorant Garamond", Georgia, serif;                       /* 導覽列英文名 */
 
+  /* 頂端列 */
+  --header-bg: rgba(255, 241, 232, .88);   /* 淡橙色底（主題色 #e8590c 的淡化版） */
+
   /* 導覽列名字區 */
-  --brand-size: 1.1em;           /* 名字字級（相對內文） */
+  --brand-size: 1.3em;           /* 名字字級（相對內文） */
   --brand-zh-weight: 600;        /* 中文名字重 */
   --brand-logo-size: 1.7em;      /* 名字左側迷你 LOGO */
   --brand-gap-logo: .55em;       /* LOGO 與中文名間距 */
   --brand-gap-name: .6em;        /* 中文名與英文名間距 */
+  --brand-en-shift: .03em;         /* 英文名上下微調（正值往下、負值往上），用來和中文對齊視覺重心 */
 
   /* 版面 */
   --max: 1080px;             /* 內容最大寬度 */
