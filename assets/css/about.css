@@ -21,3 +21,7 @@
 .hypo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
 .hypo figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
 .hypo figcaption strong { display: block; color: var(--text); font-size: 15px; }
+
+/* 個人照：直式、不裁切，比例取自原圖 628×741 */
+.ph--portrait { aspect-ratio: 628 / 741; }
+.ph--portrait .ph__img { object-fit: contain; }
