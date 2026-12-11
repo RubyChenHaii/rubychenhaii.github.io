@@ -23,6 +23,11 @@
   --phone-body: #111;         /* 手機外框 */
   --phone-edge: #333;
 
+  /* 首頁入口 LOGO 背景 */
+  --hero-logo-opacity: .1;                       /* 透明度 */
+  --hero-logo-size: clamp(320px, 42vw, 560px);   /* 尺寸 */
+  --hero-logo-offset-x: -2%;                     /* 右側位移（負值＝往右、超出內容區） */
+
   /* 字體 */
   --font-zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-en: "Inter", "Helvetica Neue", Arial, sans-serif;
