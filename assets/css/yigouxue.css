@@ -22,7 +22,13 @@
 .board__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--text); }
 .board__empty { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; color: var(--text-soft); font-size: 14px; }
 .board.is-empty .board__video { display: none; }
-.board.is-empty .board__empty { display: flex; }
+.board.is-empty .board__empty { display: none; }
+/* 展板靜態圖（與影片同為 9:16）：影片能播時隱藏，影片載入失敗或列印時才顯示 */
+.board__stills { display: none; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 0; }
+.board__stills img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+.board.is-empty .board__frame { display: none; }
+.board.is-empty .board__stills { display: grid; }
+@media print { .board__frame { display: none; } .board__stills { display: grid; } }
 .board__cap { text-align: center; font-size: 14px; color: var(--text-soft); margin-top: 12px; }
 
 /* 作品照片：2-2 排列，每排下方一行置中說明 */
