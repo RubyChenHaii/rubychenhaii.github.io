@@ -106,6 +106,8 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-model img { width: 100%; max-height: 120mm; object-fit: contain; background: var(--bg-soft); border-radius: 3mm; }
 .pp-model ol { margin: 0; padding-left: 1.4em; }
 .pp-model li { margin-bottom: 3mm; }
+.pp-stills { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: var(--print-block-gap); }
+.pp-stills img { width: 100%; height: auto; max-height: none; }
 .pp-board img { max-height: 120mm; width: auto; margin: 0 auto; }
 .pp-booklet { display: grid; grid-template-columns: repeat(var(--print-booklet-cols), 1fr); gap: 3mm; margin-top: var(--print-block-gap); }
 .pp-booklet img { width: 100%; height: auto; max-height: none; box-shadow: 0 0 0 .3mm var(--line); }

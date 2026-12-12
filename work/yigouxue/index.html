@@ -89,10 +89,16 @@
     </div>
     <figure class="board" id="board">
       <div class="board__frame">
-        <video class="board__video" controls muted loop playsinline preload="metadata" poster="/assets/video/yigouxue/display-board-poster.webp" aria-label="展場最前方的動態展板（無限循環影片）">
+        <video class="board__video" controls muted loop playsinline preload="metadata" poster="/assets/images/yigouxue/disp-1.webp" aria-label="展場最前方的動態展板（無限循環影片）">
           <source src="/assets/video/yigouxue/display-board.mp4" type="video/mp4" onerror="document.getElementById('board').classList.add('is-empty')">
         </video>
         <div class="board__empty">影片準備中</div>
+      </div>
+      <!-- 展板靜態圖：影片能播時隱藏；影片無法載入或列印時改顯示 -->
+      <div class="board__stills">
+        <img src="/assets/images/yigouxue/disp-1.webp" width="1080" height="1920" alt="動態展板第 1 張：衣構學簡介與克里諾林裙撐" loading="lazy">
+        <img src="/assets/images/yigouxue/disp-2.webp" width="1080" height="1920" alt="動態展板第 2 張" loading="lazy">
+        <img src="/assets/images/yigouxue/disp-3.webp" width="1080" height="1920" alt="動態展板第 3 張" loading="lazy">
       </div>
       <figcaption class="board__cap">展場最前方的動態展板，現場為無限循環播放。</figcaption>
     </figure>

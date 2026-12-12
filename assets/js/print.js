@@ -31,7 +31,7 @@ const WORKS = [
     // 團隊作品：臺科等簡章要求註明個人貢獻，這段會放在標題區下方
     role: {
       title: "個人貢獻",
-      html: "本作品為黃于珊、黃炫予與我三人共同創作、共同擁有。我負責：<strong>整體視覺設計</strong>（動態展板影片、展場海報、讀本編排）、<strong>摺紙 LOGO</strong>、<strong>展場規劃與 Blender 展場 3D 圖</strong>、<strong>內部骨架與加固</strong>，以及<strong>敘事讀本的圖文</strong>。",
+      html: "本作品為黃于珊、黃炫予與我三人共同創作、共同擁有。我負責：<strong>視覺設計</strong>（展板影片、讀本編排、LOGO）、<strong>展場規劃與 Blender 3D 圖</strong>。",
     },
     booklet: { base: "/assets/images/yigouxue/booklet/", ext: "webp" },   // 翻頁讀本 → 縮圖總覽（頁數取自頁面文字「共 N 頁」）
   },
@@ -180,6 +180,10 @@ async function cleanWork(work, main) {
   }));
 
   // 影片 → 海報圖
+  main.querySelectorAll(".board__stills").forEach((s) => {
+    const fr = s.closest(".board")?.querySelector(".board__frame");
+    if (fr) { fr.remove(); s.classList.add("pp-stills"); s.querySelectorAll("img").forEach((i) => i.setAttribute("loading", "eager")); }
+  });
   main.querySelectorAll("video").forEach((v) => {
     const fig = v.closest("figure");
     if (v.poster) {
