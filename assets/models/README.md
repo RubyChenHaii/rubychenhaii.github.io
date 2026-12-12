@@ -12,7 +12,7 @@
 
 | 檔名 | 用在哪裡 | 狀態 |
 | --- | --- | --- |
-| `priorities-focus.glb` | Priorities Focus 頁的可拖曳 3D 標註 | 草模（FreeCAD 匯出，已轉 GLB） |
+| `priorities-focus.glb` | Priorities Focus 頁的可拖曳 3D 標註 | 已換 Blender 建模版（含材質，兩個木紋零件用貼圖，約 650 KB） |
 | `placeholder.glb` | 只給 demo 頁使用的佔位模型 | 可保留 |
 | `yigouxue-venue.glb` | 衣構學頁的展場 3D 圖（可選，之後可換成可拖曳的 3D） | 可選 |
 
