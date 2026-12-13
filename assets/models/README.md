@@ -12,7 +12,7 @@
 
 | 檔名 | 用在哪裡 | 狀態 |
 | --- | --- | --- |
-| `priorities-focus.glb` | Priorities Focus 頁的可拖曳 3D 標註 | 已換 Blender 建模版（含材質，兩個木紋零件用貼圖，約 650 KB） |
+| `priorities-focus.glb` | Priorities Focus 頁的可拖曳 3D 標註 | Blender 建模版，含三組配色（Focus_Light 預設、Focus_Dark、De Stijl，用 glTF Material Variants），約 13 MB |
 | `placeholder.glb` | 只給 demo 頁使用的佔位模型 | 可保留 |
 | `yigouxue-venue.glb` | 衣構學頁的展場 3D 圖（可選，之後可換成可拖曳的 3D） | 可選 |
 
