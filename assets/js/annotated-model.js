@@ -101,6 +101,7 @@ class AnnotatedModel extends HTMLElement {
 
       const label = this._el("div", "am__label");
       label.dataset.n = it.n;
+      label.style.setProperty("--am-n", it.n);
       label.innerHTML = `<strong>${it.title}</strong><span>${it.text}</span>`;
       (it.side === "left" ? this._left : this._right).appendChild(label);
 
