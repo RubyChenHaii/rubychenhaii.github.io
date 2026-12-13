@@ -82,6 +82,7 @@ class AnnotatedModel extends HTMLElement {
     this._mv.setAttribute("shadow-intensity", "1");
     this._mv.setAttribute("exposure", "1");
     this._mv.setAttribute("environment-image", "neutral");
+    if (this.hasAttribute("variant-name")) this._mv.setAttribute("variant-name", this.getAttribute("variant-name"));
     if (this.hasAttribute("poster")) this._mv.setAttribute("poster", this.getAttribute("poster"));
     if (this.hasAttribute("camera-orbit")) this._mv.setAttribute("camera-orbit", this.getAttribute("camera-orbit"));
     if (this.hasAttribute("auto-rotate") && !reducedMotion.matches) this._mv.setAttribute("auto-rotate", "");
@@ -134,6 +135,33 @@ class AnnotatedModel extends HTMLElement {
   _el(tag, cls) { const e = document.createElement(tag); e.className = cls; return e; }
 
   _start() {
+    // 材質切換（glTF KHR_materials_variants）：模型有多組配色時，在舞台下方顯示按鈕
+    const buildSwitcher = () => {
+      const names = this._mv.availableVariants || [];
+      if (names.length < 2 || this._switcher) return;
+      const labels = { Focus_Light: "Light", Focus_Dark: "Dark" };
+      const order = ["Focus_Light", "Focus_Dark"];
+      const sorted = [...names].sort((a, b) => (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99);
+      const cur = this._mv.variantName || sorted[0];
+      this._switcher = this._el("div", "am__variants");
+      this._switcher.setAttribute("role", "group");
+      this._switcher.setAttribute("aria-label", "切換配色");
+      sorted.forEach((n) => {
+        const b = this._el("button", "am__variant");
+        b.type = "button";
+        b.textContent = labels[n] || n;
+        b.setAttribute("aria-pressed", String(n === cur));
+        b.addEventListener("click", () => {
+          this._mv.variantName = n;
+          this._switcher.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+        });
+        this._switcher.appendChild(b);
+      });
+      this.insertBefore(this._switcher, this.querySelector(".am__hint"));
+    };
+    this._mv.addEventListener("load", buildSwitcher);
+    if (this._mv.loaded) buildSwitcher();   // 模型可能在 _start 之前就載完了
+
     // 開發用：點模型，在 console 印出可以直接貼進 <annotation> 的 position / normal
     this._mv.addEventListener("click", (e) => {
       if (!this.hasAttribute("debug")) return;

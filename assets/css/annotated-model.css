@@ -71,3 +71,12 @@ annotated-model .am__svg circle { fill: var(--am-accent); }
 }
 
 annotated-model .am__hint { font-size: 12px; color: var(--text-soft, #6b6b70); text-align: center; grid-column: 1 / -1; margin: 0; }
+
+/* 配色切換按鈕（模型有多組材質時才出現） */
+annotated-model .am__variants { grid-column: 1 / -1; display: flex; justify-content: center; gap: 8px; margin: 4px 0 0; }
+annotated-model .am__variant {
+  font: inherit; font-size: 13px; padding: 6px 16px; cursor: pointer;
+  color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
+}
+annotated-model .am__variant:hover { border-color: var(--accent); }
+annotated-model .am__variant[aria-pressed="true"] { color: var(--accent); background: var(--accent-soft); border-color: var(--accent); }

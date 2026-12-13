@@ -197,7 +197,7 @@ async function cleanWork(work, main) {
   // 3D 模型 → 靜態圖 + 標註文字
   for (const m of main.querySelectorAll("annotated-model")) {
     const notes = [...m.querySelectorAll("annotation")].map((a) => `<li><strong>${a.getAttribute("title") || ""}</strong>${a.innerHTML}</li>`).join("");
-    const shot = await snapshotModel(m.getAttribute("src"), m.getAttribute("camera-orbit")) || (work.modelFallback ? work.modelFallback : null);
+    const shot = await snapshotModel(m.getAttribute("src"), m.getAttribute("camera-orbit"), m.getAttribute("variant-name")) || (work.modelFallback ? work.modelFallback : null);
     const wrap = el("div", { class: "pp-model" });
     if (shot) wrap.appendChild(el("img", { src: shot, alt: m.getAttribute("alt") || "", loading: "eager" }));
     wrap.appendChild(el("ol", {}, notes));
@@ -238,7 +238,7 @@ async function cleanWork(work, main) {
 }
 
 // 以 model-viewer 即時把 .glb 截成圖；任何一步失敗都回傳 null（由 fallback 圖頂替）
-async function snapshotModel(src, orbit) {
+async function snapshotModel(src, orbit, variant) {
   try {
     await new Promise((ok, no) => {
       if (customElements.get("model-viewer")) return ok();
@@ -249,6 +249,7 @@ async function snapshotModel(src, orbit) {
     const mv = document.createElement("model-viewer");
     mv.setAttribute("src", src);
     mv.setAttribute("camera-orbit", orbit || "28deg 80deg auto");
+    if (variant) mv.setAttribute("variant-name", variant);
     mv.setAttribute("environment-image", "neutral");
     mv.setAttribute("shadow-intensity", "0.6");
     mv.style.cssText = "position:fixed;left:0;top:0;width:900px;height:900px;opacity:0;pointer-events:none;z-index:-1;background:#fff";
