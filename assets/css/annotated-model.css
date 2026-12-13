@@ -57,7 +57,8 @@ annotated-model .am__svg circle { fill: var(--am-accent); }
 @media (max-width: 899px) {
   annotated-model .am__svg { display: none; }
   annotated-model .am__stage { order: -1; }   /* 模型在上，編號清單在下 */
-  annotated-model .am__col { gap: 12px; }
+  annotated-model .am__col { display: contents; }   /* 左右欄攤平，標註依編號 1-2-3 排列 */
+  annotated-model .am__label { order: var(--am-n, 0); }
   annotated-model .am__dot {
     width: 22px; height: 22px; font-size: 12px; font-weight: 700; color: #fff; line-height: 1;
   }
