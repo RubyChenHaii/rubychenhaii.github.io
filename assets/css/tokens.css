@@ -24,6 +24,25 @@
   --white: var(--on-dark);   /* 舊名稱，保留相容 */
   --priorities-blue: #124563;  /* Priorities 圖示的深藍（取自 icon） */
   --priorities-title-size: clamp(44px, 8.4vw, 78px);  /* Priorities 頁標題（約為一般標題的 1.4 倍） */
+
+  /* ===== 字級系統（螢幕，px）=====
+     全站字級都從這裡取，頁面檔不要寫死 font-size。想整站放大縮小，改這幾個值即可。
+     小字階梯：2xs → xs → sm → md → body（數值愈大字愈大） */
+  --fs-2xs: 12px;     /* 最小：英文小標 eyebrow、標籤 tag、流程編號、標註提示、對照標籤 */
+  --fs-xs: 13px;      /* 小說明：流程小字、圖說 figcaption、小按鈕、模型切換鈕 */
+  --fs-sm: 14px;      /* 一般說明：頁尾、圖說、備註、架構格、標註文字、頁碼 */
+  --fs-md: 15px;      /* 稍大輔助字：導覽列、按鈕、卡片內文、圖說粗體標題、技能清單 */
+  --fs-body: 16px;    /* 內文基準（body） */
+  --fs-lg: 17px;      /* 關於頁技能小標 */
+  --fs-h3: 20px;      /* h3 */
+  --fs-lead: clamp(17px, 2vw, 20px);    /* 標題下方導言 .lead */
+  --fs-h2: clamp(24px, 3.4vw, 34px);    /* h2 */
+  --fs-h1: clamp(32px, 6vw, 56px);      /* h1 */
+  --fs-title-en: clamp(22px, 3.4vw, 34px);  /* 衣構學英文副標題 */
+  --fs-diagram-small: 12.5px;  /* 流程圖／示意圖內的小字 */
+  --fs-icon: 26px;     /* App 圖示內的字母 */
+  --fs-icon-xl: 40px;  /* 大型 App 圖示內的字母 */
+  --fs-nav-arrow: 24px; /* 翻頁讀本的左右箭頭 */
   --gallery-gap: 16px;        /* 作品照片：同排兩張圖的間距 */
   --gallery-cap-gap: 16px;    /* 作品照片：圖與說明、說明與下一排的間距 */
   --video-width: 462px;       /* 直式影片顯示寬度（衣構學動態展板） */
@@ -87,7 +106,17 @@
   --print-margin-left: 16mm;
 
   /* 文字 */
-  --print-font-size: 10.5pt;
+  --print-font-size: 10.5pt;         /* 內文 */
+  --print-fs-h1: 30pt;               /* 章節大標 h1 */
+  --print-fs-title: 40pt;            /* 作品頁標題列 h1 */
+  --print-fs-h2: 17pt;
+  --print-fs-h3: 12.5pt;
+  --print-fs-lead: 12pt;             /* 導言 */
+  --print-fs-eyebrow: 8pt;           /* 英文小標 */
+  --print-fs-cover-title: 46pt;      /* 封面標題 */
+  --print-fs-cover-sub: 14pt;        /* 封面副標、目錄章名 */
+  --print-fs-cover-meta: 10pt;       /* 封面小字、目錄說明 */
+  --print-fs-toc-sub: 9.5pt;         /* 目錄作品清單 */
   --print-line-height: 1.7;
 
   /* 間距 */

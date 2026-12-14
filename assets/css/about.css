@@ -6,21 +6,21 @@
 /* 能力分組 */
 .skills { display: grid; gap: 28px 40px; grid-template-columns: 1fr; }
 @media (min-width: 720px) { .skills { grid-template-columns: 1fr 1fr; } }
-.skills h3 { font-size: 17px; border-bottom: 1px solid var(--line); padding-bottom: 8px; }
-.skills ul { margin: 0; padding-left: 1.2em; color: var(--text-soft); font-size: 15px; }
+.skills h3 { font-size: var(--fs-lg); border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.skills ul { margin: 0; padding-left: 1.2em; color: var(--text-soft); font-size: var(--fs-md); }
 
 
 /* 頁面最底下的小入口：進入 /print/ PDF 輸出頁 */
 .print-entry { margin-top: var(--section-gap); text-align: right; }
-.btn--small { padding: 6px 14px; font-size: 13px; color: var(--text-soft); border-color: var(--line); }
+.btn--small { padding: 6px 14px; font-size: var(--fs-xs); color: var(--text-soft); border-color: var(--line); }
 
 /* DIGI+ 實習成果 */
 .hypo { display: grid; gap: 28px; grid-template-columns: 1fr; margin-top: 28px; }
 @media (min-width: 900px) { .hypo { grid-template-columns: repeat(3, 1fr); } }
 .hypo figure { margin: 0; }
 .hypo img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); }
-.hypo figcaption { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
-.hypo figcaption strong { display: block; color: var(--text); font-size: 15px; }
+.hypo figcaption { margin-top: 10px; font-size: var(--fs-sm); line-height: 1.6; color: var(--text-soft); }
+.hypo figcaption strong { display: block; color: var(--text); font-size: var(--fs-md); }
 
 /* 個人照：直式、不裁切，比例取自原圖 628×741 */
 .ph--portrait { aspect-ratio: 628 / 741; }
