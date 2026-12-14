@@ -21,6 +21,8 @@
   --line: #E6E3DD;           /* 分隔線、卡片邊框 */
   --accent: #e8590c;         /* 唯一的強調色（主色橙） */
   --accent-soft: #fff1e8;    /* 淡橙底 */
+  --finished: #00a93e;       /* 已完成的標註色（綠色） */
+  --finished-soft: #c8ffdc;       /* 淡綠色 */
   --white: var(--on-dark);   /* 舊名稱，保留相容 */
   --priorities-blue: #124563;  /* Priorities 圖示的深藍（取自 icon） */
   --priorities-title-size: clamp(44px, 8.4vw, 78px);  /* Priorities 頁標題（約為一般標題的 1.4 倍） */

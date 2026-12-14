@@ -83,6 +83,8 @@ p  { margin: 0 0 1em; }
   background: var(--bg-soft); color: var(--text-soft); margin: 0 6px 6px 0;
 }
 .tag--status { background: var(--accent-soft); color: var(--accent); }
+.tag--progress { background: var(--accent-soft); color: var(--accent); }
+.tag--finished { background: var(--finished-soft); color: var(--finished); }
 
 /* 作品卡片 */
 .cards { display: grid; gap: 20px; grid-template-columns: 1fr; }
@@ -143,6 +145,7 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
 .two-col { display: grid; gap: 28px; grid-template-columns: 1fr; }
 @media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; gap: 48px; } }
 .prose { max-width: var(--measure); }
+
 /* 行寬工具 class：加在任何文字區塊（p、div、.prose…）上即可，數值在 tokens.css */
 .measure-narrow { max-width: var(--measure-narrow); }
 .measure        { max-width: var(--measure); }
