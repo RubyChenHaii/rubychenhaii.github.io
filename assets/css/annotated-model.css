@@ -33,8 +33,8 @@ annotated-model .am__col { display: flex; flex-direction: column; gap: 28px; jus
 annotated-model .am__col--right { text-align: left; }
 @media (min-width: 900px) { annotated-model .am__col--left { text-align: right; } }
 
-annotated-model .am__label { font-size: 14px; line-height: 1.6; transition: opacity .25s; }
-annotated-model .am__label strong { display: block; font-size: 15px; margin-bottom: 2px; }
+annotated-model .am__label { font-size: var(--fs-sm); line-height: 1.6; transition: opacity .25s; }
+annotated-model .am__label strong { display: block; font-size: var(--fs-md); margin-bottom: 2px; }
 annotated-model .am__label span { color: var(--text-soft, #6b6b70); }
 annotated-model .am__label.is-hidden { opacity: .25; }   /* 熱點轉到模型背面時淡出 */
 
@@ -60,22 +60,22 @@ annotated-model .am__svg circle { fill: var(--am-accent); }
   annotated-model .am__col { display: contents; }   /* 左右欄攤平，標註依編號 1-2-3 排列 */
   annotated-model .am__label { order: var(--am-n, 0); }
   annotated-model .am__dot {
-    width: 22px; height: 22px; font-size: 12px; font-weight: 700; color: #fff; line-height: 1;
+    width: 22px; height: 22px; font-size: var(--fs-2xs); font-weight: 700; color: #fff; line-height: 1;
   }
   annotated-model .am__label { counter-increment: am; padding-left: 28px; position: relative; }
   annotated-model .am__label::before {
     content: attr(data-n); position: absolute; left: 0; top: 2px;
     width: 20px; height: 20px; border-radius: 50%; background: var(--am-accent); color: #fff;
-    font-size: 12px; display: grid; place-items: center;
+    font-size: var(--fs-2xs); display: grid; place-items: center;
   }
 }
 
-annotated-model .am__hint { font-size: 12px; color: var(--text-soft, #6b6b70); text-align: center; grid-column: 1 / -1; margin: 0; }
+annotated-model .am__hint { font-size: var(--fs-2xs); color: var(--text-soft, #6b6b70); text-align: center; grid-column: 1 / -1; margin: 0; }
 
 /* 配色切換按鈕（模型有多組材質時才出現） */
 annotated-model .am__variants { grid-column: 1 / -1; display: flex; justify-content: center; gap: 8px; margin: 4px 0 0; }
 annotated-model .am__variant {
-  font: inherit; font-size: 13px; padding: 6px 16px; cursor: pointer;
+  font: inherit; font-size: var(--fs-xs); padding: 6px 16px; cursor: pointer;
   color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px;
 }
 annotated-model .am__variant:hover { border-color: var(--accent); }
