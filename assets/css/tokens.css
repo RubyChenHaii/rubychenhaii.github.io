@@ -79,7 +79,7 @@
 
   /* 導覽列名字區 */
   --brand-size: 1.24em;           /* 名字字級（相對內文） */
-  --brand-zh-weight: 600;        /* 中文名字重 */
+  --brand-zh-weight: var(--fw-semibold);        /* 中文名字重 */
   --brand-logo-size: 1.7em;      /* 名字左側迷你 LOGO */
   --brand-gap-logo: .55em;       /* LOGO 與中文名間距 */
   --brand-gap-name: .6em;        /* 中文名與英文名間距 */
