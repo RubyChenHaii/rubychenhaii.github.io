@@ -61,13 +61,13 @@
   --font-zh: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   --font-en: "Inter", "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Cormorant Garamond", Georgia, serif;   /* 衣構學英文副標 */
-  --font-geo: "Futura", "Jost", "Century Gothic", sans-serif;
+  --font-geo: "Jost", "Century Gothic", sans-serif;
   --font: var(--font-en), var(--font-zh);
   --font-brand-zh: "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;   /* 導覽列中文名（思源宋體） */
   --font-brand-en: "Cormorant Garamond", Georgia, serif;                       /* 導覽列英文名 */
 
   /* 字重 */
-  --fw-light: 100;
+  --fw-light: 150;
   --fw-regular: 400; 
   --fw-medium: 500; 
   --fw-semibold: 600; 
