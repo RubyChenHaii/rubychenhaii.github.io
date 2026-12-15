@@ -18,8 +18,8 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-panel.is-collapsed .pp-head { border-bottom: 0; }
 .pp-panel p { margin: 0 0 8px; color: var(--text-soft); }
 .pp-panel details { margin: 8px 0; }
-.pp-panel summary { cursor: pointer; font-weight: 700; }
-.pp-sub { margin: 10px 0 2px; font-weight: 700; }
+.pp-panel summary { cursor: pointer; font-weight: var(--fw-bold); }
+.pp-sub { margin: 10px 0 2px; font-weight: var(--fw-bold); }
 .pp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 8px 0; }
 .pp-grid label { display: flex; flex-direction: column; gap: 2px; }
 .pp-grid input[type=number], .pp-grid select { font: inherit; padding: 3px 6px; width: 100%; }
@@ -95,7 +95,7 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-cover .pp-bar { width: 24mm; height: 1.2mm; background: var(--accent); margin-top: 8mm; }
 .pp-toc h2 { margin-bottom: var(--print-block-gap); }
 .pp-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--print-block-gap); }
-.pp-toc li > a { font-size: var(--print-fs-cover-sub); font-weight: 700; text-decoration: none; }
+.pp-toc li > a { font-size: var(--print-fs-cover-sub); font-weight: var(--fw-bold); text-decoration: none; }
 .pp-toc li > a span { font-family: var(--font-en); color: var(--accent); margin-right: 3mm; }
 .pp-toc li p { margin: 1mm 0 0; color: var(--text-soft); font-size: var(--print-fs-cover-meta); }
 .pp-toc ul { list-style: none; margin: 1mm 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: var(--print-fs-toc-sub); color: var(--text-soft); }

@@ -24,7 +24,7 @@ img, svg, iframe { max-width: 100%; display: block; }
 a { color: inherit; text-decoration-color: var(--line); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--accent); }
 
-h1, h2, h3 { line-height: 1.3; margin: 0 0 .6em; font-weight: 700; letter-spacing: .01em; }
+h1, h2, h3 { line-height: 1.3; margin: 0 0 .6em; font-weight: var(--fw-bold); letter-spacing: .01em; }
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
 h3 { font-size: var(--fs-h3); }
@@ -56,7 +56,7 @@ p  { margin: 0 0 1em; }
 .brand { display: inline-flex; flex-shrink: 0; align-items: center; text-decoration: none; font-size: var(--brand-size); }
 .brand__logo { width: var(--brand-logo-size); height: var(--brand-logo-size); margin-right: var(--brand-gap-logo); }
 .brand__zh { font-family: var(--font-brand-zh), var(--font-zh); font-weight: var(--brand-zh-weight); letter-spacing: .06em; }
-.brand__en { position: relative; top: var(--brand-en-shift); margin-left: var(--brand-gap-name); font-family: var(--font-brand-en); font-weight: 400; font-size: 1.15em; letter-spacing: .03em; color: var(--text-soft); }
+.brand__en { position: relative; top: var(--brand-en-shift); margin-left: var(--brand-gap-name); font-family: var(--font-brand-en); font-weight: var(--fw-regular); font-size: 1.15em; letter-spacing: .03em; color: var(--text-soft); }
 @media (max-width: 480px) { .brand__en { display: none; } }  /* 窄螢幕：只留 LOGO＋中文名，避免與選單擠在一起 */
 .nav { display: flex; gap: clamp(14px, 3vw, 28px); font-size: var(--fs-md); }
 .nav a { text-decoration: none; color: var(--text-soft); padding: 4px 0; border-bottom: 2px solid transparent; }
@@ -106,10 +106,10 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
 .flow { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); counter-reset: step; }
 @media (min-width: 720px) { .flow { grid-template-columns: repeat(4, 1fr); } }
 .flow li {
-  counter-increment: step; border-top: 2px solid var(--text); padding-top: 12px; font-weight: 700;
+  counter-increment: step; border-top: 2px solid var(--text); padding-top: 12px; font-weight: var(--fw-bold);
 }
 .flow li::before { content: "0" counter(step); display: block; font-family: var(--font-en); font-size: var(--fs-2xs); color: var(--accent); letter-spacing: .1em; }
-.flow li small { display: block; font-weight: 400; color: var(--text-soft); font-size: var(--fs-xs); line-height: 1.5; margin-top: 4px; }
+.flow li small { display: block; font-weight: var(--fw-regular); color: var(--text-soft); font-size: var(--fs-xs); line-height: 1.5; margin-top: 4px; }
 
 /* ---------- 6. 佔位圖（正式圖片進來後，把 .ph 換成 <img> 即可） ---------- */
 .ph {

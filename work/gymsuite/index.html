@@ -73,14 +73,14 @@
       <text x="64" y="42">GymSuite（整合外殼）</text>
       <rect class="box" x="40" y="66" width="200" height="110" rx="14"/>
       <image href="/assets/images/gymsuite/icon-gymreco.png" x="118" y="76" width="44" height="44" clip-path="inset(0 round 10px)"/>
-      <text x="140" y="144" text-anchor="middle" font-weight="700">GymReco</text>
+      <text x="140" y="144" text-anchor="middle" style="font-weight:var(--fw-bold)">GymReco</text>
       <text class="small" x="140" y="164" text-anchor="middle">記錄訓練</text>
       <rect class="box" x="280" y="66" width="200" height="110" rx="14"/>
       <image href="/assets/images/gymsuite/icon-gymstats.png" x="358" y="76" width="44" height="44" clip-path="inset(0 round 10px)"/>
-      <text x="380" y="144" text-anchor="middle" font-weight="700">GymStats</text>
+      <text x="380" y="144" text-anchor="middle" style="font-weight:var(--fw-bold)">GymStats</text>
       <text class="small" x="380" y="164" text-anchor="middle">分析與回顧</text>
       <rect class="box box--future" x="520" y="66" width="200" height="110" rx="14"/>
-      <text x="620" y="116" text-anchor="middle" font-weight="700">未來的 App</text>
+      <text x="620" y="116" text-anchor="middle" style="font-weight:var(--fw-bold)">未來的 App</text>
       <text class="small" x="620" y="140" text-anchor="middle">同樣使用共享資料</text>
       <line class="arrow" x1="246" y1="121" x2="268" y2="121"/>
       <polygon class="arrow-head" points="276,121 264,114 264,128"/>
@@ -88,7 +88,7 @@
       <line class="link" x1="380" y1="176" x2="380" y2="212"/>
       <line class="link link--dash" x1="620" y1="176" x2="620" y2="212"/>
       <rect class="box box--store" x="40" y="212" width="680" height="52" rx="12"/>
-      <text x="380" y="243" text-anchor="middle" font-weight="700">共享資料（localStorage）：同一份訓練紀錄</text>
+      <text x="380" y="243" text-anchor="middle" style="font-weight:var(--fw-bold)">共享資料（localStorage）：同一份訓練紀錄</text>
     </svg>
     <p class="lead" style="margin-top:20px">語言也是由外殼統一管理：在 GymSuite 切換中文或英文，裡面的 GymReco 與 GymStats 會一起換成同一種語言，兩個 App 各自的語言切換按鈕在套件內會隱藏，避免兩邊語言不一致。單獨開啟時，它們仍保有自己的切換。</p>
   </section>
@@ -172,30 +172,30 @@
     <p class="lead">GymStats 不直接畫原始資料。每筆紀錄先被整理成統一的格式，再分流成圖表、洞察短句與成就，三者讀同一份整理後的資料，所以看到的數字永遠一致。</p>
     <svg class="diagram reveal" viewBox="0 0 760 270" role="img" aria-label="資料流程：GymReco 的訓練紀錄經過正規化，分成圖表資料、洞察短句規則、成就規則三條路，最後呈現在畫面上">
       <rect class="box" x="10" y="95" width="150" height="80" rx="12"/>
-      <text x="85" y="130" text-anchor="middle" font-weight="700">訓練紀錄</text>
+      <text x="85" y="130" text-anchor="middle" style="font-weight:var(--fw-bold)">訓練紀錄</text>
       <text class="small" x="85" y="152" text-anchor="middle">GymReco 的 JSON</text>
       <line class="arrow" x1="164" y1="135" x2="196" y2="135"/>
       <polygon class="arrow-head" points="204,135 192,128 192,142"/>
       <rect class="box box--suite" x="208" y="95" width="150" height="80" rx="12"/>
-      <text x="283" y="130" text-anchor="middle" font-weight="700">正規化</text>
+      <text x="283" y="130" text-anchor="middle" style="font-weight:var(--fw-bold)">正規化</text>
       <text class="small" x="283" y="152" text-anchor="middle">單位換算、依日期整理</text>
       <line class="arrow" x1="362" y1="120" x2="418" y2="50"/>
       <line class="arrow" x1="362" y1="135" x2="418" y2="135"/>
       <line class="arrow" x1="362" y1="150" x2="418" y2="220"/>
       <rect class="box" x="424" y="16" width="170" height="68" rx="12"/>
-      <text x="509" y="46" text-anchor="middle" font-weight="700">圖表資料</text>
+      <text x="509" y="46" text-anchor="middle" style="font-weight:var(--fw-bold)">圖表資料</text>
       <text class="small" x="509" y="66" text-anchor="middle">依動作類型決定畫法</text>
       <rect class="box" x="424" y="101" width="170" height="68" rx="12"/>
-      <text x="509" y="131" text-anchor="middle" font-weight="700">洞察短句</text>
+      <text x="509" y="131" text-anchor="middle" style="font-weight:var(--fw-bold)">洞察短句</text>
       <text class="small" x="509" y="151" text-anchor="middle">比較最近與先前的表現</text>
       <rect class="box" x="424" y="186" width="170" height="68" rx="12"/>
-      <text x="509" y="216" text-anchor="middle" font-weight="700">成就</text>
+      <text x="509" y="216" text-anchor="middle" style="font-weight:var(--fw-bold)">成就</text>
       <text class="small" x="509" y="236" text-anchor="middle">規則逐條檢查</text>
       <line class="arrow" x1="598" y1="50" x2="636" y2="120"/>
       <line class="arrow" x1="598" y1="135" x2="636" y2="135"/>
       <line class="arrow" x1="598" y1="220" x2="636" y2="150"/>
       <rect class="box box--store" x="642" y="95" width="108" height="80" rx="12"/>
-      <text x="696" y="130" text-anchor="middle" font-weight="700">畫面</text>
+      <text x="696" y="130" text-anchor="middle" style="font-weight:var(--fw-bold)">畫面</text>
       <text class="small" x="696" y="152" text-anchor="middle">首頁・統計・成就</text>
     </svg>
     <div class="two-col" style="margin-top:32px">

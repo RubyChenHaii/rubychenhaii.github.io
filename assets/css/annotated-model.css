@@ -60,7 +60,7 @@ annotated-model .am__svg circle { fill: var(--am-accent); }
   annotated-model .am__col { display: contents; }   /* 左右欄攤平，標註依編號 1-2-3 排列 */
   annotated-model .am__label { order: var(--am-n, 0); }
   annotated-model .am__dot {
-    width: 22px; height: 22px; font-size: var(--fs-2xs); font-weight: 700; color: #fff; line-height: 1;
+    width: 22px; height: 22px; font-size: var(--fs-2xs); font-weight: var(--fw-bold); color: #fff; line-height: 1;
   }
   annotated-model .am__label { counter-increment: am; padding-left: 28px; position: relative; }
   annotated-model .am__label::before {
