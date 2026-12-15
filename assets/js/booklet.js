@@ -5,7 +5,7 @@
   var prev = document.getElementById('flip-prev'), next = document.getElementById('flip-next'), count = document.getElementById('flip-count');
   var mq = window.matchMedia('(min-width: 760px)');
   var page = 1; // current (left) page number
-  function src(n) { return base + (n < 10 ? '0' : '') + n + '.webp'; }
+  function src(n) { return base + (n < 10 ? '0' : '') + n + '.webp' + ((window.__V && window.__V[base]) ? '?v=' + window.__V[base] : ''); }
   // 寬螢幕：封面單頁，之後 2-3、4-5…，最後一頁單頁
   function pagesFor(p) {
     if (!mq.matches) return [p];

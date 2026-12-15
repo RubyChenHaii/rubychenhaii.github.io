@@ -1,0 +1,35 @@
+name: Deploy to GitHub Pages
+
+# push 到 main 時：複製網站 → 幫所有資源引用加上依內容產生的 ?v=雜湊 → 發布
+# （原始檔不會被改動；設定見 scripts/build-versions.py）
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - run: python3 scripts/build-versions.py _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
