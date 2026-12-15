@@ -6,3 +6,5 @@
   line-height: 1.1;
   color: var(--priorities-blue);
 }
+.ft-priorities { font-family: var(--font-serif); color: var(--priorities-blue); margin-right: 0.1em; }
+.ft-focus      { font-family: var(--font-geo); font-weight: var(--fw-light); font-size:1.2em; color: var(--priorities-blue); }
