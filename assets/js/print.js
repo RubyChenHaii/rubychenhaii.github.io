@@ -213,7 +213,7 @@ async function cleanWork(work, main) {
       } else {
         const n = +(main.textContent.match(/共\s*(\d+)\s*頁/) || [])[1] || 36;
         const grid = el("div", { class: "pp-booklet" });
-        for (let i = 1; i <= n; i++) grid.appendChild(el("img", { src: `${work.booklet.base}${String(i).padStart(2, "0")}.${work.booklet.ext}`, alt: `讀本第 ${i} 頁`, loading: "eager" }));
+        for (let i = 1; i <= n; i++) grid.appendChild(el("img", { src: `${work.booklet.base}${String(i).padStart(2, "0")}.${work.booklet.ext}${window.__V?.[work.booklet.base] ? "?v=" + window.__V[work.booklet.base] : ""}`, alt: `讀本第 ${i} 頁`, loading: "eager" }));
         flip.replaceWith(grid);
         main.querySelectorAll(".flip__count, .note").forEach((x) => x.remove());
       }
