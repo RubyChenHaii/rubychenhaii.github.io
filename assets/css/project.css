@@ -8,6 +8,13 @@
 .page-head { padding-top: clamp(56px, 9vw, 110px); }
 
 
+/* 雙欄 2:1（手機仍單欄）。在 .two-col 後面加修飾 class：
+   two-col--2-1 左寬右窄；two-col--1-2 左窄右寬。比例改 tokens.css 的 --col-major／--col-minor */
+@media (min-width: 820px) {
+  .two-col--2-1 { grid-template-columns: var(--col-major) var(--col-minor); }
+  .two-col--1-2 { grid-template-columns: var(--col-minor) var(--col-major); }
+}
+
 /* facts 清單樣式 */
 .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .facts li { border-left: 3px solid var(--accent); padding-left: 14px; color: var(--text-soft); }
