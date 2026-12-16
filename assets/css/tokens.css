@@ -88,9 +88,9 @@
   --brand-en-shift: .03em;         /* 英文名上下微調（正值往下、負值往上），用來和中文對齊視覺重心 */
 
   /* ===== 待辦排序動畫（Priorities「問題」段落右側，樣式在 priorities.css）===== */
-  --todo-loop-width: 420px;      /* 動畫寬度上限 */
+  --todo-loop-width: 250px;      /* 動畫寬度上限 */
   --todo-loop-duration: 12s;     /* 一輪時間（四張卡片換位後回到原順序） */
-  --todo-loop-gap: 3.8%;         /* 卡片間距（相對卡片高度） */
+  --todo-loop-gap: 15%;         /* 卡片間距（相對卡片高度） */
 
   /* 版面 */
   --max: 1080px;             /* 內容最大寬度 */
