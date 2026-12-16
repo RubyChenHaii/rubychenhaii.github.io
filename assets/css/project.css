@@ -15,6 +15,12 @@
   .two-col--1-2 { grid-template-columns: var(--col-minor) var(--col-major); }
 }
 
+/* 雙欄內容上下置中（與 two-col--* 並用） */
+.two-col--center { align-items: center; }
+
+/* 標題區與下方內文拉開距離（間距在 tokens.css 的 --head-body-gap） */
+.head-spaced { margin-bottom: var(--head-body-gap); }
+
 /* facts 清單樣式 */
 .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .facts li { border-left: 3px solid var(--accent); padding-left: 14px; color: var(--text-soft); }
