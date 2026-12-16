@@ -8,10 +8,10 @@
 .page-head { padding-top: clamp(56px, 9vw, 110px); }
 
 
-
+/* facts 清單樣式 */
 .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
 .facts li { border-left: 3px solid var(--accent); padding-left: 14px; color: var(--text-soft); }
-.facts strong { display: block; margin-bottom: 0.5em; color: var(--text); }
+.facts strong { display: block; margin-bottom: 0.3em; color: var(--text); }
 
 /* 系統關係圖（Gym 頁 inline SVG 用到的顏色） */
 .diagram { width: 100%; height: auto; }
