@@ -8,3 +8,56 @@
 }
 .ft-priorities { font-family: var(--font-serif); font-size:1.4em; color: var(--priorities-blue); margin-right: 0.2em; }
 .ft-focus      { font-family: var(--font-geo); font-weight: var(--fw-light); font-size:1.4em; color: var(--priorities-blue); }
+/* 待辦排序循環動畫（Priorities「產品理念」右側）：四張卡片依序換位，一輪後回到原順序 */
+.todo-loop { width: 100%; max-width: var(--todo-loop-width); margin: 0 auto; }
+.todo-loop__stage { position: relative; aspect-ratio: 700 / 1312; }
+.todo-loop__card { position: absolute; left: 0; width: 100%; height: auto; will-change: transform;
+  animation: none var(--todo-loop-duration) cubic-bezier(.65,0,.35,1) infinite; }
+.todo-loop__static { display: none; width: 100%; height: auto; }
+.todo-loop__card--a { animation-name: todo-a; }
+.todo-loop__card--b { animation-name: todo-b; }
+.todo-loop__card--c { animation-name: todo-c; }
+.todo-loop__card--d { animation-name: todo-d; }
+@keyframes todo-a {
+  0%, 17% { transform: translateY(calc(0 * (100% + var(--todo-loop-gap)))); }
+  25%, 42% { transform: translateY(calc(1 * (100% + var(--todo-loop-gap)))); }
+  50%, 67% { transform: translateY(calc(2 * (100% + var(--todo-loop-gap)))); }
+  75%, 92% { transform: translateY(calc(0 * (100% + var(--todo-loop-gap)))); }
+  100% { transform: translateY(calc(0 * (100% + var(--todo-loop-gap)))); }
+}
+@keyframes todo-b {
+  0%, 17% { transform: translateY(calc(1 * (100% + var(--todo-loop-gap)))); }
+  25%, 42% { transform: translateY(calc(2 * (100% + var(--todo-loop-gap)))); }
+  50%, 67% { transform: translateY(calc(3 * (100% + var(--todo-loop-gap)))); }
+  75%, 92% { transform: translateY(calc(3 * (100% + var(--todo-loop-gap)))); }
+  100% { transform: translateY(calc(1 * (100% + var(--todo-loop-gap)))); }
+}
+@keyframes todo-c {
+  0%, 17% { transform: translateY(calc(2 * (100% + var(--todo-loop-gap)))); }
+  25%, 42% { transform: translateY(calc(0 * (100% + var(--todo-loop-gap)))); }
+  50%, 67% { transform: translateY(calc(0 * (100% + var(--todo-loop-gap)))); }
+  75%, 92% { transform: translateY(calc(1 * (100% + var(--todo-loop-gap)))); }
+  100% { transform: translateY(calc(2 * (100% + var(--todo-loop-gap)))); }
+}
+@keyframes todo-d {
+  0%, 17% { transform: translateY(calc(3 * (100% + var(--todo-loop-gap)))); }
+  25%, 42% { transform: translateY(calc(3 * (100% + var(--todo-loop-gap)))); }
+  50%, 67% { transform: translateY(calc(1 * (100% + var(--todo-loop-gap)))); }
+  75%, 92% { transform: translateY(calc(2 * (100% + var(--todo-loop-gap)))); }
+  100% { transform: translateY(calc(3 * (100% + var(--todo-loop-gap)))); }
+}
+
+/* 手機：放在文字下方 */
+@media (max-width: 819px) { .todo-loop { max-width: min(var(--todo-loop-width), 80%); } }
+
+/* 減少動態、列印、/print/：只顯示靜態圖 */
+@media (prefers-reduced-motion: reduce) {
+  .todo-loop__stage { display: none; }
+  .todo-loop__static { display: block; }
+}
+@media print {
+  .todo-loop__stage { display: none; }
+  .todo-loop__static { display: block; }
+}
+body.print-page .todo-loop__stage { display: none; }
+body.print-page .todo-loop__static { display: block; }

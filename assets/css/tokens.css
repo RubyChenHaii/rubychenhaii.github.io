@@ -27,6 +27,9 @@
   --finished-soft: #c8ffdc;  /* 淡綠色 */
   --white: var(--on-dark);     /* 舊名稱，保留相容 */
   --priorities-blue: #124563;  /* Priorities 圖示的深藍（取自 icon） */
+  --todo-loop-width: 420px;      /* 待辦排序動畫寬度上限 */
+  --todo-loop-duration: 12s;     /* 動畫一輪時間 */
+  --todo-loop-gap: 3.8%;          /* 卡片間距（相對卡片高度） */
   --priorities-title-size: clamp(44px, 8.4vw, 78px);  /* Priorities 頁標題（約為一般標題的 1.4 倍） */
 
   /* ===== 字級系統（螢幕，px）=====
