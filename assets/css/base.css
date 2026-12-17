@@ -159,5 +159,11 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
 figure { margin: 0; }
 figcaption { font-size: var(--fs-xs); color: var(--text-soft); margin-top: 8px; line-height: 1.6; }
 
+/* 預設清單：HTML 照常寫 <ul><li>，不用加 class。
+   只套用在沒有 class 的 <ul>（和 .list-accent）；.facts、.flow、.roadmap 等有自己 class 的清單不受影響；數值在 tokens.css 的 --list-* */
+ul:not([class]), ul.list-accent { margin: var(--list-block-gap) 0; padding-left: var(--list-indent); }
+:is(ul:not([class]), ul.list-accent) > li + li { margin-top: var(--list-gap); }
+ul:not([class]) > li::marker { color: var(--list-marker); }
+
 /* 橘點清單：<ul class="list-accent"> */
 .list-accent li::marker { color: var(--accent); font-size: 1.1em;}

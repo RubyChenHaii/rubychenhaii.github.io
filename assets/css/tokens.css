@@ -98,6 +98,12 @@
 
   --head-body-gap: 28px;         /* 加了 .head-spaced 的標題區與內文的間距 */
 
+  /* 預設清單 <ul><li>（base.css 最下方）*/
+  --list-indent: 1.3em;          /* 左側縮排 */
+  --list-gap: .4em;              /* 項目之間的間距 */
+  --list-block-gap: .8em;        /* 清單上下與前後文的間距 */
+  --list-marker: var(--text-soft);  /* 圓點顏色（橘點清單 .list-accent 會改成 --accent） */
+
   /* 版面 */
   --max: 1080px;             /* 內容最大寬度 */
   --gutter: 20px;            /* 左右留白（手機） */
