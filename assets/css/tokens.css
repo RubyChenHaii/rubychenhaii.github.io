@@ -95,6 +95,7 @@
   /* 雙欄比例（.two-col--2-1／.two-col--1-2 用，說明見 project.css）*/
   --col-major: 2fr;              /* 寬欄 */
   --col-minor: 1fr;              /* 窄欄 */
+  --col3-gap: 36px;              /* 三欄（.three-col）欄間距 */
 
   --head-body-gap: 23px;         /* 加了 .head-spaced 的標題區與內文的間距 */
 

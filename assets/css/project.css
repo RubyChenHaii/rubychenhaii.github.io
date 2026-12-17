@@ -18,6 +18,19 @@
 /* 雙欄內容上下置中（與 two-col--* 並用） */
 .two-col--center { align-items: center; }
 
+/* 三欄（手機單欄）。獨立 class，不需搭配 .two-col：
+   <div class="three-col"> 三欄等寬；加修飾 class 變更比例：
+   three-col--wide-left 寬窄窄；three-col--wide-mid 窄寬窄；three-col--wide-right 窄窄寬。
+   比例改 tokens.css 的 --col-major／--col-minor；間距改 --col3-gap。可與 .two-col--center 並用（上下置中） */
+.three-col { display: grid; gap: 30px; grid-template-columns: 1fr; }
+@media (min-width: 820px) {
+  .three-col { grid-template-columns: repeat(3, 1fr); gap: var(--col3-gap); }
+  .three-col--wide-left  { grid-template-columns: var(--col-major) var(--col-minor) var(--col-minor); }
+  .three-col--wide-mid   { grid-template-columns: var(--col-minor) var(--col-major) var(--col-minor); }
+  .three-col--wide-right { grid-template-columns: var(--col-minor) var(--col-minor) var(--col-major); }
+}
+.three-col.two-col--center { align-items: center; }
+
 /* 標題區與下方內文拉開距離（間距在 tokens.css 的 --head-body-gap） */
 .head-spaced { margin-bottom: var(--head-body-gap); }
 
