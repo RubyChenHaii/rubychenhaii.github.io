@@ -110,7 +110,7 @@
       <line class="arrow" x1="484" y1="100" x2="540" y2="100"/><polygon class="arrow-head" points="548,100 536,93 536,107"/>
       <rect class="box" x="554" y="62" width="190" height="76" rx="12"/><text x="649" y="95" text-anchor="middle" style="font-weight:var(--fw-bold);">今日任務</text><text class="small" x="649" y="118" text-anchor="middle">預排序，使用者可調整</text>
     </svg>
-    <p class="muted" style="margin-top:16px">Priorities 的核心機制是一套<strong>「風險衡量演算法」</strong>，會依據每條任務的「重要程度」、「任務進度」、「距離死線的時間」... 等多條指標，為你的每一條任務進行排序（評估方式仍在調整中）。</p>
+    <p class="muted" style="margin-top:16px">Priorities 的核心機制是一套<strong>「風險衡量演算法」</strong>，會依據每條任務的「重要程度」、「任務進度」、「距離死線的時間」... 等多項指標，為你的每一條任務進行排序（評估方式仍在調整中）。</p>
     <p class="muted" style="margin-top:16px">Priorities 能直接替你決定接下來應該要做什麼，以及完成這個任務之後，接下來要繼續哪個任務。</p>
     <p class="muted" style="margin-top:16px">產品也規劃加入幾組排序 presets，例如「Work-A-Holic」會加重預估工時的權重；「Last-Minute Person」則大幅提高截止日期的權重。</p>
   </section>
@@ -122,7 +122,7 @@
       <p class="lead">介面分成五個區塊 / 分頁，共用同一份任務資料。</p>
       <div class="arch">
         <div class="reveal"><strong>今天</strong><ul style="--list-indent: 1.5em; color: var(--priorities-blue)"; >
-          <li>接下來做什麼</li><li>今日任務總覽</li><li>快速新增</li><li>本日回顧</li></ul></div>
+          <li>接下來做什麼？</li><li>今日任務總覽</li><li>快速新增</li><li>本日回顧</li></ul></div>
         <div class="reveal"><strong>任務</strong><ul style="--list-indent: 1.5em; color: var(--priorities-blue)"; >
           <li>所有任務與子任務</li><li>風險預排序結果（可編輯）</li><li>任務進度 - 環形圖</li></ul></div>
         <div class="reveal"><strong>計時器</strong><ul style="--list-indent: 1.5em; color: var(--priorities-blue)"; >
@@ -164,11 +164,34 @@
         <figcaption><span class="compare__label">Sketch</span>介面草稿，含元件尺寸、配色（每種任務：一個高彩主色用於小圓點、一個低彩輔色用於大面積）與各區塊的功能說明。</figcaption>
       </figure>
     </div>
-    <div class="two-col" style="margin-top:40px">
+    <div class="three-col" style="margin-top:20px">
+      <div>
+        <ul class="facts">
+          <li style="font-size: 0.9em;"><strong>任務卡片</strong>顯示進度、剩餘時間與重要性。每個子任務都有自己的進度條。</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="facts">
+          <li style="font-size: 0.9em;"><strong>月曆</strong>以半透明色塊覆蓋各任務的時程。「顯示選項」可選擇要看哪些任務。</li>
+        </ul>
+      </div>
+      <div>
+        <ul class="facts">
+          <li style="font-size: 0.9em;"><strong>時鐘與計時</strong>支援番茄鐘、現在時間、倒數計時。樣式可選指針式或數字式。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:50px">
         <div class="prose">
           <h3 style="margin-bottom:20px">產品樣貌</h3>
           <p>現代化的介面，把 <strong>任務系統、時間軸、甘特圖與番茄鐘</strong> 放在同一個畫面，將所有待辦事項和時程規劃一次攤開。</p>
-          <p>時間軸的直觀程度參考自 GanttProject，也可以自由縮放（參考自 Adobe Premiere）。<br>行事曆的顯示樣式參考自 Apple Calendar。</p>
+          <ul class="facts" style="margin-bottom:16px">
+            <li style="border-left: 3px solid color-mix(in srgb, var(--priorities-blue) 60%, transparent); color: var(--priorities-blue);">
+            開始任務或啟動計時器之後，App 會自動隱藏。僅顯示浮動式小時鐘或選單列 Widgets，讓使用者把專注力放回任務上。</li>
+          </ul>
+          <p style="color: var(--text-soft); margin-top: 32px">
+            時間軸的直觀排列參考 GanttProject, Adobe Premiere；<br>行事曆的顯示樣式參考 Apple Calendar。
+          </p>
         </div>
         <div class="prose">
           <h3 style="margin-bottom:20px">計時器與護眼提示</h3>
@@ -179,19 +202,6 @@
           </ul>          
           <p>也配備 <strong>休息間隔規劃</strong> 功能（例：工作 30 分鐘、休息 10 分鐘）。<br>休息時會隨機輪播護眼小提示，例如「每看螢幕 20 分鐘，看向 6 公尺外休息 20 秒」。</p>
         </div>
-    </div>
-    <div class="two-col" >
-    <ul class="facts" style="margin-top:28px">
-      <li><strong>任務卡片</strong>預計顯示進度、剩餘時間與重要性，子任務可直接勾選。</li>
-      <li><strong>月曆</strong>以半透明色塊覆蓋各任務的時程，「顯示選項」可選擇要看哪些任務。</li>
-      <li><strong>時鐘與計時</strong>支援番茄鐘、現在時間、倒數計時，樣式可選指針式或數字式。</li>
-    </ul>
-    <ul class="roadmap">
-        <li class="is-now"><strong>MVP（進行中）</strong>新增任務、風險排序、今日任務、有效工作時間、計時器。</li>
-        <li><strong>v1.5</strong>子任務、基礎介面、行事曆、進度環形圖。</li>
-        <li><strong>v2</strong>課表、營業時間、匯入既有提醒與行事曆、AI 功能與自訂權重。</li>
-      </ul>
-      <p class="muted" style="margin-top:16px">版本規劃來自 PRD，進度以實際為準。</p>
     </div>
   </section>
 
@@ -204,14 +214,25 @@
       <li class="reveal">看到下一步<small>「接下來做什麼？」直接給答案</small></li>
       <li class="reveal">計時完成<small>番茄鐘切分工作與休息</small></li>
     </ol>
-    <div class="prose" style="margin-top:40px">
-      <ul>
-        <li>身為學生，我希望輸入作業截止日期，系統能提醒我何時該開始做。</li>
-        <li>身為拖延症患者，我希望系統直接告訴我下一步，不用花心思決定。</li>
-        <li>身為研究生，我希望把論文拆成小任務，這樣能逐步完成。</li>
-        <li>身為工作繁雜的上班族，我希望輸入公司或健身房的營業時間，這樣能記住何時該到哪裡、何時該離開。</li>
-        <li>身為忙碌的社會人，我希望能快速記下洗衣服、回家拿東西這類瑣事，不消耗太多心力。</li>
-      </ul>
+    <div class="two-col" style="margin-top:40px">
+      <div style="margin-top:10px;">
+        <h3 style="margin-bottom:20px;">使用者的心聲</h3>
+        <ul style="--list-gap: .5em; --list-marker: var(--priorities-blue); font-size: 0.9em; color: var(--text-soft);">
+          <li>身為<strong style="color: var(--priorities-blue);">學生</strong>，我希望輸入作業截止日期，讓系統提醒我何時該開始做。</li>
+          <li>身為<strong style="color: var(--priorities-blue);">拖延症患者</strong>，我希望系統直接告訴我下一步，不用花心思決定。</li>
+          <li>身為<strong style="color: var(--priorities-blue);">研究生</strong>，我希望把論文拆成小任務，這樣能逐步完成。</li>
+          <li>身為工作繁雜的<strong style="color: var(--priorities-blue);">上班族</strong>，我希望輸入公司或健身房的營業時間，這樣能記住何時該到哪裡、何時該離開。</li>
+          <li>身為忙碌的<strong style="color: var(--priorities-blue);">社會人</strong>，我希望能快速記下洗衣服、回家拿東西這類瑣事，不消耗太多心力。</li>
+        </ul>
+      </div>
+      <div style="margin-top:10px;">
+        <h3 style="margin-bottom:20px;">各版本規劃</h3>
+        <ul class="roadmap" style="font-size: 0.9em; color: var(--text-soft);">
+          <li class="is-now"><strong style="color: var(--priorities-blue);">MVP（進行中）</strong>新增任務、風險排序、今日任務、有效工作時間、計時器。</li>
+          <li><strong>v1.5</strong>子任務、基礎介面、行事曆、進度環形圖。</li>
+          <li><strong>v2</strong>課表、營業時間、匯入既有提醒與行事曆、排序 Presets、AI 功能。</li>
+        </ul>
+      </div>
     </div>
   </section>
 
