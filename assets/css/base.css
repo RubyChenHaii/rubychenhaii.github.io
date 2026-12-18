@@ -137,8 +137,9 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
 }
 
 /* ---------- 10. 捲動淡入（尊重減少動態設定） ---------- */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.is-visible { opacity: 1; transform: none; }
+/* 位移用 translate3d：讓 Safari 事先為元素建立 GPU 圖層，淡入才不會卡頓 */
+.reveal { opacity: 0; transform: translate3d(0, 16px, 0); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
