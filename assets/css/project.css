@@ -81,6 +81,7 @@
 .arch { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 28px; }
 @media (min-width: 720px) { .arch { grid-template-columns: repeat(5, 1fr); } }
 .arch > div { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; font-size: var(--fs-sm); line-height: 1.6; background: var(--surface); }
+.arch ul { --list-indent: 1.5em; color: var(--priorities-blue); }
 .arch strong { display: block; font-size: var(--fs-body); margin-bottom: 6px; }
 .arch span { color: var(--text-soft); }
 .roadmap { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 12px; }
