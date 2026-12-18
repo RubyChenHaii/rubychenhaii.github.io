@@ -122,9 +122,16 @@ class AnnotatedModel extends HTMLElement {
     this.append(hint);
 
     // 4. 載入 model-viewer，並在每個畫面更新時重畫指引線
-    loadModelViewer().then(() => this._start()).catch(() => {
+    // 接近畫面（提前 600px）才下載 model-viewer 與模型，首屏不被拖慢
+    const go = () => loadModelViewer().then(() => this._start()).catch(() => {
       this._stage.innerHTML = '<p class="muted" style="text-align:center">3D 檢視器載入失敗，請重新整理。</p>';
     });
+    if ("IntersectionObserver" in window) {
+      const near = new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) { near.disconnect(); go(); }
+      }, { rootMargin: "600px 0px" });
+      near.observe(this);
+    } else go();
   }
 
   disconnectedCallback() {
