@@ -114,6 +114,68 @@
     <p class="muted" style="margin-top:16px">產品也規劃加入幾組排序 presets，例如「Work-A-Holic」會加重預估工時的權重；「Last-Minute Person」則大幅提高截止日期的權重。</p>
   </section>
 
+  <section class="section wrap" id="algorithm">
+    <p class="eyebrow">核心演算法 · v1</p>
+    <h2>Risk Score：壓力 × 工作量</h2>
+    <p class="lead">風險由兩個公式相乘而成：<strong>P</strong> 衡量截止日期有多逼近，<strong>A</strong> 衡量這件事有多「重」。</p>
+
+    <div class="algo reveal">
+      <div class="algo__formula">
+        <span class="algo__name">P</span>
+        <span class="algo__eq"><var>P</var> = <var>H</var> · (1 − <span class="frac"><span><var>t</var></span><span><var>T</var></span></span>)<sup><var>k</var></sup></span>
+        <span class="algo__desc">死線壓力曲線。離截止越近，P 上升越快；<var>t</var> ≥ <var>T</var> 時取下限 1。</span>
+      </div>
+      <div class="algo__formula">
+        <span class="algo__name">A</span>
+        <span class="algo__eq"><var>A</var> = <var>i</var> · <span class="frac"><span><var>r</var></span><span><var>c</var></span></span> · <span class="frac"><span><var>r</var></span><span><var>t</var></span></span></span>
+        <span class="algo__desc">重要程度、工作量佔今日有效時間的比例，以及工作量佔剩餘時間的比例。</span>
+      </div>
+      <div class="algo__formula algo__formula--main">
+        <span class="algo__name">R</span>
+        <span class="algo__eq"><var>R</var> = <var>P</var> · <var>A</var></span>
+        <span class="algo__desc">Risk Score，越高越該先做。</span>
+      </div>
+    </div>
+
+    <ul class="algo__vars">
+      <li><var>t</var> 距離截止的剩餘時間（小時）</li>
+      <li><var>r</var> 預估工時（小時）</li>
+      <li><var>i</var> 重要程度，1 到 5</li>
+      <li><var>c</var> 今日有效工作時間（小時）</li>
+      <li><var>H</var> = 100、<var>k</var> = 3（壓力曲線的上限與陡度）</li>
+      <li><var>T</var> 時間尺度，見下</li>
+    </ul>
+
+    <h3 class="head-spaced">時間尺度 T 會跟著任務自動調整</h3>
+    <p class="muted measure-wide">若 <var>T</var> 直接取最晚的死線，最晚的那件任務 P 會剛好歸零。所以 <var>T</var> 取最晚死線再加 20% 緩衝，緩衝因此隨時間尺度等比變化；同時以 720 小時（30 天）封頂，避免一件一年後才截止的任務，把其餘幾週內到期的任務壓到幾乎沒有差別。</p>
+    <p class="algo__eq algo__eq--solo"><var>T</var> = 1.2 · min(<var>t</var><sub>max</sub>, 720 h)</p>
+
+    <h3 class="head-spaced">範例：一份 6 條任務的清單</h3>
+    <p class="muted measure-wide">假設今日有效工時 <var>c</var> = 8 小時，最晚死線 120 小時，因此 <var>T</var> = 144 小時。以下數值由程式實際計算。</p>
+    <div class="algo-table-wrap reveal">
+      <table class="algo-table">
+        <thead><tr><th>排序</th><th>任務</th><th><var>t</var> (h)</th><th><var>r</var> (h)</th><th><var>i</var></th><th><var>P</var></th><th><var>A</var></th><th><var>R</var></th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>今天 15:00 前提交年度預算報告</td><td>5</td><td>2</td><td>5</td><td>89.94</td><td>0.500</td><td><strong>44.97</strong></td></tr>
+          <tr><td>2</td><td>今天下班前回覆廠商報價確認信</td><td>6</td><td>1</td><td>4</td><td>88.01</td><td>0.083</td><td><strong>7.33</strong></td></tr>
+          <tr><td>3</td><td>週五下班前完成客戶提案企劃書</td><td>50</td><td>3</td><td>4</td><td>27.82</td><td>0.090</td><td><strong>2.50</strong></td></tr>
+          <tr><td>4</td><td>明天上午確認印刷品最終校稿</td><td>12</td><td>0.5</td><td>3</td><td>77.03</td><td>0.008</td><td><strong>0.60</strong></td></tr>
+          <tr><td>5</td><td>今天下班前預約下週三會議室</td><td>6</td><td>0.5</td><td>1</td><td>88.01</td><td>0.005</td><td><strong>0.46</strong></td></tr>
+          <tr><td>6</td><td>12/25 前修復付款流程的重大 Bug</td><td>120</td><td>5</td><td>5</td><td>0.46</td><td>0.130</td><td><strong>0.06</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted measure-wide">「年度預算報告」只剩 5 小時、工作量也大，穩居第一；離死線還有 120 小時的 Bug 修復，雖然重要、工時最長，目前仍排在最後，隨著死線逼近才會往上爬。</p>
+
+    <h3 class="head-spaced">目前的限制與待決定</h3>
+    <ul class="measure-wide">
+      <li>預估工時 <var>r</var> 同時出現在兩個比例中，等於被平方放大，工時長的任務會被推得特別高。v1 先保留，之後依實測再調整。</li>
+      <li>今日有效時間 <var>c</var> 對所有任務一視同仁，不影響排序，只改變數值大小。</li>
+      <li>「任務可在 <var>c</var> 內完成時加權」等條件判斷，尚未寫進公式。</li>
+      <li>過長任務如何拆成子任務（<var>r</var> / <var>c</var> &gt; 1 時提示拆分），邏輯仍在設計。</li>
+    </ul>
+  </section>
+
   <section class="section section--soft">
     <div class="wrap">
       <p class="eyebrow">03 架構</p>
