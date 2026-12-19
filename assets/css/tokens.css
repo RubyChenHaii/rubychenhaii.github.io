@@ -110,8 +110,6 @@
   --gutter: 20px;            /* 左右留白（手機） */
   --section-gap: clamp(64px, 10vw, 120px);
   --radius: 14px;
-  --algo-gap: 12px;          /* 核心演算法：三個公式卡之間的間距 */
-  --algo-eq-size: 22px;      /* 核心演算法：公式字級 */
 
   /* 文字行寬（1em ≈ 一個中文字寬，約等於一行最多幾個字）。套用方式見 base.css 的 .measure-* */
   --measure-narrow: 28em;    /* 窄：引言、短說明 */
