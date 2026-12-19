@@ -61,3 +61,31 @@
 }
 body.print-page .todo-loop__stage { display: none; }
 body.print-page .todo-loop__static { display: block; }
+
+/* 核心演算法段落：公式與範例表（數值在 tokens.css 的 --algo-*） */
+.algo { display: grid; gap: var(--algo-gap); margin-top: 24px; }
+.algo__formula { display: grid; grid-template-columns: 2em auto 1fr; align-items: center; gap: 8px 20px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; }
+.algo__formula--main { border-color: var(--accent); }
+.algo__name { font-family: var(--font-serif); font-weight: var(--fw-bold); font-size: var(--fs-h3); color: var(--priorities-blue); }
+.algo__eq { font-family: Georgia, "Times New Roman", serif; font-size: var(--algo-eq-size); white-space: nowrap; }
+.algo__eq--solo { margin: 12px 0 40px; }
+.algo__vars { margin-bottom: 40px; }
+#algorithm .head-spaced { margin-top: 40px; }
+.algo__eq var, .algo-table var, .algo__vars var, .muted var { font-style: italic; }
+.algo__desc { font-size: var(--fs-sm); color: var(--text-soft); }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.15; margin: 0 0.15em; }
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 0.2em; }
+.algo__vars { margin-top: 20px; margin-bottom: 40px; columns: 2; column-gap: 32px; font-size: var(--fs-sm); color: var(--text-soft); }
+.algo-table-wrap { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.algo-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.algo-table th, .algo-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.algo-table th:nth-child(1), .algo-table td:nth-child(1), .algo-table th:nth-child(2), .algo-table td:nth-child(2) { text-align: left; }
+.algo-table th { font-weight: var(--fw-semibold); background: var(--bg-soft); }
+.algo-table tr:last-child td { border-bottom: 0; }
+@media (max-width: 640px) {
+  .algo__formula { grid-template-columns: 1.5em 1fr; }
+  .algo__desc { grid-column: 1 / -1; }
+  .algo__eq { white-space: normal; }
+  .algo__vars { columns: 1; }
+}
