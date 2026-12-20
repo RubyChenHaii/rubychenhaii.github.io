@@ -93,6 +93,10 @@
   --todo-loop-gap: 15%;         /* 卡片間距（相對卡片高度） */
 
   /* 雙欄比例（.two-col--2-1／.two-col--1-2 用，說明見 project.css）*/
+  /* 風險互動圖（Priorities 核心演算法段落） */
+  --risk-dot: var(--accent);       /* 點的顏色（深淺由重要程度決定） */
+  --risk-grid: var(--line);        /* 圖的格線 */
+  --risk-gap: 20px;                /* 側欄各區塊間距 */
   --col-major: 2fr;              /* 寬欄 */
   --col-minor: 1fr;              /* 窄欄 */
   --col3-gap: 36px;              /* 三欄（.three-col）欄間距 */
