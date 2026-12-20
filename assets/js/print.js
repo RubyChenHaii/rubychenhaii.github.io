@@ -360,6 +360,11 @@ async function build(status) {
     doc.appendChild(toc);
   }
   works.forEach((w) => doc.appendChild(w.section));
+  // 互動風險圖：頁面是抓 HTML 來組的，腳本不會自動跑，這裡手動啟動（滑桿由 CSS 隱藏，只印預設狀態）
+  if (doc.querySelector(".risk")) {
+    if (!window.__riskInit) await new Promise((ok) => { const s = document.createElement("script"); s.src = "/assets/js/risk-chart.js"; s.onload = s.onerror = ok; document.head.appendChild(s); });
+    doc.querySelectorAll(".risk").forEach((n) => window.__riskInit && window.__riskInit(n));
+  }
 
   status("載入圖片…");
   await Promise.all([...doc.querySelectorAll("img")].map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
