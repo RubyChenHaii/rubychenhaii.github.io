@@ -212,7 +212,7 @@
   <section class="section wrap">
     <p class="eyebrow">04 介面設計</p>
     <h2>介面草稿</h2>
-    <p class="lead">桌面版的介面草稿：左側是任務卡片，中央是「接下來做什麼？」、今日任務、月曆與時鐘，下方是時間軸。</p>
+    <p class="lead">桌面版的 UI 草稿：<br>左側是任務卡片，中央是「接下來做什麼？」、今日任務、月曆與時鐘，下方是時間軸。</p>
     <div class="compare compare--stack">
       <figure class="compare__item reveal">
         <img src="/assets/images/priorities/ui-draft.webp" width="1800" height="1013" loading="lazy" alt="Priorities 桌面版介面草稿：左側任務卡片，中央今日任務、月曆與時鐘，下方甘特時間軸">
@@ -295,24 +295,30 @@
     <div class="wrap">
       <p class="eyebrow">06 實體延伸 · Physical Product</p>
       <h2><span class="ft-priorities">Priorities</span> <span class="ft-focus">Focus</span></h2>
-      <p class="lead"><strong>把進度放在桌上</strong><br>不必打開手機，也能看見今天任務的進度。<br>Priorities 負責整理與決定，Focus 把結果擺在桌上，讓人看一眼就知道現在該做什麼。</p>
+      <p class="lead" style="margin-bottom:10px"><strong>把進度放在桌上</strong></p>
+      <p class="lead">不必打開手機，也能看見今天任務的進度。<br>Priorities 負責決策與規劃，Focus 把進度擺在桌上。看一眼就知道現在該做什麼。</p>
       <p><span class="tag tag--category">產品設計</span><span class="tag">人因</span><span class="tag">互動邏輯</span><span class="tag tag--active">初步構想，待驗證</span></p>
-      <div class="two-col" style="margin-top:32px">
+      <div class="two-col" style="margin-top:50px; gap: 60px">
         <div class="prose reveal">
-          <h3>為什麼要做實體版</h3>
-          <p>Priorities App 幫我整理每天的優先順序，但每次要確認進度，都得先拿起手機，然後被通知和其他 App 拉走。螢幕時間因此變長，專注被打斷。</p>
-          <p>Focus 想回答的問題是：如果進度本身就擺在桌上，需要時看一眼就夠，是不是就不必打開手機？</p>
-          <p>這個方向呼應 Weiser 與 Brown 提出的「平靜科技」（calm technology）：資訊應該待在注意力的邊緣，需要時才移到中心，而不是一直爭奪注意力。因此設計是以桌上的小時鐘或床邊鬧鐘為基礎思考：它不是隨身小物，而是固定放在桌上或床頭的一件擺設。</p>
+          <h3 style="margin-bottom:20px">為什麼要做實體版？</h3>
+          <p><a href="/work/priorities/">Priorities App</a> 能為我整理每天的任務進度和順序，但每次要確認進度，都得先拿起手機或打開電腦。<br>此時注意力就會被通知或其他 App 拉走，專注就被打斷了。</p>
+          <p style="margin-top:25px">Focus 想回答的問題是：<strong style="color: color-mix(in srgb, var(--priorities-blue) 75%, transparent);">如果進度本身就擺在桌上，需要時看一眼就夠，是不是就不必打開手機？</strong></p>
+          <p style="margin-top:25px">設計靈感來自桌面小時鐘或床邊鬧鐘，放在固定的工作區域、桌上或床頭。隨時顯示你的進度，並在你需要時成為番茄鐘。</p>
         </div>
         <div class="prose reveal">
-          <h3>使用者與情境</h3>
+          <h3 style="margin-bottom:25px">使用者與情境</h3>
           <ul class="facts">
-            <li><strong>書桌</strong>工作中瞄一眼，確認現在該做什麼。</li>
-            <li><strong>床頭</strong>睡前看今天完成了多少，也可當作鬧鐘。</li>
-            <li><strong>工作室</strong>雙手忙碌時，不需要碰手機就能切換任務。</li>
+            <li><strong style="color: var(--priorities-blue);">工作室</strong>思緒繁雜時，不需要碰手機就能查看進度。</li>
+            <li><strong style="color: var(--priorities-blue);">書桌</strong>工作中瞄一眼，確認現在該做什麼。</li>
+            <li><strong style="color: var(--priorities-blue);">床頭</strong>睡前看今天完成了多少，也可當作鬧鐘。</li>
           </ul>
-          <p class="muted">非正式的小規模訪談，只簡單問過幾位朋友，尚未做系統性研究。大多數人表示常被手機通知打擾；也有人提到，處理完事情後不會馬上放下手機，會再多滑一下（或很多下），注意力就跟著不見了。有時跳出的確實是重要訊息，但更多時候，被拉走的是處理完之後的那幾分鐘。</p>
+          <p class="muted" style="margin-top:15px; font-size: var(--fs-md)">若不使用 Priorities 相關功能，也能當作普通的時鐘使用。</p>
         </div>
+      </div>
+      <div class="muted" style="margin-top:25px; font-size: var(--fs-sm)">
+        <h3 style="margin-bottom:20px">設計理念，其來有自</h3>
+        <p>諮詢幾位朋友後，整理他們的共同經歷（此為非正式的小規模訪談，尚未做系統性研究）：<br>大多數人表示常被手機通知打擾；也有人提到，處理完事情後不會馬上放下手機，會再多滑一下（或很多下），注意力就跟著不見了。<br>這些通知或許確實是重要的訊息，但更多時候，消失的是接下來的數分鐘至數小時。</p>
+        <p>也因此，Priorities 和 Focus 的設計理念，試圖呼應 Weiser 與 Brown 提出的「平靜科技」 (calm technology) 概念：<br><strong>資訊應該待在注意力的邊緣，需要時才移到中心，而不是一直爭奪注意力。</strong></p>
       </div>
     </div>
   </section>
