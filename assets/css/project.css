@@ -89,3 +89,12 @@
 .roadmap li strong { display: block; }
 .roadmap li.is-now { border-left-color: var(--accent); }
 
+
+/* 可收合段落（details.collapse）：收合時只顯示標題 */
+.collapse > summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 0.5em; }
+.collapse > summary::-webkit-details-marker { display: none; }
+.collapse > summary h3 { margin: 0; }
+.collapse > summary::before { content: "▸"; transition: transform .2s; }
+.collapse[open] > summary::before { transform: rotate(90deg); }
+.collapse[open] > summary { margin-bottom: 20px; }
+@media print { .collapse::details-content { content-visibility: visible; } }
