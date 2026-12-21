@@ -65,8 +65,14 @@ body.print-page .todo-loop__static { display: block; }
 /* 核心演算法段落：範例表 */
 .algo-table-wrap { overflow-x: auto; margin: 16px 0 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .algo-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-.algo-table th, .algo-table td { padding: 10px 12px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.algo-table th:nth-child(1), .algo-table td:nth-child(1), .algo-table th:nth-child(2), .algo-table td:nth-child(2) { text-align: left; }
+.algo-table th, .algo-table td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.algo-table th:nth-child(2), .algo-table td:nth-child(2) { text-align: left; }
+/* 手機：允許換行、縮小內距，盡量不用橫向捲動（桌機維持原寬度）；仍保留 overflow-x 當後備 */
+@media (max-width: 819px) {
+  .algo-table { font-size: var(--fs-xs); }
+  .algo-table th, .algo-table td { padding: 8px 6px; white-space: normal; }
+  .algo-table th:nth-child(1), .algo-table td:nth-child(1) { padding-left: 10px; white-space: nowrap; }
+}
 .algo-table th { font-weight: var(--fw-semibold); background: var(--bg-soft); }
 .algo-table tr:last-child td { border-bottom: 0; }
 #algorithm .head-spaced { margin-top: 40px; }
@@ -94,6 +100,7 @@ body.print-page .todo-loop__static { display: block; }
 .risk__btns button { font: inherit; font-size: var(--fs-xs); padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text-soft); cursor: pointer; }
 .risk__btns button:hover { border-color: var(--accent); color: var(--text); }
 .risk__plot { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px; min-width: 0; }
+.risk__note { text-align: center; margin: 0 0 24px; }
 .risk__plot svg { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; font-family: var(--font); }
 .risk__axes line { stroke: var(--text-soft); stroke-width: 1; }
 .risk__axes line.risk__grid { stroke: var(--risk-grid); stroke-dasharray: 3 4; }
@@ -103,7 +110,7 @@ body.print-page .todo-loop__static { display: block; }
 .risk__pt circle { fill: var(--risk-dot); stroke: var(--risk-dot); stroke-width: 1; transition: cx .15s, cy .15s, r .15s; }
 .risk__pt.is-sel circle { stroke: var(--text); stroke-width: 2; }
 .risk__lab { font-size: var(--fs-2xs); fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
-@media (max-width: 819px) { .risk__plot { order: -1; } }
+@media (max-width: 819px) { .risk__plot { order: -1; } .risk__plot svg { aspect-ratio: 5 / 4; } }
 /* 桌機：右側平面圖與左側「滑桿＋任務清單」同高（到「新增任務」為止，下方的還原／清除按鈕不算） */
 @media screen and (min-width: 820px) {
   .risk { row-gap: var(--risk-gap); grid-template-rows: auto auto auto; }
