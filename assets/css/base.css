@@ -61,6 +61,8 @@ p  { margin: 0 0 1em; }
 .nav { display: flex; gap: clamp(14px, 3vw, 28px); font-size: var(--fs-md); }
 .nav a { text-decoration: none; color: var(--text-soft); padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); border-bottom-color: var(--accent); }
+@media (max-width: 480px) { .nav { gap: 10px; font-size: var(--fs-sm); } .brand { font-size: calc(var(--brand-size) * .9); } }  /* 導覽四項：手機縮小間距與字級避免溢出 */
+@media (max-width: 340px) { .brand__logo { display: none; } }  /* 極窄螢幕（320px）再省下 LOGO 寬度 */
 
 .site-footer { margin-top: var(--section-gap); border-top: 1px solid var(--line); padding: 32px 0 48px; font-size: var(--fs-sm); color: var(--text-soft); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; }
