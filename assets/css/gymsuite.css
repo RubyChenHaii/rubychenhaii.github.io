@@ -52,7 +52,11 @@
 
 /* ---------- GymSuite 頁：草圖／成品並排（手機上下排） ---------- */
 .pairs { margin-top: 28px; }
-.pair-title { margin: 36px 0 12px; }
+.pair-title { margin: 50px auto 20px; max-width: 306px; }
+.pair-text { max-width: 306px; margin: 36px auto 0; }
+.pair-text > .pair-title { margin-top: 50px; max-width: none; }
+.pair-text > p { margin: 0 0 20px; max-width: none; }
+@media (min-width: 720px) { .pair-title { max-width: 684px; } .pair-text { max-width: 684px; } }
 .pair { display: grid; gap: 20px; grid-template-columns: 1fr; max-width: 306px; margin: 0 auto 8px; }
 @media (min-width: 720px) { .pair { grid-template-columns: 1fr 1fr; max-width: 684px; gap: 25px; align-items: start; } }
 .pair figure { margin: 0; }
