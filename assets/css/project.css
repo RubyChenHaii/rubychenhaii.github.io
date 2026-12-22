@@ -8,16 +8,6 @@
 .page-head { padding-top: clamp(56px, 9vw, 110px); }
 
 
-/* 雙欄 2:1（手機仍單欄）。在 .two-col 後面加修飾 class：
-   two-col--2-1 左寬右窄；two-col--1-2 左窄右寬。比例改 tokens.css 的 --col-major／--col-minor */
-@media (min-width: 820px) {
-  .two-col--2-1 { grid-template-columns: var(--col-major) var(--col-minor); }
-  .two-col--1-2 { grid-template-columns: var(--col-minor) var(--col-major); }
-}
-
-/* 雙欄內容上下置中（與 two-col--* 並用） */
-.two-col--center { align-items: center; }
-
 /* 三欄（手機單欄）。獨立 class，不需搭配 .two-col：
    <div class="three-col"> 三欄等寬；加修飾 class 變更比例：
    three-col--wide-left 寬窄窄；three-col--wide-mid 窄寬窄；three-col--wide-right 窄窄寬。

@@ -149,6 +149,15 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
 /* 雙欄、內文寬度、圖說（首頁與作品頁共用） */
 .two-col { display: grid; gap: 30px; grid-template-columns: 1fr; }
 @media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; gap: 48px; } }
+/* 雙欄 2:1（手機仍單欄）。在 .two-col 後面加修飾 class：
+   two-col--2-1 左寬右窄；two-col--1-2 左窄右寬。比例改 tokens.css 的 --col-major／--col-minor */
+@media (min-width: 820px) {
+  .two-col--2-1 { grid-template-columns: var(--col-major) var(--col-minor); }
+  .two-col--1-2 { grid-template-columns: var(--col-minor) var(--col-major); }
+}
+
+/* 雙欄內容上下置中（與 two-col--* 並用） */
+.two-col--center { align-items: center; }
 .prose { max-width: var(--measure); }
 
 /* 行寬工具 class：加在任何文字區塊（p、div、.prose…）上即可，數值在 tokens.css */
