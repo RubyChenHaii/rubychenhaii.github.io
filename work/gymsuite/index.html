@@ -107,7 +107,7 @@
         <div>
           <h3>GymReco</h3>
           <p class="muted">輕量、簡約、以文字記錄為核心的健身日記。</p>
-          <ul class="facts" style="margin-top: 20px;">
+          <ul class="facts" style="margin-top: 20px; gap: 20px">
             <li><strong>訓練動作庫</strong>記錄重量、組數、次數與當次感受，自動帶出上次訓練資訊；每個動作可保存長期筆記。</li>
             <li><strong>月曆與規律</strong>以顏色標示訓練類型，也能設定每週／每月目標。</li>
             <li><strong>為 AI 分析設計的匯出</strong>一鍵複製單日訓練為 txt，或匯出長期紀錄為結構化 Markdown。</li>
@@ -119,7 +119,7 @@
         <div>
           <h3>GymStats</h3>
           <p class="muted">把訓練紀錄整理成會說話的圖表、目標與成就。</p>
-          <ul class="facts" style="margin-top: 20px;">
+          <ul class="facts" style="margin-top: 20px; gap: 20px">
             <li><strong>讀得懂你訓練的短句</strong>從最近的訓練挑出趨勢，每天輪換一句；用語隨時間自動調整，部分附重點數字或迷你圖。</li>
             <li><strong>貼合動作的圖表與理想區間</strong>堆疊式長條圖與折線圖，能追蹤負重、里程、配速等資料類型；達到目標的長條戴上皇冠。</li>
             <li><strong>成就與專屬首頁</strong>四個稀有度的像素風成就，加上可自由排列的 Tile 首頁。</li>
@@ -143,23 +143,23 @@
     <div class="shots">
       <figure class="shot reveal">
         <img src="/assets/images/gymstats/home.webp" alt="GymStats 首頁截圖" loading="lazy" width="540" height="1174">
-        <figcaption><strong>專屬首頁</strong>首頁是自由排列的 Tile：長按拖曳、調整大小或新增；日期格用本月運動的顏色畫出漸層。</figcaption>
+        <figcaption><strong style="margin-bottom: 8px;">專屬首頁</strong>首頁是自由排列的 Tile：長按拖曳、調整大小或新增；日期格用本月運動的顏色畫出漸層。</figcaption>
       </figure>
       <figure class="shot reveal">
         <img src="/assets/images/gymstats/stats.webp" alt="GymStats 統計頁：臥推每組 reps 長條圖與理想區間皇冠" loading="lazy" width="540" height="1170">
-        <figcaption><strong>貼合動作的圖表</strong>每組 reps 用堆疊長條呈現；設定理想區間後，達標的長條會戴上皇冠（圖為作者九個月的真實訓練資料）。</figcaption>
+        <figcaption><strong style="margin-bottom: 8px;">貼合動作的圖表</strong>每組 reps 用堆疊長條呈現；設定理想區間後，達標的長條會戴上皇冠（圖為作者九個月的真實訓練資料）。</figcaption>
       </figure>
       <figure class="shot reveal">
         <img src="/assets/images/gymstats/stats-line.webp" alt="GymStats 統計頁：背下拉總 reps 折線圖與理想區間色帶" loading="lazy" width="540" height="1170">
-        <figcaption><strong>總量與理想區間</strong>切到「總計」，依重量分線；色帶標出目標範圍，一眼看出哪幾天落在區間內。</figcaption>
+        <figcaption><strong style="margin-bottom: 8px;">總量與理想區間</strong>切到「總計」，依重量分線；色帶標出目標範圍，一眼看出哪幾天落在區間內。</figcaption>
       </figure>
       <figure class="shot reveal">
         <img src="/assets/images/gymstats/medals.webp" alt="GymStats 成就頁截圖" loading="lazy" width="540" height="1174">
-        <figcaption><strong>成就（Medals）</strong>由規則驅動，從每週規律訓練到累計跑完一個馬拉松距離；每次取得依稀有度噴出不同的彩花。</figcaption>
+        <figcaption><strong style="margin-bottom: 8px;">成就（Medals）</strong>由規則驅動，從每週規律訓練到累計跑完一個馬拉松距離；每次取得依稀有度噴出不同的彩花。</figcaption>
       </figure>
       <figure class="shot reveal">
         <img src="/assets/images/gymstats/day.webp" alt="GymStats 單日頁截圖" loading="lazy" width="540" height="1174">
-        <figcaption><strong>一眼看完歷史</strong>日曆標出運動日，年到月的清單往下找，每一天都有自己的單日頁。</figcaption>
+        <figcaption><strong style="margin-bottom: 8px;">一眼看完歷史</strong>日曆標出運動日，年到月的清單往下找，每一天都有自己的單日頁。</figcaption>
       </figure>
     </div>
     <div class="medal-row reveal" aria-label="四個稀有度的成就圖示">
@@ -206,18 +206,18 @@
     <div class="two-col" style="margin-top:32px">
       <div class="prose reveal">
         <h3>圖表：形式跟著動作走</h3>
-        <ul class="facts">
-          <li><strong>不同動作，不同畫法</strong>負重與徒手動作看「每組幾下」，用堆疊長條；總量用折線並依重量分線；跑步則看距離或配速，配速越快、線畫得越高，讓「變好」永遠是往上。</li>
-          <li><strong>縱軸跟著畫面走</strong>只依目前看得到的日期自動縮放刻度，刻度取 1、2、5、10 的倍數，滑動時上限平順地靠過去，不讓一次極端值把其他日子壓扁。</li>
+        <ul class="facts" style="margin-top: 20px; gap: 20px">
+          <li><strong>不同動作，不同畫法</strong>負重與徒手動作看「每組幾下」，用堆疊長條；總量用折線並依重量分線；跑步則看距離或配速。配速越快、線畫得越高，讓「變好」永遠是往上。</li>
+          <li><strong>縱軸跟著畫面走</strong>只依目前看得到的日期自動縮放刻度，刻度取 1、2、5、10 的倍數。滑動查看更早紀錄時，縱軸會自動滑順縮放，不讓一次極端值把其他日子壓扁。</li>
           <li><strong>細節按需出現</strong>預設只顯示趨勢；長按任一點才跳出確切數字，畫面保持乾淨。</li>
         </ul>
       </div>
       <div class="prose reveal">
-        <h3>文字：把曲線翻成一句話</h3>
-        <ul class="facts">
+        <h3>文字：把趨勢翻成一句話</h3>
+        <ul class="facts" style="margin-top: 20px; gap: 20px">
           <li><strong>規則清單，不是寫死的句子</strong>每條短句都是「判斷條件＋措辭＋呈現樣式」：例如把最近三次的平均，和更早三次的平均比較，差距在 ±10% 內算穩定，超過才說上升或下降。</li>
           <li><strong>時間用語會變</strong>14 天內說「最近」「上次」，更久以前改寫日期；在單日頁則站在那一天說「到這天為止」，避免過期的資訊誤導。</li>
-          <li><strong>同一句話，四種分量</strong>依重要性呈現為引言、重點數字、狀態圖示或迷你圖；只有大尺寸的 Tile 才放得下迷你圖。</li>
+          <li><strong>同一句話，四種分量</strong>依重要性呈現為引言、重點數字、狀態圖示或迷你圖。依據 Tile 尺寸自動調整樣式。</li>
         </ul>
       </div>
     </div>
@@ -226,9 +226,9 @@
   <section class="section wrap">
     <p class="eyebrow">07 設計過程</p>
     <h2>草圖與成品</h2>
-    <p class="lead">GymStats 的每個畫面都先在草圖階段想清楚版面與資訊順序。左邊是草圖，右邊是上線後的畫面。</p>
+    <p class="lead">GymStats 的每個畫面都先在草圖階段想清楚版面與資訊順序。<br>左邊是草圖，右邊是上線後的畫面。</p>
     <div class="pairs">
-      <h3 class="pair-title reveal">首頁</h3>
+      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">首頁 <span style="color:var(--accent)">Home</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-home.webp" alt="GymStats 首頁草圖" loading="lazy" width="800" height="1739">
@@ -236,10 +236,10 @@
         </figure>
         <figure>
           <img src="/assets/images/gymstats/result-home.webp" alt="GymStats 首頁成品" loading="lazy" width="800" height="1738">
-          <figcaption><span class="compare__label">Result</span>保留格子與日期漸層的概念；固定文字改成由資料推算的洞察（例如「+44%」），並多了「3 天前」的最近訓練格與依動作配色的圖表格。</figcaption>
+          <figcaption><span class="compare__label">Result</span>保留格子與日期漸層的概念；固定文字改成由資料推算的洞察（例如「+44%」），並且新增了「最近訓練」和依動作配色的圖表。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal">統計</h3>
+      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">統計 <span style="color:var(--accent)">Stats</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-stats.webp" alt="GymStats 統計頁草圖" loading="lazy" width="800" height="1739">
@@ -247,21 +247,21 @@
         </figure>
         <figure>
           <img src="/assets/images/gymstats/result-stats.webp" alt="GymStats 統計頁成品" loading="lazy" width="800" height="1738">
-          <figcaption><span class="compare__label">Result</span>加入「每組／總計」切換與可左右滑動的日期軸，配色改為深色版本，下方補上「最近一次」格。</figcaption>
+          <figcaption><span class="compare__label">Result</span>加入可左右滑動、自動縮放的日期軸，配色改為深色。下方新增「最近一次做這個動作的日期」格。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal">單日</h3>
+      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">單日 <span style="color:var(--accent)">Day</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-day.webp" alt="GymStats 單日頁草圖" loading="lazy" width="800" height="1739">
-          <figcaption><span class="compare__label">Sketch</span>一天做了幾個動作，就放在同一張圖裡比較，用圓點標示理想區間，再用一句話總結。</figcaption>
+          <figcaption><span class="compare__label">Sketch</span>一天做了幾個動作，就放在同一張圖裡比較。用圓點標示理想區間，再用一句話總結。</figcaption>
         </figure>
         <figure>
           <img src="/assets/images/gymstats/result-day.webp" alt="GymStats 單日頁成品" loading="lazy" width="800" height="1738">
-          <figcaption><span class="compare__label">Result</span>保留這個結構；洞察句改為站在那一天往回看（「到這天為止」），理想區間格列出每個動作的目標，達標的長條戴上皇冠。</figcaption>
+          <figcaption><span class="compare__label">Result</span>保留這個結構；洞察句改為站在那一天往回看（「到這天為止」），理想區間列出每個動作的目標，達標的長條戴上皇冠。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal">成就</h3>
+      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">成就 <span style="color:var(--accent)">Medals</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-medals.webp" alt="GymStats 成就頁草圖" loading="lazy" width="800" height="1739">
@@ -279,7 +279,7 @@
     <div class="wrap">
       <p class="eyebrow">08 Demo</p>
       <h2>直接試試看</h2>
-      <p class="lead">預設是整合版 GymSuite：在 GymReco 記錄、到 GymStats 看分析；也可以切換看兩個獨立版本。</p>
+      <p class="lead">預設是整合版 GymSuite：在 GymReco 記錄、到 GymStats 看分析；<br>也可以切換看兩個獨立版本。</p>
 
       <!-- 每個按鈕的 data-src 直接指向 App 自己的 GitHub Pages 線上版（同網域的子路徑）。
            App 或 GymSuite 更新、重新部署後，這裡自動顯示最新版，不需要回來改作品集。 -->
@@ -295,7 +295,8 @@
             <button type="button" data-src="/gymreco/?embed=1" data-open="/gymreco/" aria-pressed="false">GymReco</button>
             <button type="button" data-src="/gymstats/" aria-pressed="false">GymStats</button>
           </div>
-          <p class="muted">這是 App 的線上版本，內容會隨更新自動同步。GymReco 預設顯示範例資料；你在這裡輸入的內容只會存在你自己的瀏覽器，不會上傳。</p>
+          <p class="muted">這是 App 的線上版本，內容會隨更新自動同步。</p>
+          <p class="muted">GymReco 預設顯示範例資料；你在這裡輸入的內容只會存在你自己的瀏覽器，不會上傳。</p>
           <p class="muted">GymStats 單獨開啟時需要匯入備份才有資料；直接看 GymSuite 版，就能看到 GymReco 的記錄即時變成圖表。</p>
           <div class="btn-row"><a class="btn" data-demo-open href="#" aria-disabled="true" target="_blank" rel="noopener">開啟完整版 ↗</a></div>
         </div>
@@ -306,9 +307,11 @@
   <section class="section wrap">
     <p class="eyebrow">09 設計決策</p>
     <h2>圖表是怎麼改出來的</h2>
-    <p class="lead">GymReco 完成後，我一直在想：怎麼從它有限的資料結構裡，榨出對使用者真正有意義的分析？我先找幾位同樣健身的朋友使用 GymReco 並給回饋，GymStats 就是我的答案；之後朋友們的回饋也讓我認為這個方向是成功的。下面是三個在草圖與開發中反覆推翻、最後定案的決定。</p>
+    <p class="lead">在 GymReco 完成後，我一直在思考：<br><strong>怎麼從它有限的資料結構裡，榨出對使用者真正有意義的分析？</strong></p>
+    <p class="muted">我先找幾位同樣健身的朋友使用 GymReco 並徵詢他們的回饋，開發出了 GymStats 第一版。<br>而他們對 GymStats 的追蹤回饋，也促成了我對 v1 的各種滾動式調整。我認為目前這個方向是成功的。</p>
+    <p class="muted">以下是三個<strong>在開發中反覆推翻、最後定案的決定：</strong></p>
     <div class="pairs">
-      <h3 class="pair-title reveal">1. 不重疊，沿用大家看得懂的堆疊長條</h3>
+      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px"><span style="color:var(--accent)">1.</span> 不重疊，沿用大家看得懂的堆疊長條</h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-day-pre.webp" alt="單日頁早期草圖：不同重量的長條交疊" loading="lazy" width="800" height="1739">
@@ -319,7 +322,7 @@
           <figcaption><span class="compare__label">定案</span>交疊的圖容易和既有的「每組 reps 堆疊」長條搞混，三個以上重量時也無法顯示。最後直接沿用已經成熟的堆疊長條。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal">2. 把「幾組」變成最大的數字</h3>
+      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px"><span style="color:var(--accent)">2.</span> 把「幾組」變成最大的數字</h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-bars-pre.webp" alt="統計頁早期草圖：長條上方以小字標示重量與組數" loading="lazy" width="800" height="1739">
@@ -332,9 +335,10 @@
       </div>
     </div>
     <div class="prose reveal" style="margin-top:36px">
-      <h3>3. 理想區間：不只看總量，也看每一組有沒有做夠</h3>
-      <p>重訓常見的做法是分很多組、組間休息，把總 reps 累積起來。但同樣是 30 下，在 5 組內做完，和拆成 7 組才做完，強度完全不同；每組太少，刺激就不夠。所以理想區間除了配速與總量，也加入「在指定組數內達成特定 reps」：達標的長條戴上皇冠。</p>
-      <p>堆疊長條在主色與輔色之間交替，每根長條頂端的大數字標示這個重量用了幾組，讓人一眼看出「做了幾組、做了幾下」，也看得出哪一天達標。</p>
+      <h3 style="margin: 50px 0px 20px 150px"><span style="color:var(--accent)">3.</span> 理想區間：不只看總量，也看每一組有沒有做夠</h3>
+      <p class="muted" style="margin: 0px 0px 20px 150px; width: 720px">重訓常見的做法是分很多組、組間休息，把總次數 (reps) 累積起來。</p>
+      <p class="muted" style="margin: 0px 0px 20px 150px; width: 720px">但同樣是 30 下，在 5 組內做完，和拆成 7 組才做完，強度完全不同；每組太少，刺激就不夠。<br>所以理想區間除了配速與總量，也加入「<strong>在指定組數內達成特定 reps</strong>」，達標的長條戴上皇冠。</p>
+      <p class="muted" style="margin: 0px 0px 20px 150px; width: 700px">堆疊長條在主色與輔色之間交替，每根長條頂端的大數字標示這個重量用了幾組，讓人一眼看出「做了幾組、做了幾下」，也看得出哪一天達標。</p>
     </div>
   </section>
 
