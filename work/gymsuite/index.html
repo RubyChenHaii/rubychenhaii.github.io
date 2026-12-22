@@ -228,7 +228,7 @@
     <h2>草圖與成品</h2>
     <p class="lead">GymStats 的每個畫面都先在草圖階段想清楚版面與資訊順序。<br>左邊是草圖，右邊是上線後的畫面。</p>
     <div class="pairs">
-      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">首頁 <span style="color:var(--accent)">Home</span></h3>
+      <h3 class="pair-title reveal">首頁 <span style="color:var(--accent)">Home</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-home.webp" alt="GymStats 首頁草圖" loading="lazy" width="800" height="1739">
@@ -239,7 +239,7 @@
           <figcaption><span class="compare__label">Result</span>保留格子與日期漸層的概念；固定文字改成由資料推算的洞察（例如「+44%」），並且新增了「最近訓練」和依動作配色的圖表。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">統計 <span style="color:var(--accent)">Stats</span></h3>
+      <h3 class="pair-title reveal">統計 <span style="color:var(--accent)">Stats</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-stats.webp" alt="GymStats 統計頁草圖" loading="lazy" width="800" height="1739">
@@ -250,7 +250,7 @@
           <figcaption><span class="compare__label">Result</span>加入可左右滑動、自動縮放的日期軸，配色改為深色。下方新增「最近一次做這個動作的日期」格。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">單日 <span style="color:var(--accent)">Day</span></h3>
+      <h3 class="pair-title reveal">單日 <span style="color:var(--accent)">Day</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-day.webp" alt="GymStats 單日頁草圖" loading="lazy" width="800" height="1739">
@@ -261,7 +261,7 @@
           <figcaption><span class="compare__label">Result</span>保留這個結構；洞察句改為站在那一天往回看（「到這天為止」），理想區間列出每個動作的目標，達標的長條戴上皇冠。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px">成就 <span style="color:var(--accent)">Medals</span></h3>
+      <h3 class="pair-title reveal">成就 <span style="color:var(--accent)">Medals</span></h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-medals.webp" alt="GymStats 成就頁草圖" loading="lazy" width="800" height="1739">
@@ -311,7 +311,7 @@
     <p class="muted">我先找幾位同樣健身的朋友使用 GymReco 並徵詢他們的回饋，開發出了 GymStats 第一版。<br>而他們對 GymStats 的追蹤回饋，也促成了我對 v1 的各種滾動式調整。我認為目前這個方向是成功的。</p>
     <p class="muted">以下是三個<strong>在開發中反覆推翻、最後定案的決定：</strong></p>
     <div class="pairs">
-      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px"><span style="color:var(--accent)">1.</span> 不重疊，沿用大家看得懂的堆疊長條</h3>
+      <h3 class="pair-title reveal"><span style="color:var(--accent)">1.</span> 不重疊，沿用大家看得懂的堆疊長條</h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-day-pre.webp" alt="單日頁早期草圖：不同重量的長條交疊" loading="lazy" width="800" height="1739">
@@ -322,7 +322,7 @@
           <figcaption><span class="compare__label">定案</span>交疊的圖容易和既有的「每組 reps 堆疊」長條搞混，三個以上重量時也無法顯示。最後直接沿用已經成熟的堆疊長條。</figcaption>
         </figure>
       </div>
-      <h3 class="pair-title reveal" style="margin: 50px 0px 20px 150px"><span style="color:var(--accent)">2.</span> 把「幾組」變成最大的數字</h3>
+      <h3 class="pair-title reveal"><span style="color:var(--accent)">2.</span> 把「幾組」變成最大的數字</h3>
       <div class="pair reveal">
         <figure>
           <img src="/assets/images/gymstats/sketch-bars-pre.webp" alt="統計頁早期草圖：長條上方以小字標示重量與組數" loading="lazy" width="800" height="1739">
@@ -334,11 +334,11 @@
         </figure>
       </div>
     </div>
-    <div class="prose reveal" style="margin-top:36px">
-      <h3 style="margin: 50px 0px 20px 150px"><span style="color:var(--accent)">3.</span> 理想區間：不只看總量，也看每一組有沒有做夠</h3>
-      <p class="muted" style="margin: 0px 0px 20px 150px; width: 720px">重訓常見的做法是分很多組、組間休息，把總次數 (reps) 累積起來。</p>
-      <p class="muted" style="margin: 0px 0px 20px 150px; width: 720px">但同樣是 30 下，在 5 組內做完，和拆成 7 組才做完，強度完全不同；每組太少，刺激就不夠。<br>所以理想區間除了配速與總量，也加入「<strong>在指定組數內達成特定 reps</strong>」，達標的長條戴上皇冠。</p>
-      <p class="muted" style="margin: 0px 0px 20px 150px; width: 700px">堆疊長條在主色與輔色之間交替，每根長條頂端的大數字標示這個重量用了幾組，讓人一眼看出「做了幾組、做了幾下」，也看得出哪一天達標。</p>
+    <div class="pair-text reveal">
+      <h3 class="pair-title"><span style="color:var(--accent)">3.</span> 理想區間：不只看總量，也看每一組有沒有做夠</h3>
+      <p class="muted">重訓常見的做法是分很多組、組間休息，把總次數 (reps) 累積起來。</p>
+      <p class="muted">但同樣是 30 下，在 5 組內做完，和拆成 7 組才做完，強度完全不同；每組太少，刺激就不夠。<br>所以理想區間除了配速與總量，也加入「<strong>在指定組數內達成特定 reps</strong>」，達標的長條戴上皇冠。</p>
+      <p class="muted">堆疊長條在主色與輔色之間交替，每根長條頂端的大數字標示這個重量用了幾組，讓人一眼看出「做了幾組、做了幾下」，也看得出哪一天達標。</p>
     </div>
   </section>
 
