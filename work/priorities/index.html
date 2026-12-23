@@ -177,38 +177,38 @@
       <h2>五個區塊，一條資料線</h2>
       <p class="lead">介面分成五個區塊 / 分頁，共用同一份任務資料。</p>
       <details class="collapse" style="margin-top:25px">
-      <summary><strong>展開五個區塊與資料結構</strong></summary>
-      <div class="arch">
-        <div class="reveal"><strong>今天</strong><ul>
-          <li><strong style="font-size: 1em;">接下來做什麼？</strong></li><li>今日任務總覽</li><li>快速新增</li><li>本日回顧</li></ul></div>
-        <div class="reveal"><strong>任務</strong><ul>
-          <li>所有任務與子任務</li><li><strong style="font-size: 1em;">風險預排序結果</strong>（可編輯）</li><li>任務進度 - 環形圖</li></ul></div>
-        <div class="reveal"><strong>計時器</strong><ul>
-          <li>今日可工作時間</li><li>當前任務剩餘時間</li><li>番茄鐘、休息規劃</li><li>護眼小提示</li></ul></div>
-        <div class="reveal"><strong>行事曆</strong><ul>
-          <li>今日安排（可編輯）</li><li>本月行事曆</li><li><strong style="font-size: 1em;">時程甘特圖</strong></li><li>課表、營業時間</li></ul></div>
-        <div class="reveal"><strong>同步與維護</strong><ul>
-          <li>資料備份／匯出</li><li>同步既有行事曆</li><li>AI Agent 接口</li></ul></div>
-      </div>
-      <div class="two-col" style="margin-top:40px">
-        <div class="prose">
-          <h3 style="margin-bottom:20px">資料結構</h3>
-          <p>每個<strong>任務</strong>包含：</p>
-            <ul class="list-accent"><li>質性資訊：名稱、說明、網址...</li><li>完成狀態：進度條、完成打勾</li><li>截止日期</li><li>預估工時</li><li>重要程度（使用者填寫）</li></ul>
-            <p>完成狀態由數個<strong>子任務</strong>加總，或依時間自動流動。</p>
+        <summary style="margin-top:-12px"><span class="muted" style="font-size:var(--fs-md)">點選展開 - 具體架構規劃</span></summary>
+        <div class="arch" style="margin-top:-20px">
+          <div class="reveal"><strong>今天</strong><ul>
+            <li><strong style="font-size: 1em;">接下來做什麼？</strong></li><li>今日任務總覽</li><li>快速新增</li><li>本日回顧</li></ul></div>
+          <div class="reveal"><strong>任務</strong><ul>
+            <li>所有任務與子任務</li><li><strong style="font-size: 1em;">風險預排序結果</strong>（可編輯）</li><li>任務進度 - 環形圖</li></ul></div>
+          <div class="reveal"><strong>計時器</strong><ul>
+            <li>今日可工作時間</li><li>當前任務剩餘時間</li><li>番茄鐘、休息規劃</li><li>護眼小提示</li></ul></div>
+          <div class="reveal"><strong>行事曆</strong><ul>
+            <li>今日安排（可編輯）</li><li>本月行事曆</li><li><strong style="font-size: 1em;">時程甘特圖</strong></li><li>課表、營業時間</li></ul></div>
+          <div class="reveal"><strong>同步與維護</strong><ul>
+            <li>資料備份／匯出</li><li>同步既有行事曆</li><li>AI Agent 接口</li></ul></div>
         </div>
-        <div class="prose">
-          <h3 style="margin-bottom:20px">程式架構</h3>
-          <p>MVP 先支援 macOS 與 Windows，<br>預留 iOS、Android 的相容架構。</p>
-          <h3 style="margin-bottom:20px; margin-top: 40px">細節功能規劃</h3>
-          <ul style="--list-gap: .3em; --list-marker: var(--priorities-blue);">
-            <li style="color: var(--priorities-blue);"><strong>番茄鐘啟動 -> App 本體隱藏，改為浮動小時鐘</strong></li>
-            <li>支援雲端同步、跨裝置更新</li>           
-            <li>Widgets, 小工具整合</li>
-            <li>AI Agent 接口，讓 AI 給你更進一步的建議</li>
-          </ul>
+        <div class="two-col" style="margin-top:40px">
+          <div class="prose">
+            <h3 style="margin-bottom:20px">資料結構</h3>
+            <p>每個<strong>任務</strong>包含：</p>
+              <ul class="list-accent"><li>質性資訊：名稱、說明、網址...</li><li>完成狀態：進度條、完成打勾</li><li>截止日期</li><li>預估工時</li><li>重要程度（使用者填寫）</li></ul>
+              <p>完成狀態由數個<strong>子任務</strong>加總，或依時間自動流動。</p>
+          </div>
+          <div class="prose">
+            <h3 style="margin-bottom:20px">程式架構</h3>
+            <p>MVP 先支援 macOS 與 Windows，<br>預留 iOS、Android 的相容架構。</p>
+            <h3 style="margin-bottom:20px; margin-top: 40px">細節功能規劃</h3>
+            <ul style="--list-gap: .3em; --list-marker: var(--priorities-blue);">
+              <li style="color: var(--priorities-blue);"><strong>番茄鐘啟動 -> App 本體隱藏，改為浮動小時鐘</strong></li>
+              <li>支援雲端同步、跨裝置更新</li>           
+              <li>Widgets, 小工具整合</li>
+              <li>AI Agent 接口，讓 AI 給你更進一步的建議</li>
+            </ul>
+          </div>
         </div>
-      </div>
       </details>
     </div>
   </section>
@@ -319,9 +319,10 @@
           <p class="muted" style="margin-top:15px; font-size: var(--fs-md)">若不使用 Priorities 相關功能，也能當作普通的時鐘使用。</p>
         </div>
       </div>
-      <details class="collapse muted" style="margin-top:25px; font-size: var(--fs-sm)">
-        <summary><h3>設計理念，其來有自</h3></summary>
-        <p>諮詢幾位朋友後，整理他們的共同經歷（此為非正式的小規模訪談，尚未做系統性研究）：<br>大多數人表示常被手機通知打擾；也有人提到，處理完事情後不會馬上放下手機，會再多滑一下（或很多下），注意力就跟著不見了。<br>這些通知或許確實是重要的訊息，但更多時候，消失的是接下來的數分鐘至數小時。</p>
+      <h3 class="muted" style="margin-top:25px">設計理念，其來有自</h3>
+      <details class="collapse muted" style="font-size: var(--fs-sm)">
+        <summary><span class="muted" style="font-size:var(--fs-md)">點選展開 - 設計理念</span></summary>
+        <p style="margin-top:-20px">諮詢幾位朋友後，整理他們的共同經歷（此為非正式的小規模訪談，尚未做系統性研究）：<br>大多數人表示常被手機通知打擾；也有人提到，處理完事情後不會馬上放下手機，會再多滑一下（或很多下），注意力就跟著不見了。<br>這些通知或許確實是重要的訊息，但更多時候，消失的是接下來的數分鐘至數小時。</p>
         <p>也因此，Priorities 和 Focus 的設計理念，試圖呼應 Weiser 與 Brown 提出的「平靜科技」 (calm technology) 概念：<br><strong>資訊應該待在注意力的邊緣，需要時才移到中心，而不是一直爭奪注意力。</strong></p>
       </details>
     </div>
