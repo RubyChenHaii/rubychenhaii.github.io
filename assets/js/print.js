@@ -28,7 +28,7 @@ const WORKS = [
   {
     key: "yigouxue",
     url: "/work/yigouxue/",
-    // 團隊作品：臺科等簡章要求註明個人貢獻，這段會放在標題區下方
+    // 團隊作品：申請簡章要求註明個人貢獻，這段會放在標題區下方
     role: {
       title: "個人貢獻",
       html: "本作品為黃于珊、黃炫予與我三人共同創作、共同擁有。我負責：<strong>視覺設計</strong>（展板影片、讀本編排、LOGO）、<strong>展場規劃與 Blender 3D 圖</strong>。",
