@@ -87,4 +87,7 @@
 .collapse > summary::before { content: "▸"; transition: transform .2s; }
 .collapse[open] > summary::before { transform: rotate(90deg); }
 .collapse[open] > summary { margin-bottom: 20px; }
+/* 展開後延遲淡出提示文字，只留箭頭；收合時立即恢復 */
+.collapse > summary > span { transition: opacity var(--collapse-hint-fade) ease; }
+.collapse[open] > summary > span { opacity: 0; transition-delay: var(--collapse-hint-delay); }
 @media print { .collapse::details-content { content-visibility: visible; } }
