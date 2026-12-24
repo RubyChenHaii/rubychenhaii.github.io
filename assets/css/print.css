@@ -68,6 +68,7 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-doc .app-card--future { grid-column: 1 / -1; }
 .pp-doc .arch { grid-template-columns: repeat(5, 1fr); gap: 3mm; }
 .pp-doc .flow { grid-template-columns: repeat(4, 1fr); }
+.pp-doc .flow--5 { grid-template-columns: repeat(5, 1fr); }
 .pp-doc .shots { grid-template-columns: repeat(5, 1fr); gap: 4mm; max-width: none; width: auto; left: 0; transform: none; margin: var(--print-block-gap) 0 0; }
 .pp-doc .pair { grid-template-columns: 1fr 1fr; max-width: none; gap: var(--print-col-gap); margin: 0; }
 .pp-doc .pair-title { margin: var(--print-block-gap) 0 3mm; }

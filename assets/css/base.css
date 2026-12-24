@@ -111,6 +111,8 @@ a.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.
 /* 設計流程圖 */
 .flow { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); counter-reset: step; }
 @media (min-width: 720px) { .flow { grid-template-columns: repeat(4, 1fr); } }
+.flow--5 { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 720px) { .flow--5 { grid-template-columns: repeat(5, 1fr); gap: 16px; } }
 .flow li {
   counter-increment: step; border-top: 2px solid var(--text); padding-top: 12px; font-weight: var(--fw-bold);
 }
