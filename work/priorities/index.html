@@ -45,7 +45,7 @@
       <h1>Priorities</h1>
     </div>
     <p class="lead">把一天要做的事，整理成可以依序執行的優先順序。</p>
-    <p>當待辦多到排不出順序，軟體能不能替人做決定？當進度就擺在桌上，人是不是就不必打開手機？<br>Priorities 從這兩個問題出發，一個用演算法回答，一個用實體物件回答。</p>
+    <p class="muted">當待辦多到排不出順序，軟體能不能替人做決定？ 當進度就擺在桌上，人是不是就不必打開手機？<br>Priorities 從這兩個問題出發，一個用演算法回答，一個用實體物件回答。</p>
     <p>新世代個人數位助理 ｜ Reimagined PDA（Personal Digital Assistant）。<br>目前尚未上線，這裡先展示設計概念、架構與介面草稿。並在最後介紹它的實體延伸 <a href="#focus">Priorities Focus</a>。</p>
     <p><span class="tag tag--category">系統設計</span><span class="tag">問題定義</span><a class="tag" href="#focus">實體延伸</a></p>
   </section>
@@ -55,7 +55,7 @@
       <div class="prose reveal">
         <p class="eyebrow">01 產品理念</p>
         <h2>待辦事項不能只是「記下來」</h2>
-        <p>多數待辦軟體把排序交給使用者：自己標優先級、自己選日期。也有工具能自動把任務排進行事曆，但重點多半放在「何時做」。Priorities 想回答的是「現在先做哪一件，為什麼」，並把答案延伸到桌上的實體物件。</p>
+        <p>多數待辦軟體把排序交給使用者：自己標優先級、自己選日期。<br>也有工具能自動把任務排進行事曆，但重點多半放在「何時開始？」，而非「現在先做哪件事？為什麼？」</p>
         <p>當待辦清單越長，人們越花力氣挑選，反而把精力耗在「<strong>該先做哪個？</strong>」的決策上，結果往往導致不必要的拖延。</p>
         <p>Priorities 想做的是：<strong style="color: var(--priorities-blue);">讓軟體直接告訴你「接下來做什麼」</strong>，同時協助你進入狀態、維持專注。</p>
       </div>
@@ -115,7 +115,7 @@
       <line class="arrow" x1="484" y1="100" x2="540" y2="100"/><polygon class="arrow-head" points="548,100 536,93 536,107"/>
       <rect class="box" x="554" y="62" width="190" height="76" rx="12"/><text x="649" y="95" text-anchor="middle" style="font-weight:var(--fw-bold);">今日任務</text><text class="small" x="649" y="118" text-anchor="middle">預排序，使用者可調整</text>
     </svg>
-    <p class="muted" style="margin-top:16px">Priorities 的核心機制是一套<strong>「風險衡量演算法」</strong>，會依據每條任務的「截止時間」、「預估工時」、「重要程度」... 等多項指標，為你的每一條任務進行排序（評估方式仍在調整中）。Priorities 會引導使用者估算任務的重要程度與工時，除了把工作轉成可以比較的數字，也讓使用者能透過長期的累積，逐步建立對自己工作效率的理解。</p>
+    <p class="muted" style="margin-top:16px">Priorities 的核心機制是一套<strong>「風險衡量演算法」</strong>，會依據每條任務的「截止時間」、「預估工時」、「重要程度」三項指標，為你的每一條任務進行排序。Priorities 會引導使用者估算任務的重要程度與工時，除了把工作轉成可以比較的數字，也讓使用者能透過長期的累積，逐步建立對自己工作效率的理解。</p>
     <p class="muted" style="margin-top:16px">透過這些機制，Priorities 能直接替你決定接下來應該要做什麼，以及完成這個任務之後，接下來要繼續哪個任務。<br></p>
     <p class="muted" style="margin-top:16px">產品也規劃加入幾組排序 presets，例如「Work-A-Holic」會加重預估工時的權重；「Last-Minute Person」則大幅提高截止日期的權重。</p>
   </section>
@@ -146,14 +146,14 @@
         <div class="risk__btns"><button type="button" class="risk__reset">還原範例任務</button><button type="button" class="risk__clear">清除我的任務</button></div>
       </div>
       <div class="risk__plot"><svg role="img" aria-label="橫軸為截止時間、縱軸為風險的任務分布圖，點愈高風險愈高"></svg></div>
-      <p class="muted risk__note" style="font-size: var(--fs-sm);">計算與繪圖全部在瀏覽器裡即時完成。公式在此為 v1 示意版。</p>
+      <p class="muted risk__note" style="font-size:var(--fs-xs);">計算與繪圖全部在瀏覽器裡即時完成。公式在此為 v1 示意版。</p>
     </div>
 
     <h3 class="head-spaced" style="margin-top: 50px">範例：一份 6 條任務的清單</h3>
     <p class="muted measure-wide">下表為上圖預設的 6 條任務，經演算法計算後的排序。由程式實際算出。</p>
     <div class="algo-table-wrap reveal">
       <table class="algo-table">
-        <thead><tr><th>排序</th><th>任務</th><th>剩餘時間 (小時)</th><th>預估工時 (小時)</th><th>重要程度</th></tr></thead>
+        <thead><tr><th>排序</th><th>任務</th><th>截止時間 (小時)</th><th>預估工時 (小時)</th><th>重要程度</th></tr></thead>
         <tbody>
           <tr><td style="color: var(--accent); font-weight: bold;">1</td><td>今天 15:00 前提交年度預算報告</td><td>5</td><td>2</td><td>5</td></tr>
           <tr><td style="color: var(--accent); font-weight: bold;">2</td><td>今天下班前回覆廠商報價確認信</td><td>6</td><td>1</td><td>4</td></tr>
@@ -307,13 +307,13 @@
       <p class="lead" style="margin-bottom:10px"><strong>把進度放在桌上</strong></p>
       <p class="lead">不必打開手機，也能看見今天任務的進度。<br>Priorities 負責決策與規劃，Focus 把進度擺在桌上。看一眼就知道現在該做什麼。</p>
       <p><span class="tag tag--category">產品設計</span><span class="tag">人因</span><span class="tag">互動邏輯</span><span class="tag tag--active">初步構想，待驗證</span></p>
-      <div class="two-col" style="margin-top:50px; gap: 60px">
+      <div class="two-col" style="margin-top:50px; gap: 55px">
         <div class="prose reveal">
           <h3 style="margin-bottom:20px">為什麼要做實體版？</h3>
           <p><a href="/work/priorities/">Priorities App</a> 能為我整理每天的任務進度和順序，但每次要確認進度，都得先拿起手機或打開電腦。<br>此時注意力就會被通知或其他 App 拉走，專注就被打斷了。</p>
           <p style="margin-top:25px">Focus 想回答的問題是：<strong style="color: color-mix(in srgb, var(--priorities-blue) 75%, transparent);">如果進度本身就擺在桌上，需要時看一眼就夠，是不是就不必打開手機？</strong></p>
           <p style="margin-top:25px">設計靈感來自桌面小時鐘或床邊鬧鐘，放在固定的工作區域、桌上或床頭。隨時顯示你的進度，並在你需要時成為番茄鐘。</p>
-          <p style="margin-top:25px">這呼應 Weiser 與 Brown 提出的「平靜科技」 (calm technology) 概念：<br><strong>資訊應該待在注意力的邊緣，需要時才移到中心，而不是一直爭奪注意力。</strong></p>
+          <p class="muted" style="margin-top:25px; font-size: var(--fs-sm)">呼應 Weiser 與 Brown 提出的「平靜科技」 (calm technology) 概念：<br><strong>資訊應該待在注意力的邊緣，需要時才移到中心，而不是一直爭奪注意力。</strong></p>
         </div>
         <div class="prose reveal">
           <h3 style="margin-bottom:25px">使用者與情境</h3>
