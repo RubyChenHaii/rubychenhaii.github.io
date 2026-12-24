@@ -114,7 +114,7 @@
       <line class="arrow" x1="484" y1="100" x2="540" y2="100"/><polygon class="arrow-head" points="548,100 536,93 536,107"/>
       <rect class="box" x="554" y="62" width="190" height="76" rx="12"/><text x="649" y="95" text-anchor="middle" style="font-weight:var(--fw-bold);">今日任務</text><text class="small" x="649" y="118" text-anchor="middle">預排序，使用者可調整</text>
     </svg>
-    <p class="muted" style="margin-top:16px">Priorities 的核心機制是一套<strong>「風險衡量演算法」</strong>，會依據每條任務的「重要程度」、「工作長度」、「截止時間」... 等多項指標，為你的每一條任務進行排序（評估方式仍在調整中）。</p>
+    <p class="muted" style="margin-top:16px">Priorities 的核心機制是一套<strong>「風險衡量演算法」</strong>，會依據每條任務的「截止時間」、「工作長度」、「重要程度」... 等多項指標，為你的每一條任務進行排序（評估方式仍在調整中）。</p>
     <p class="muted" style="margin-top:16px">Priorities 能直接替你決定接下來應該要做什麼，以及完成這個任務之後，接下來要繼續哪個任務。</p>
     <p class="muted" style="margin-top:16px">產品也規劃加入幾組排序 presets，例如「Work-A-Holic」會加重預估工時的權重；「Last-Minute Person」則大幅提高截止日期的權重。</p>
   </section>
@@ -123,12 +123,15 @@
     <p class="eyebrow">核心演算法 · v1</p>
     <h2>Risk Score</h2>
     <p class="lead" style="color: var(--priorities-blue);"><strong>壓力 × 工作量 × 重要性</strong></p>
-    <p><strong style="color: var(--priorities-blue);">死線壓力</strong> 會隨著截止時間逼近而加速上升；<strong style="color: var(--priorities-blue);">工作量</strong> 衡量這件事有多繁重；<strong style="color: var(--priorities-blue);">重要性</strong> 則代表任務的影響力。</p>
+    <p><strong style="color: var(--priorities-blue);">死線壓力</strong> 會隨著截止時間逼近而加速上升；<strong style="color: var(--priorities-blue);">工作量</strong> 衡量這件事有多繁重；<strong style="color: var(--priorities-blue);">重要性</strong> 則代表任務的影響力。<br>
+    <strong style="color: var(--priorities-blue);">排序結果</strong> 會隨著這些指標的變化，即時改變。</p>
     <p class="muted measure-wide">在三條主要指標之外，演算法同時亦會衡量各種因素，比如工作量佔 <strong>今日有效工時</strong> 與截止時間的比例。<br>每條任務都會透過演算法得出各自的風險排序。Risk Score 的時間尺度會依清單中最晚的死線自動調整，因此無論清單跨越數天或數月，排序都能維持合理。</p>
+    <p class="muted measure-wide" style="color: color-mix(in srgb, var(--priorities-blue) 75%, transparent)"><strong>透過 Risk Score，Priorities 能為生活中各種難以量化的任務，提供一個相對客觀的指標，協助使用者做出更理想的判斷。</strong><br>例如：重要但還很遠的事，不應該搶在快到期的小事前面。</p>
     <p class="muted measure-wide">由於產品仍在開發中，且為了保留相關權利，演算法的具體公式與參數在此刻意不公開。</p>
 
     <h3 class="head-spaced" style="margin-top: 50px"><span style="color: var(--accent);">互動範例</span>：拖動看看風險怎麼變</h3>
-    <p class="muted measure-wide"><strong>橫軸</strong>是任務的截止時間（最右為距今 7 天），<strong>縱軸</strong>是風險，愈高愈該先做。<strong>點的大小</strong>代表剩餘工作量。<strong>顏色愈深</strong>代表愈重要。<br>選一個任務，拖動滑桿就能看到它怎麼移動；也可以新增一個你自己的任務。</p>
+    <p class="muted measure-wide"><strong>橫軸</strong> 是任務的截止時間（最右為距今 7 天），<strong>點的大小</strong> 代表剩餘工作量，<strong>顏色愈深</strong> 代表愈重要。<br><strong>縱軸</strong> 是演算法計算出的最終風險指數。風險指數越高，越該優先處理。</p>
+    <p class="muted measure-wide">選一個任務，拖動滑桿就能看到它怎麼移動；也可以新增一個你自己的任務。</p>
     <div class="two-col two-col--1-2 risk reveal" id="risk-chart">
       <div class="risk__side">
         <div class="risk__controls is-off">
@@ -142,9 +145,8 @@
         <div class="risk__btns"><button type="button" class="risk__reset">還原範例任務</button><button type="button" class="risk__clear">清除我的任務</button></div>
       </div>
       <div class="risk__plot"><svg role="img" aria-label="橫軸為截止時間、縱軸為風險的任務分布圖，點愈高風險愈高"></svg></div>
-      <p class="muted risk__note" style="font-size: var(--fs-sm);">計算與繪圖全部在瀏覽器裡即時完成。</p>
+      <p class="muted risk__note" style="font-size: var(--fs-sm);">計算與繪圖全部在瀏覽器裡即時完成。公式在此為 v1 示意版。</p>
     </div>
-    <p class="muted measure-wide">排序結果會隨截止時間、工作量與重要程度即時改變：快到期的小任務與還有時間的大任務，風險會互相超越，這正是 Priorities 希望能替使用者做的判斷。</p>
 
     <h3 class="head-spaced" style="margin-top: 50px">範例：一份 6 條任務的清單</h3>
     <p class="muted measure-wide">下表為上圖預設的 6 條任務，經演算法計算後的排序。由程式實際算出。</p>
@@ -162,6 +164,7 @@
       </table>
     </div>
     <p class="muted measure-wide">「年度預算報告」只剩 5 小時、工作量也大，穩居第一；<br>「 Bug 修復」雖然最重要、工時最長，但距離截止還有 120 小時，目前排在第四。隨著死線逼近才會繼續往上爬。</p>
+    
 
     <h3 class="head-spaced" style="margin-top: 50px">目前的限制與待決定</h3>
     <ul class="measure-wide">
