@@ -149,7 +149,9 @@
     </div>
 
     <h3 class="head-spaced" style="margin-top: 50px">範例：一份 6 條任務的清單</h3>
-    <p class="muted measure-wide">下表為上圖預設的 6 條任務，經演算法計算後的排序。由程式實際算出。</p>
+    <details class="collapse" style="margin-top:15px">
+      <summary style="margin-top:-12px"><span class="muted" style="font-size:var(--fs-md)">點選展開 - 範例任務表</span></summary>
+    <p class="muted measure-wide" style="margin-top:-20px">下表為上圖預設的 6 條任務，經演算法計算後的排序。由程式實際算出。</p>
     <div class="algo-table-wrap reveal">
       <table class="algo-table">
         <thead><tr><th>排序</th><th>任務</th><th>距離截止 (小時)</th><th>預估工時 (小時)</th><th>重要程度</th></tr></thead>
@@ -163,6 +165,7 @@
         </tbody>
       </table>
     </div>
+    </details>
     <p class="muted measure-wide">「年度預算報告」只剩 5 小時、工作量也大，穩居第一；<br>「 Bug 修復」雖然最重要、工時最長，但距離截止還有 120 小時，目前排在第四。隨著死線逼近才會繼續往上爬。</p>
     
 
@@ -229,7 +232,7 @@
     <div class="three-col" style="margin-top:20px">
       <div>
         <ul class="facts">
-          <li style="font-size: 0.9em;"><strong>任務卡片</strong>顯示進度、剩餘時間與重要性。每個子任務都有自己的進度條。</li>
+          <li style="font-size: 0.9em;"><strong>任務卡片</strong>顯示進度、剩餘時間與重要程度。每個子任務都有自己的進度條。</li>
         </ul>
       </div>
       <div>
@@ -271,7 +274,7 @@
     <p class="eyebrow">05 使用情境</p>
     <h2>從一句需求，到一個下一步</h2>
     <ol class="flow flow--5">
-      <li class="reveal">輸入任務<small>名稱、截止日、預估工時、重要性</small></li>
+      <li class="reveal">輸入任務<small>名稱、截止日、預估工時、重要程度</small></li>
       <li class="reveal">系統預排<small>依風險產生今日任務順序</small></li>
       <li class="reveal">看到下一步<small>「接下來做什麼？」直接給答案</small></li>
       <li class="reveal">計時器<small>番茄鐘切分工作與休息</small></li>
@@ -326,7 +329,7 @@
       <h3 class="muted" style="margin-top:25px">設計理念，其來有自</h3>
       <p class="muted" style="margin-top:15px; font-size: var(--fs-sm)">呼應 Weiser 與 Brown 提出的「平靜科技」 (calm technology) 概念：<br><strong>資訊應該待在注意力的邊緣，需要時才移到中心，而不是一直爭奪注意力。</strong></p>
       <details class="collapse muted" style="font-size: var(--fs-sm)">
-        <summary><span class="muted" style="font-size:var(--fs-sm)">點選展開 - 朋友訪談</span></summary>
+        <summary><span class="muted" style="font-size:var(--fs-sm)">點選展開 - 從朋友訪談到設計</span></summary>
         <p class="reveal" style="margin-top:-20px">諮詢幾位朋友後，整理他們的共同經歷（此為非正式的小規模訪談，尚未做系統性研究）：<br>大多數人表示常被手機通知打擾；也有人提到，處理完事情後不會馬上放下手機，會再多滑一下（或很多下），注意力就跟著不見了。<br>這些通知或許確實是重要的訊息，但更多時候，消失的是接下來的數分鐘至數小時。</p>
         <p class="reveal">因此，Focus 的設計理念，是透過實體的計時器與進度顯示，讓使用者能直觀了解目前的任務狀態，簡單看一眼就能回到手邊的工作。<br>Focus 會一直待在桌邊，希望盡可能降低使用者開啟手機或 App 的需求，讓專注不被打斷。</p>
       </details>
