@@ -10,6 +10,10 @@
 .skills ul { margin: 0; padding-left: 1.2em; color: var(--text-soft); font-size: var(--fs-md); }
 
 
+/* 造訪人數：低調小字（彩蛋），數據載入失敗時保持隱藏 */
+.visits { margin: 14px 0 0; font-size: var(--fs-2xs); color: var(--text-soft); opacity: .55; }
+.visits[hidden] { display: none; }
+
 /* 頁面最底下的小入口：進入 /print/ PDF 輸出頁 */
 .print-entry { margin-top: var(--section-gap); text-align: right; }
 .btn--small { padding: 6px 14px; font-size: var(--fs-xs); color: var(--text-soft); border-color: var(--line); }

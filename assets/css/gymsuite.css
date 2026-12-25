@@ -12,8 +12,9 @@
 .app-card--future { border-style: dashed; align-items: center; }
 
 /* ---------- 9. 手機外框 demo ---------- */
-.demo { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: center; justify-items: center; }
+.demo { display: grid; gap: 32px; grid-template-columns: minmax(0, 1fr); align-items: center; justify-items: center; }
 @media (min-width: 820px) { .demo { grid-template-columns: 410px 1fr; justify-items: start; } }
+.demo > * { min-width: 0; }   /* 手機：格子不被手機外框撐寬 */
 
 .phone {
   width: 372px; max-width: 100%;   /* 338px 的 110%（螢幕區約 360px），高度由 aspect-ratio 等比例（約 752px） */

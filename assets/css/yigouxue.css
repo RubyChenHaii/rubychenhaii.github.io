@@ -36,3 +36,7 @@
 .gallery__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gallery-gap); }
 .gallery__cap { text-align: center; font-size: var(--fs-sm); color: var(--text-soft); margin: var(--gallery-cap-gap) 0 calc(var(--gallery-cap-gap) * 2); }
 .gallery__cap:last-child { margin-bottom: 0; }
+
+/* 作品照片：紙雕製作過程（約 3:4）完整顯示，不裁切 */
+.gallery .ph--fit { aspect-ratio: 3 / 4; }
+.gallery .ph--fit .ph__img { object-fit: contain; }
