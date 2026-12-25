@@ -68,3 +68,26 @@ document.querySelectorAll("[data-demo]").forEach((root) => {
   tabs.forEach((b) => b.addEventListener("click", () => show(b)));
   show(tabs.find((b) => b.getAttribute("aria-pressed") === "true") || tabs[0]);
 });
+
+/* ---------- 造訪統計（GoatCounter，不使用 cookie）----------
+   全站計入造訪；關於頁底的小數字是彩蛋，讀取失敗或尚未開放時整個隱藏。 */
+(function () {
+  if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+  var gc = document.createElement('script');
+  gc.async = true;
+  gc.src = 'https://gc.zgo.at/count.js';
+  gc.setAttribute('data-goatcounter', 'https://rubychenhaii.goatcounter.com/count');
+  document.head.appendChild(gc);
+
+  var out = document.querySelector('[data-visits]');
+  if (!out) return;
+  fetch('https://rubychenhaii.goatcounter.com/counter/TOTAL.json')
+    .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+    .then(function (d) {
+      var n = d && (d.count_unique || d.count);
+      if (!n) return;
+      out.textContent = '第 ' + String(n).replace(/\s/g, '') + ' 位訪客';
+      out.hidden = false;
+    })
+    .catch(function () {});
+})();
