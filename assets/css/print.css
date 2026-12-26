@@ -94,7 +94,9 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-doc .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 
 /* ---------- 封面、目錄、作品間的說明 ---------- */
-.pp-cover { min-height: var(--pp-page-h, 170mm); display: flex; flex-direction: column; justify-content: center; }
+.pp-cover { position: relative; min-height: var(--pp-page-h, 170mm); display: flex; flex-direction: column; justify-content: center; }
+/* 網站 QR Code：封面右上角；白邊（安靜區）靠 padding，掃描需要至少 4 個模組寬 */
+.pp-cover .pp-qr { position: absolute; top: var(--print-qr-top); right: var(--print-qr-right); width: var(--print-qr-size); height: var(--print-qr-size); box-sizing: content-box; padding: var(--print-qr-quiet); background: #fff; image-rendering: pixelated; }
 .pp-cover .pp-eyebrow { font-family: var(--font-en); letter-spacing: .2em; text-transform: uppercase; font-size: var(--print-fs-cover-meta); color: var(--text-soft); }
 .pp-cover h1 { font-size: var(--print-fs-cover-title); margin: 6mm 0 3mm; }
 .pp-cover .pp-sub { font-size: var(--print-fs-cover-sub); color: var(--text-soft); max-width: var(--measure-wide); }
