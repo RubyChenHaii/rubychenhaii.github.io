@@ -138,6 +138,10 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-toc__no { font-family: var(--font-en); color: var(--accent); }
 .pp-toc__dots { border-bottom: .3mm dotted var(--line); transform: translateY(-.6mm); min-width: 8mm; }
 .pp-toc__pg { font-family: var(--font-en); font-variant-numeric: tabular-nums; min-width: 8mm; text-align: right; }
+/* 子條目（Priorities Focus）：縮排到和上一項的名稱對齊，不編號 */
+.pp-toc li.pp-toc__sub { margin-top: calc(var(--print-block-gap) * -.6); margin-left: 13mm; }
+.pp-toc__sub .pp-toc__row { grid-template-columns: auto 1fr auto; font-size: var(--fs-md); }
+.pp-toc li.pp-toc__sub > p { margin-left: 0; }
 .pp-toc li > p { margin: 1.5mm 0 0 13mm; color: var(--text-soft); font-size: var(--fs-cover-meta); }
 .pp-role { border-left: 1.2mm solid var(--accent); background: var(--accent-soft); padding: 4mm 5mm; margin: var(--print-block-gap) 0 0; border-radius: 0 3mm 3mm 0; }
 .pp-role h3 { margin: 0 0 2mm; }
