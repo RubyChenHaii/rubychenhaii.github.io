@@ -5,7 +5,7 @@
    - 螢幕上顯示「紙張預覽」，列印時去掉面板，輸出同樣的版面。
    ========================================================================== */
 
-body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-height: var(--print-line-height); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 /* ---------- 調整面板（只在螢幕上） ---------- */
 /* 浮動視窗：可拖曳標題列移動、可收合，位置與收合狀態會記在這台瀏覽器 */
@@ -37,10 +37,36 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-scale { position: relative; }
 .pp-doc { box-sizing: content-box; transform-origin: 0 0; column-fill: auto; position: absolute; left: 0; top: 0; background-color: #e9e9e7; background-image: linear-gradient(to right, #fff calc(100% - 6px), transparent 0); background-repeat: repeat-x; box-shadow: 0 2px 20px rgba(0,0,0,.12); }
 .pp-doc * { box-sizing: border-box; }
-.pp-pages { font-size: var(--fs-2xs); }
+.pp-pages { font-size: var(--fs-2xs); }   /* 面板內：仍用網頁字級（在 .pp-doc 外） */
 .pp-inline { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 .pp-inline select { font: inherit; padding: 3px 6px; }
 .pp-inline input[type=range] { flex: 1; }
+
+/* ---------- 字級：整組換成列印值 ----------
+   網頁 CSS 與 inline 都是用 var(--fs-*) 取字級；在 .pp-doc 內把這些變數改成 pt 並乘上整體倍率，
+   PDF 裡所有文字就統一由 tokens.css 的 --print-fs-* 控制。網頁本身不受影響（這裡只作用在 /print/ 的 .pp-doc）。 */
+.pp-doc {
+  --pp-s: var(--print-fs-scale);
+  --fs-body: calc(var(--print-font-size) * var(--pp-s));
+  --fs-lg: calc(var(--print-fs-lg) * var(--pp-s));
+  --fs-md: calc(var(--print-fs-md) * var(--pp-s));
+  --fs-sm: calc(var(--print-fs-sm) * var(--pp-s));
+  --fs-xs: calc(var(--print-fs-xs) * var(--pp-s));
+  --fs-2xs: calc(var(--print-fs-2xs) * var(--pp-s));
+  --fs-lead: calc(var(--print-fs-lead) * var(--pp-s));
+  --fs-h3: calc(var(--print-fs-h3) * var(--pp-s));
+  --fs-h2: calc(var(--print-fs-h2) * var(--pp-s));
+  --fs-h1: calc(var(--print-fs-h1) * var(--pp-s));
+  --fs-title: calc(var(--print-fs-title) * var(--pp-s));
+  --fs-title-en: calc(var(--print-fs-title-en) * var(--pp-s));
+  --fs-diagram-small: calc(var(--print-fs-diagram-small) * var(--pp-s));
+  --fs-icon: calc(var(--print-fs-icon) * var(--pp-s));
+  --fs-icon-xl: calc(var(--print-fs-icon-xl) * var(--pp-s));
+  --fs-cover-title: calc(var(--fs-cover-title) * var(--pp-s));
+  --fs-cover-sub: calc(var(--fs-cover-sub) * var(--pp-s));
+  --fs-cover-meta: calc(var(--fs-cover-meta) * var(--pp-s));
+  font-size: var(--fs-body);
+}
 
 /* ---------- 把網站頁面攤平成紙上的樣子 ---------- */
 .pp-doc .wrap { max-width: none; padding: 0; margin: 0; }
@@ -48,13 +74,12 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-doc .section--soft { background: var(--bg-soft); padding: var(--print-section-gap) 4mm; margin-top: var(--print-section-gap); }
 .pp-doc .section--soft > .wrap { padding: 0; }
 .pp-doc .page-head { padding-top: 0; }
-.pp-doc h1 { font-size: var(--print-fs-h1); }
-.pp-doc .title-row h1 { font-size: var(--print-fs-title); }
-.pp-doc h2 { font-size: var(--print-fs-h2); margin-bottom: var(--print-block-gap); }
-.pp-doc h3 { font-size: var(--print-fs-h3); }
+.pp-doc h1 { font-size: var(--fs-h1); }
+.pp-doc .title-row h1 { font-size: var(--fs-title); }
+.pp-doc h2 { font-size: var(--fs-h2); margin-bottom: var(--print-block-gap); }
+.pp-doc h3 { font-size: var(--fs-h3); }
 .pp-doc p { margin-bottom: var(--print-para-gap); }
-.pp-doc .lead { font-size: var(--print-fs-lead); max-width: var(--measure-wide); }
-.pp-doc .eyebrow { font-size: var(--print-fs-eyebrow); }
+.pp-doc .lead { max-width: var(--measure-wide); }
 .pp-doc .prose { max-width: none; }
 .pp-doc .two-col { grid-template-columns: 1fr 1fr; gap: var(--print-col-gap); }
 .pp-doc .two-col--2-1 { grid-template-columns: var(--col-major) var(--col-minor); }
@@ -76,6 +101,9 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-doc[data-orient="portrait"] .shots { grid-template-columns: repeat(3, 1fr); }
 .pp-doc[data-orient="portrait"] .two-col, .pp-doc[data-orient="portrait"] .three-col { gap: 7mm; }
 
+/* 可收合段落：紙上一律展開，所以提示文字與箭頭都不需要 */
+.pp-doc .collapse > summary > span { display: none; }
+.pp-doc .collapse > summary::before { display: none; }
 .pp-doc img { max-height: var(--print-img-max-h); object-fit: contain; }
 .pp-doc .shot img, .pp-doc .pair img { max-height: var(--print-shot-max-h); width: auto; max-width: 100%; margin: 0 auto; }
 .pp-doc .ph { aspect-ratio: auto; background: none; padding: 0; display: block; }
@@ -97,17 +125,20 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-cover { position: relative; min-height: var(--pp-page-h, 170mm); display: flex; flex-direction: column; justify-content: center; }
 /* 網站 QR Code：封面右上角；白邊（安靜區）靠 padding，掃描需要至少 4 個模組寬 */
 .pp-cover .pp-qr { position: absolute; top: var(--print-qr-top); right: var(--print-qr-right); width: var(--print-qr-size); height: var(--print-qr-size); box-sizing: content-box; padding: var(--print-qr-quiet); background: #fff; image-rendering: pixelated; }
-.pp-cover .pp-eyebrow { font-family: var(--font-en); letter-spacing: .2em; text-transform: uppercase; font-size: var(--print-fs-cover-meta); color: var(--text-soft); }
-.pp-cover h1 { font-size: var(--print-fs-cover-title); margin: 6mm 0 3mm; }
-.pp-cover .pp-sub { font-size: var(--print-fs-cover-sub); color: var(--text-soft); max-width: var(--measure-wide); }
-.pp-cover .pp-meta { margin-top: 14mm; font-size: var(--print-fs-cover-meta); color: var(--text-soft); }
+.pp-cover .pp-eyebrow { font-family: var(--font-en); letter-spacing: .2em; text-transform: uppercase; font-size: var(--fs-cover-meta); color: var(--text-soft); }
+.pp-cover h1 { font-size: var(--fs-cover-title); margin: 6mm 0 3mm; }
+.pp-cover .pp-sub { font-size: var(--fs-cover-sub); color: var(--text-soft); max-width: var(--measure-wide); }
+.pp-cover .pp-meta { margin-top: 14mm; font-size: var(--fs-cover-meta); color: var(--text-soft); }
 .pp-cover .pp-bar { width: 24mm; height: 1.2mm; background: var(--accent); margin-top: 8mm; }
 .pp-toc h2 { margin-bottom: var(--print-block-gap); }
-.pp-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--print-block-gap); }
-.pp-toc li > a { font-size: var(--print-fs-cover-sub); font-weight: var(--fw-bold); text-decoration: none; }
-.pp-toc li > a span { font-family: var(--font-en); color: var(--accent); margin-right: 3mm; }
-.pp-toc li p { margin: 1mm 0 0; color: var(--text-soft); font-size: var(--print-fs-cover-meta); }
-.pp-toc ul { list-style: none; margin: 1mm 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: var(--print-fs-toc-sub); color: var(--text-soft); }
+.pp-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: calc(var(--print-block-gap) * 1.2); }
+.pp-toc li { padding: 0; margin: 0; }
+/* 每一列：編號｜名稱 ……… 頁碼；說明文字縮排到和名稱對齊 */
+.pp-toc__row { display: grid; grid-template-columns: 11mm auto 1fr auto; align-items: baseline; column-gap: 2mm; font-size: var(--fs-cover-sub); font-weight: var(--fw-bold); text-decoration: none; color: var(--text); }
+.pp-toc__no { font-family: var(--font-en); color: var(--accent); }
+.pp-toc__dots { border-bottom: .3mm dotted var(--line); transform: translateY(-.6mm); min-width: 8mm; }
+.pp-toc__pg { font-family: var(--font-en); font-variant-numeric: tabular-nums; min-width: 8mm; text-align: right; }
+.pp-toc li > p { margin: 1.5mm 0 0 13mm; color: var(--text-soft); font-size: var(--fs-cover-meta); }
 .pp-role { border-left: 1.2mm solid var(--accent); background: var(--accent-soft); padding: 4mm 5mm; margin: var(--print-block-gap) 0 0; border-radius: 0 3mm 3mm 0; }
 .pp-role h3 { margin: 0 0 2mm; }
 .pp-role p { margin: 0; }
@@ -146,3 +177,5 @@ body.print-page { background: #e9e9e7; font-size: var(--print-font-size); line-h
 .pp-doc .algo-table-wrap { break-inside: avoid; }
 .pp-doc .algo-table-wrap { overflow: visible; }
 .pp-doc .algo-table th, .pp-doc .algo-table td { white-space: normal; }
+/* 風險圖：priorities.css 在 @media print 才改成單欄；預覽也要一樣，頁碼（以預覽換算）才會和實際列印一致 */
+.pp-doc .risk { display: block; }

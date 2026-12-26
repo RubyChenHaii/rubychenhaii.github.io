@@ -139,18 +139,30 @@
   --print-margin-bottom: 16mm;
   --print-margin-left: 16mm;
 
-  /* 文字 */
-  --print-font-size: 10.5pt;         /* 內文 */
-  --print-fs-h1: 30pt;               /* 章節大標 h1 */
-  --print-fs-title: 40pt;            /* 作品頁標題列 h1 */
-  --print-fs-h2: 17pt;
-  --print-fs-h3: 12.5pt;
+  /* 文字（pt）
+     /print/ 頁會把網頁的 --fs-* 整組換成下面這些值（見 print.css 的 .pp-doc），
+     所以網頁 CSS 與 inline 裡的 var(--fs-*) 在 PDF 裡都會跟著變，頁面檔不必另外處理。
+     --print-fs-scale 是「整體倍率」：所有字級同比例放大縮小（調整面板也可改）。 */
+  --print-fs-scale: 1;
+  --print-font-size: 10.5pt;         /* 內文（對應 --fs-body） */
+  --print-fs-lg: 11.5pt;             /* 對應 --fs-lg */
+  --print-fs-md: 10pt;               /* 對應 --fs-md：卡片內文、按鈕、圖說粗體 */
+  --print-fs-sm: 9.5pt;              /* 對應 --fs-sm：備註、架構格、標註文字 */
+  --print-fs-xs: 9pt;                /* 對應 --fs-xs：圖說 figcaption、流程小字 */
+  --print-fs-2xs: 8pt;               /* 對應 --fs-2xs：英文小標 eyebrow、標籤 tag */
   --print-fs-lead: 12pt;             /* 導言 */
-  --print-fs-eyebrow: 8pt;           /* 英文小標 */
+  --print-fs-h3: 12.5pt;
+  --print-fs-h2: 17pt;
+  --print-fs-h1: 30pt;               /* 章節大標 h1 */
+  --print-fs-title: 40pt;            /* 作品頁標題列 h1（PDF 專用） */
+  --print-fs-title-en: 14pt;         /* 衣構學英文副標題 */
+  --print-fs-diagram-small: 8.5pt;   /* 流程圖／示意圖內的小字 */
+  --print-fs-icon: 19.5pt;           /* App 圖示內的字母 */
+  --print-fs-icon-xl: 30pt;          /* 大型 App 圖示內的字母 */
   --print-fs-cover-title: 46pt;      /* 封面標題 */
-  --print-fs-cover-sub: 14pt;        /* 封面副標、目錄章名 */
+  --print-fs-cover-sub: 14pt;        /* 封面副標、目錄作品名 */
   --print-fs-cover-meta: 10pt;       /* 封面小字、目錄說明 */
-  --print-fs-toc-sub: 9.5pt;         /* 目錄作品清單 */
+  --print-fs-footer: 8pt;            /* 頁尾文字與頁碼（不受整體倍率影響） */
   --print-line-height: 1.7;
 
   /* 間距 */

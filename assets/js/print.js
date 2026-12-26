@@ -16,18 +16,25 @@ const WORKS = [
   {
     key: "gymsuite",
     url: "/work/gymsuite/",
+    toc: [{ name: "GymSuite", desc: "整合運動紀錄與表現分析的 App 套件。" }],
     drop: ["#demo"],                       // 要整段拿掉的區塊（CSS 選擇器）：線上 demo 在紙上沒有意義
   },
   {
     key: "priorities",
     url: "/work/priorities/",
     drop: ["#demo"],
+    // 目錄：主頁一列；Focus 是同一頁裡的段落，另列一列（anchor＝要量頁碼的元素，清理 id 前先標記）
+    toc: [
+      { name: "Priorities", desc: "把一天要做的事，整理成可以依序執行的優先順序。" },
+      { name: "Priorities Focus", desc: "把進度放在桌上。", anchor: "#focus h2" },
+    ],
     // 3D 模型：以目前的 .glb 即時截圖（失敗時用 fallback 圖），標註改成文字清單
     modelFallback: "/assets/images/priorities-focus/form-sketch.webp",
   },
   {
     key: "yigouxue",
     url: "/work/yigouxue/",
+    toc: [{ name: "衣構學", desc: "歷史服飾的剖析圖鑑" }],
     // 團隊作品：申請簡章要求註明個人貢獻，這段會放在標題區下方
     role: {
       title: "個人貢獻",
@@ -38,6 +45,7 @@ const WORKS = [
   {
     key: "about",
     url: "/about/",
+    toc: [{ name: "關於我", desc: "" }],
     optional: true,                        // 預設不勾選，可在面板勾選加入
     drop: ["#podcast"],
   },
@@ -55,8 +63,21 @@ const CONTROLS = [
     { v: "--print-margin-bottom", label: "下邊界 (mm)", unit: "mm", min: 0, max: 60, step: 1 },
     { v: "--print-margin-left", label: "左邊界 (mm)", unit: "mm", min: 0, max: 60, step: 1 },
   ]},
-  { group: "文字與間距", items: [
-    { v: "--print-font-size", label: "內文字級 (pt)", unit: "pt", min: 7, max: 16, step: 0.5 },
+  { group: "字級（全部文字）", items: [
+    { v: "--print-fs-scale", label: "整體倍率（全部同比例）", unit: "", min: 0.6, max: 1.6, step: 0.05 },
+    { v: "--print-font-size", label: "內文 (pt)", unit: "pt", min: 7, max: 16, step: 0.5 },
+    { v: "--print-fs-md", label: "卡片內文／按鈕 (pt)", unit: "pt", min: 6, max: 16, step: 0.5 },
+    { v: "--print-fs-sm", label: "備註／架構格 (pt)", unit: "pt", min: 6, max: 16, step: 0.5 },
+    { v: "--print-fs-xs", label: "圖說／流程小字 (pt)", unit: "pt", min: 6, max: 16, step: 0.5 },
+    { v: "--print-fs-2xs", label: "英文小標／標籤 (pt)", unit: "pt", min: 5, max: 14, step: 0.5 },
+    { v: "--print-fs-lead", label: "導言 (pt)", unit: "pt", min: 8, max: 24, step: 0.5 },
+    { v: "--print-fs-h3", label: "小標 h3 (pt)", unit: "pt", min: 8, max: 28, step: 0.5 },
+    { v: "--print-fs-h2", label: "章節標題 h2 (pt)", unit: "pt", min: 10, max: 40, step: 0.5 },
+    { v: "--print-fs-h1", label: "章節大標 h1 (pt)", unit: "pt", min: 16, max: 60, step: 1 },
+    { v: "--print-fs-title", label: "作品標題 (pt)", unit: "pt", min: 20, max: 80, step: 1 },
+    { v: "--print-fs-footer", label: "頁尾與頁碼 (pt)", unit: "pt", min: 5, max: 14, step: 0.5 },
+  ]},
+  { group: "行距與間距", items: [
     { v: "--print-line-height", label: "行高", unit: "", min: 1.2, max: 2.4, step: 0.05 },
     { v: "--print-para-gap", label: "段落間距 (em)", unit: "em", min: 0, max: 2, step: 0.1 },
     { v: "--print-block-gap", label: "區塊內間距 (mm)", unit: "mm", min: 0, max: 30, step: 1 },
@@ -74,7 +95,7 @@ const CONTROLS = [
 ];
 
 const PAPER_MM = { A4: [210, 297], A3: [297, 420] };
-const STORE = "print-settings-v1";
+const STORE = "print-settings-v2"   // v2：加入字級系統；舊版（v1）存的覆寫值不再沿用，避免蓋掉新預設;
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (html) e.innerHTML = html; return e; };
@@ -108,8 +129,8 @@ function applySettings() {
   let st = $("#pp-page-style");
   if (!st) { st = el("style", { id: "pp-page-style" }); document.head.appendChild(st); }
   const footer = options.footer ? `
-    @bottom-left { content: "${AUTHOR}　作品集"; font: 8pt var(--font-en); color: var(--print-footer-color); }
-    @bottom-right { content: counter(page); font: 8pt var(--font-en); color: var(--print-footer-color); }` : "";
+    @bottom-left { content: "${AUTHOR}　作品集"; font: ${s["--print-fs-footer"]} var(--font-en); color: var(--print-footer-color); }
+    @bottom-right { content: counter(page); font: ${s["--print-fs-footer"]} var(--font-en); color: var(--print-footer-color); }` : "";
   root.style.setProperty("--pp-screen-break", s["--print-section-break"] === "page" ? "column" : "auto");
   scheduleLayout();
   st.textContent = `
@@ -141,10 +162,23 @@ function layoutPages() {
   st.columnCount = String(n); st.width = n * innerW + (n - 1) * gap + "mm";
   st.backgroundSize = `${unit}mm 100%`;
   doc.dataset.pages = n;
+  updateTocPages(doc, unit * mmPx, mL * mmPx);
   const z = options.zoom / 100;
   st.transform = `scale(${z})`;
   scale.style.width = doc.offsetWidth * z + "px"; scale.style.height = doc.offsetHeight * z + "px";
   const info = $(".pp-pages"); if (info) info.textContent = `預覽共 ${n} 頁（${size} ${orient === "landscape" ? "橫式" : "直式"}）`;
+}
+// 目錄頁碼：以預覽的分欄位置換算（一欄＝一頁；封面是第 1 頁，頁碼和 PDF 頁尾一致）。
+// 注意：瀏覽器的 target-counter() 在列印時不會算出頁碼，所以只能用預覽換算——預覽必須和列印版面一致（例如收合段落要先展開）。
+function updateTocPages(doc, unitPx, padLeftPx) {
+  const base = doc.getBoundingClientRect().left;
+  doc.querySelectorAll(".pp-toc__row").forEach((row) => {
+    const key = row.dataset.ppTarget;
+    const target = doc.querySelector(`[data-pp-anchor="${key}"]`) || doc.querySelector(`#pp-${row.dataset.ppWork}`);
+    if (!target) return;
+    const x = target.getBoundingClientRect().left - base - padLeftPx;
+    row.querySelector(".pp-toc__pg").textContent = Math.floor((x + 2) / unitPx) + 1;
+  });
 }
 window.addEventListener("resize", () => scheduleLayout());
 
@@ -168,6 +202,8 @@ async function cleanWork(work, main) {
   (work.drop || []).forEach((sel) => main.querySelectorAll(sel).forEach((n) => n.remove()));
 
   main.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-visible"));
+  main.querySelectorAll("details").forEach((d) => { d.open = true; });   // 收合段落在紙上一律展開（預覽與列印才會一致，頁碼才準）
+  (work.toc || []).forEach((t, i) => { if (t.anchor) main.querySelector(t.anchor)?.setAttribute("data-pp-anchor", `${work.key}-${i}`); });   // 目錄要量頁碼的位置（下一行會清掉所有 id）
   main.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));   // 避免不同頁的 id 撞名
   main.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
 
@@ -242,7 +278,7 @@ async function snapshotModel(src, orbit, variant) {
   try {
     await new Promise((ok, no) => {
       if (customElements.get("model-viewer")) return ok();
-      const s = el("script", { type: "module", src: "https://unpkg.com/@google/model-viewer@4.0.0/dist/model-viewer.min.js" });
+      const s = el("script", { type: "module", src: "/assets/vendor/model-viewer.min.js" });
       s.onload = ok; s.onerror = no; document.head.appendChild(s);
     });
     await customElements.whenDefined("model-viewer");
@@ -334,7 +370,7 @@ async function build(status) {
       const box = el("aside", { class: "pp-role" }, `<h3>${p.work.role.title}</h3><p>${p.work.role.html}</p>`);
       (head && head.parentNode === section ? head : section.firstChild).after(box);
     }
-    works.push({ key: p.work.key, title, lead, subs, section });
+    works.push({ key: p.work.key, title, lead, subs, section, toc: p.work.toc, work: p.work });
   }
 
   // 封面
@@ -353,14 +389,21 @@ async function build(status) {
   if (options.toc) {
     const toc = el("section", { class: "pp-toc" }, `<p class="eyebrow">Contents</p><h2>目錄</h2>`);
     const ol = el("ol");
-    works.forEach((w, i) => {
-      const li = el("li", {}, `<a href="#pp-${w.key}"><span>${String(i + 1).padStart(2, "0")}</span>${w.title}</a><p>${w.lead.slice(0, 90)}${w.lead.length > 90 ? "…" : ""}</p><ul>${w.subs.slice(0, 8).map((s) => `<li>${s}</li>`).join("")}</ul>`);
-      ol.appendChild(li);
+    let no = 0;
+    works.forEach((w) => {
+      (w.toc || [{ name: w.title, desc: w.lead }]).forEach((t, i) => {
+        no++;
+        const target = t.anchor ? `${w.key}-${i}` : "";   // 空字串＝該作品第一頁
+        const li = el("li", {}, `<a class="pp-toc__row" href="#pp-${w.key}${target ? "-" + i : ""}" data-pp-target="${target || w.key}" data-pp-work="${w.key}"><span class="pp-toc__no">${String(no).padStart(2, "0")}</span><span>${t.name}</span><span class="pp-toc__dots"></span><span class="pp-toc__pg">–</span></a>${t.desc ? `<p>${t.desc}</p>` : ""}`);
+        ol.appendChild(li);
+      });
     });
     toc.appendChild(ol);
     doc.appendChild(toc);
   }
   works.forEach((w) => doc.appendChild(w.section));
+  // 目錄用的錨點：給量頁碼的元素一個 id，PDF 裡目錄也能點過去
+  doc.querySelectorAll("[data-pp-anchor]").forEach((n) => { n.id = "pp-" + n.dataset.ppAnchor; });
   // 互動風險圖：頁面是抓 HTML 來組的，腳本不會自動跑，這裡手動啟動（滑桿由 CSS 隱藏，只印預設狀態）
   if (doc.querySelector(".risk")) {
     if (!window.__riskInit) await new Promise((ok) => { const s = document.createElement("script"); s.src = "/assets/js/risk-chart.js"; s.onload = s.onerror = ok; document.head.appendChild(s); });
