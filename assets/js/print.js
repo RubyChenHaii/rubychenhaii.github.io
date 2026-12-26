@@ -164,10 +164,18 @@ function layoutPages() {
   st.backgroundSize = `${unit}mm 100%`;
   doc.dataset.pages = n;
   updateTocPages(doc, unit * mmPx, mL * mmPx);
+  fitSvgText(doc);
   const z = options.zoom / 100;
   st.transform = `scale(${z})`;
   scale.style.width = doc.offsetWidth * z + "px"; scale.style.height = doc.offsetHeight * z + "px";
   const info = $(".pp-pages"); if (info) info.textContent = `預覽共 ${n} 頁（${size} ${orient === "landscape" ? "橫式" : "直式"}）`;
+}
+// SVG 內文字：量出 svg 在紙上被放大的倍數（viewBox 寬 ÷ 顯示寬），存成 --svg-k，print.css 會把它乘進字級倍率
+function fitSvgText(doc) {
+  doc.querySelectorAll("svg[viewBox]").forEach((svg) => {
+    const vb = svg.viewBox.baseVal, w = svg.getBoundingClientRect().width;
+    if (vb && vb.width && w) svg.style.setProperty("--svg-k", (vb.width / w).toFixed(4));
+  });
 }
 // 目錄頁碼：以預覽的分欄位置換算（一欄＝一頁；封面是第 1 頁，頁碼和 PDF 頁尾一致）。
 // 注意：瀏覽器的 target-counter() 在列印時不會算出頁碼，所以只能用預覽換算——預覽必須和列印版面一致（例如收合段落要先展開）。

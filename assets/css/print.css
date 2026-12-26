@@ -42,11 +42,16 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-inline select { font: inherit; padding: 3px 6px; }
 .pp-inline input[type=range] { flex: 1; }
 
+/* SVG 內的文字是照 viewBox 縮放的：svg 在紙上被放大幾倍，裡面的字就跟著放大幾倍。
+   print.js 會量出每個 svg 的「viewBox 寬 ÷ 實際顯示寬」存成 --svg-k，這裡把它乘進倍率，
+   SVG 裡的字在紙上就和一般文字同樣大小（同一個 --print-fs-* 控制）。 */
+.pp-doc { --pp-s: var(--print-fs-scale); }
+.pp-doc svg { --pp-s: calc(var(--print-fs-scale) * var(--svg-k, 1)); }
+
 /* ---------- 字級：整組換成列印值 ----------
    網頁 CSS 與 inline 都是用 var(--fs-*) 取字級；在 .pp-doc 內把這些變數改成 pt 並乘上整體倍率，
    PDF 裡所有文字就統一由 tokens.css 的 --print-fs-* 控制。網頁本身不受影響（這裡只作用在 /print/ 的 .pp-doc）。 */
-.pp-doc {
-  --pp-s: var(--print-fs-scale);
+.pp-doc, .pp-doc svg {
   --fs-body: calc(var(--print-font-size) * var(--pp-s));
   --fs-lg: calc(var(--print-fs-lg) * var(--pp-s));
   --fs-md: calc(var(--print-fs-md) * var(--pp-s));
@@ -62,9 +67,9 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
   --fs-diagram-small: calc(var(--print-fs-diagram-small) * var(--pp-s));
   --fs-icon: calc(var(--print-fs-icon) * var(--pp-s));
   --fs-icon-xl: calc(var(--print-fs-icon-xl) * var(--pp-s));
-  --fs-cover-title: calc(var(--fs-cover-title) * var(--pp-s));
-  --fs-cover-sub: calc(var(--fs-cover-sub) * var(--pp-s));
-  --fs-cover-meta: calc(var(--fs-cover-meta) * var(--pp-s));
+  --fs-cover-title: calc(var(--print-fs-cover-title) * var(--pp-s));
+  --fs-cover-sub: calc(var(--print-fs-cover-sub) * var(--pp-s));
+  --fs-cover-meta: calc(var(--print-fs-cover-meta) * var(--pp-s));
   font-size: var(--fs-body);
 }
 
