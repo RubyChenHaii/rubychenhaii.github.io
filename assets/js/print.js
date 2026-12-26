@@ -341,6 +341,7 @@ async function build(status) {
   const heroLead = home && home.main.querySelector(".hero .lead")?.textContent.trim();
   const tagline = home && home.main.querySelector(".hero h1")?.textContent.replace(/\s+/g, "").trim();
   const cover = el("section", { class: "pp-cover" }, `
+    <img class="pp-qr" src="/assets/images/print/site-qr.png" alt="作品集網站 QR Code：rubychenhaii.github.io" width="512" height="512">
     <p class="pp-eyebrow">Portfolio</p>
     <h1>${AUTHOR.replace(" ", "<br>")}</h1>
     <p class="pp-sub">${tagline || ""}${heroLead ? "<br>" + heroLead : ""}</p>
