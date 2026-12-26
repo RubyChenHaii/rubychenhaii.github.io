@@ -26,7 +26,7 @@ const WORKS = [
     // 目錄：主頁一列；Focus 是同一頁裡的段落，另列一列（anchor＝要量頁碼的元素，清理 id 前先標記）
     toc: [
       { name: "Priorities", desc: "把一天要做的事，整理成可以依序執行的優先順序。" },
-      { name: "Priorities Focus", desc: "把進度放在桌上。", anchor: "#focus h2" },
+      { name: "Priorities Focus", desc: "把進度放在桌上。", anchor: "#focus h2", sub: true },
     ],
     // 3D 模型：以目前的 .glb 即時截圖（失敗時用 fallback 圖），標註改成文字清單
     modelFallback: "/assets/images/priorities-focus/form-sketch.webp",
@@ -35,6 +35,7 @@ const WORKS = [
     key: "yigouxue",
     url: "/work/yigouxue/",
     toc: [{ name: "衣構學", desc: "歷史服飾的剖析圖鑑" }],
+    titleZh: "衣構學",                      // 內頁標題的英文副標前加上中文名（網頁版不動）
     // 團隊作品：申請簡章要求註明個人貢獻，這段會放在標題區下方
     role: {
       title: "個人貢獻",
@@ -202,6 +203,7 @@ async function cleanWork(work, main) {
   (work.drop || []).forEach((sel) => main.querySelectorAll(sel).forEach((n) => n.remove()));
 
   main.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-visible"));
+  if (work.titleZh) main.querySelectorAll("h1 .ygx-title__en").forEach((n) => { n.textContent = `${work.titleZh}　${n.textContent}`; });
   main.querySelectorAll("details").forEach((d) => { d.open = true; });   // 收合段落在紙上一律展開（預覽與列印才會一致，頁碼才準）
   (work.toc || []).forEach((t, i) => { if (t.anchor) main.querySelector(t.anchor)?.setAttribute("data-pp-anchor", `${work.key}-${i}`); });   // 目錄要量頁碼的位置（下一行會清掉所有 id）
   main.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));   // 避免不同頁的 id 撞名
@@ -392,9 +394,9 @@ async function build(status) {
     let no = 0;
     works.forEach((w) => {
       (w.toc || [{ name: w.title, desc: w.lead }]).forEach((t, i) => {
-        no++;
+        if (!t.sub) no++;   // 子條目（Priorities Focus）不編號，縮排在上一項底下
         const target = t.anchor ? `${w.key}-${i}` : "";   // 空字串＝該作品第一頁
-        const li = el("li", {}, `<a class="pp-toc__row" href="#pp-${w.key}${target ? "-" + i : ""}" data-pp-target="${target || w.key}" data-pp-work="${w.key}"><span class="pp-toc__no">${String(no).padStart(2, "0")}</span><span>${t.name}</span><span class="pp-toc__dots"></span><span class="pp-toc__pg">–</span></a>${t.desc ? `<p>${t.desc}</p>` : ""}`);
+        const li = el("li", t.sub ? { class: "pp-toc__sub" } : {}, `<a class="pp-toc__row" href="#pp-${w.key}${target ? "-" + i : ""}" data-pp-target="${target || w.key}" data-pp-work="${w.key}">${t.sub ? "" : `<span class="pp-toc__no">${String(no).padStart(2, "0")}</span>`}<span>${t.name}</span><span class="pp-toc__dots"></span><span class="pp-toc__pg">–</span></a>${t.desc ? `<p>${t.desc}</p>` : ""}`);
         ol.appendChild(li);
       });
     });
