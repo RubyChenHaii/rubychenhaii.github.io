@@ -36,11 +36,6 @@ const WORKS = [
     url: "/work/yigouxue/",
     toc: [{ name: "衣構學", desc: "歷史服飾的剖析圖鑑" }],
     titleZh: "衣構學",                      // 內頁標題的英文副標前加上中文名（網頁版不動）
-    // 團隊作品：申請簡章要求註明個人貢獻，這段會放在標題區下方
-    role: {
-      title: "個人貢獻",
-      html: "本作品為黃于珊、黃炫予與我三人共同創作、共同擁有。我負責：<strong>視覺設計</strong>（展板影片、讀本編排、LOGO）、<strong>展場規劃與 Blender 3D 圖</strong>。",
-    },
     booklet: { base: "/assets/images/yigouxue/booklet/", ext: "webp" },   // 翻頁讀本 → 縮圖總覽（頁數取自頁面文字「共 N 頁」）
   },
   {
@@ -158,7 +153,7 @@ function applySettings() {
 // 這樣圖片、卡片、說明文字永遠整塊在同一頁，換頁位置完全由這裡決定，不靠瀏覽器切頁。
 const SPLIT_GRID = ".shots, .cards, .app-cards, .compare, .skills, .gallery, .pp-booklet, .arch, .flow, .facts, .pp-stills";   // 這些網格可以「整列」拆到下一頁
 const GLUE = ".eyebrow, h1, h2, h3, h4, .pair-title, .lead";                  // 標題與導言：不可以孤零零留在頁底，要跟著後面的內容走
-const ATOM = "p, li, h1, h2, h3, h4, .eyebrow, figure, img, svg, canvas, table, .diagram, .algo-table-wrap, .card, .app-card, .compare__item, .shot, .pair, .pp-role, .pp-model, .gallery__row, .medal-row, .title-row, .two-col, .three-col, .risk, .pp-cover, .pp-toc, .pp-board, .btn-row";   // 不可切開
+const ATOM = "p, li, h1, h2, h3, h4, .eyebrow, figure, img, svg, canvas, table, .diagram, .algo-table-wrap, .card, .app-card, .compare__item, .shot, .pair, .pp-model, .gallery__row, .medal-row, .title-row, .two-col, .three-col, .risk, .pp-cover, .pp-toc, .pp-board, .btn-row";   // 不可切開
 const hasOwnText = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
 const isAtom = (e) => (e.matches(ATOM) && !e.matches(SPLIT_GRID)) || !e.children.length || hasOwnText(e);
 
@@ -193,7 +188,7 @@ function paginate() {
     cur.chain.length = i;
     const keep = i, created = [];
     for (; i < anc.length; i++) {
-      const c = anc[i].cloneNode(false);
+      const c = anc[i].cloneNode(false); c._src = anc[i];
       if (seen.has(anc[i])) c.removeAttribute("id");
       seen.add(anc[i]); created.push(anc[i]);
       (i ? cur.chain[i - 1].el : cur.body).appendChild(c);
@@ -262,6 +257,7 @@ function paginate() {
     const kids = [...e.children], nanc = anc.concat(e);
     const grid = e.matches(SPLIT_GRID), units = grid ? rowGroups(kids) : keepGroups(kids);
     units.forEach((u) => {
+      if (u[0].hasAttribute("data-break") && cur.count > 0) newPage();      // data-break：這個元素（或這一組）從新的一頁開始
       if (u.keep) return keepTogether(u, nanc);
       if (u.length === 1) return placeEl(u[0], nanc);
       if (!tryAppend(u, nanc)) forceAtom(u, nanc);
@@ -310,6 +306,7 @@ function paginate() {
     const pg = pageOf(target);
     if (pg) row.querySelector(".pp-toc__pg").textContent = pg;
   });
+  bleedSoft(sheets);
   applyZoom();
   fitSvgText(host);
   const [size, orient] = s["--print-page-size"].split(/\s+/);
@@ -318,6 +315,24 @@ function paginate() {
   // 剛複製出來的圖片若還沒載入完，高度會暫時是 0：等載入後再排一次（最多兩次）
   const loading = [...host.querySelectorAll("img")].filter((i) => !i.complete);
   if (loading.length && pagAgain < 2) { pagAgain++; Promise.all(loading.map((i) => new Promise((ok) => { i.onload = i.onerror = ok; }))).then(paginate); } else pagAgain = 0;
+}
+
+// 灰底區塊（.section--soft）滿版：左右一律延伸到紙邊；在頁首就連上緣一起延伸；下一頁還有灰底接續時，往下延伸到紙底。灰底在本頁結束就維持原來的下緣。
+function bleedSoft(sheets) {
+  const firstSoft = (sh) => sh.body.querySelector(".section--soft");
+  sheets.forEach((sh, i) => {
+    sh.body.querySelectorAll(".section--soft").forEach((sec) => {
+      const top = !sec.previousElementSibling && sec.parentElement === sh.body.firstElementChild;
+      if (top) sec.classList.add("is-bleed-top");
+      const last = !sec.nextElementSibling && sec.parentElement === sh.body.lastElementChild;
+      const nx = sheets[i + 1] && firstSoft(sheets[i + 1]);
+      if (last && nx && nx._src === sec._src) sec.classList.add("is-bleed-bottom");
+    });
+  });
+  sheets.forEach((sh) => sh.body.querySelectorAll(".is-bleed-bottom").forEach((sec) => {   // 撐到紙底：量出內容下方還剩多少空間
+    const room = sh.body.getBoundingClientRect().bottom - sec.getBoundingClientRect().bottom;
+    sec.style.setProperty("--bleed-fill", Math.max(0, room) / (parseFloat(getComputedStyle(sec).zoom) || 1) + "px");
+  }));
 }
 
 // 預覽縮放：整組頁面等比縮小，依視窗寬度自動換行
@@ -559,11 +574,6 @@ async function build(status) {
     const subs = [...p.main.querySelectorAll("h2")].map((h) => h.textContent.trim());
     const section = el("section", { class: "pp-work", id: "pp-" + p.work.key });
     section.append(...p.main.children);
-    if (p.work.role) {
-      const head = section.querySelector(".page-head");
-      const box = el("aside", { class: "pp-role" }, `<h3>${p.work.role.title}</h3><p>${p.work.role.html}</p>`);
-      (head && head.parentNode === section ? head : section.firstChild).after(box);
-    }
     works.push({ key: p.work.key, title, lead, subs, section, toc: p.work.toc, work: p.work });
   }
 
