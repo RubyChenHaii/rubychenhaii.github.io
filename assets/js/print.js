@@ -274,6 +274,7 @@ function paginate() {
       const short = c.getBoundingClientRect().height <= innerHpx * shortFrac;
       if (mode === "page" && i > 0) {
         if (prevShort && short && tryAppend([c], [node])) { prevShort = true; return; }   // 相鄰兩個短區塊：放得下就併在同一頁
+        if (prevShort) { placeEl(c, [node]); prevShort = false; return; }                  // 短區塊後面接長區塊：接著放，放不下的部分自然換頁
         if (cur.count > 0) newPage();
       }
       placeEl(c, [node]);
@@ -404,7 +405,9 @@ async function cleanWork(work, main) {
   main.querySelectorAll("a[href]").forEach((a) => {
     const h = a.getAttribute("href");
     if (/^https?:/.test(h)) return;
-    if (a.classList.contains("btn")) a.remove(); else a.replaceWith(...a.childNodes);
+    if (a.classList.contains("btn")) a.remove();
+    else if (a.classList.contains("tag")) { const t = el("span", { class: a.className }); t.append(...a.childNodes); a.replaceWith(t); }   // 標籤保留外觀
+    else a.replaceWith(...a.childNodes);
   });
   main.querySelectorAll(".btn-row").forEach((r) => { if (!r.querySelector("a")) r.remove(); });
   main.querySelectorAll("a[target]").forEach((a) => a.removeAttribute("target"));
