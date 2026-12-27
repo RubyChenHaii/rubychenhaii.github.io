@@ -108,7 +108,7 @@ CONTROLS.forEach((g) => g.items.forEach((c) => { defaults[c.v] = cs.getPropertyV
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(STORE) || "{}"); } catch (e) { /* ignore */ }
 let enabled = saved.__pages || WORKS.filter((w) => !w.optional).map((w) => w.key);
-let options = { footer: true, toc: true, zoom: 50, booklet: "none", ...(saved.__opts || {}) };
+let options = { footer: true, toc: true, zoom: 50, booklet: "none", preset: "", ...(saved.__opts || {}) };
 const settings = () => Object.fromEntries(CONTROLS.flatMap((g) => g.items).map((c) => [c.v, saved[c.v] ?? defaults[c.v]]));
 const persist = () => localStorage.setItem(STORE, JSON.stringify({ ...saved, __pages: enabled, __opts: options }));
 
@@ -453,6 +453,65 @@ function makeFloating(panel, head) {
   });
 }
 
+// ---------- 預設組（存在這台瀏覽器的 localStorage） ----------
+const PRESET_KEY = "print-presets-v1";
+const loadPresets = () => { try { return JSON.parse(localStorage.getItem(PRESET_KEY) || "{}"); } catch (e) { return {}; } };
+const savePresets = (p) => localStorage.setItem(PRESET_KEY, JSON.stringify(p));
+// 目前設定 → 一組可存的資料（不含預覽縮放，那只是看畫面用的）
+const snapshotSettings = () => ({ vars: settings(), pages: [...enabled], opts: { toc: options.toc, footer: options.footer, booklet: options.booklet } });
+
+function buildPresetBar() {
+  const wrap = el("div", { class: "pp-presets" });
+  wrap.appendChild(el("div", { class: "pp-sub" }, "預設組"));
+  const row = el("div", { class: "pp-inline" });
+  const sel = el("select", { "aria-label": "選擇預設組" });
+  const msg = el("span", { class: "pp-status" });
+  const fill = () => {
+    const names = Object.keys(loadPresets());
+    sel.replaceChildren(el("option", { value: "" }, names.length ? "（目前設定，未套用預設組）" : "（還沒有預設組）"), ...names.map((n) => { const o = el("option", { value: n }); o.textContent = n; return o; }));
+    sel.value = names.includes(options.preset) ? options.preset : "";
+  };
+  fill();
+  sel.addEventListener("change", () => {
+    const p = loadPresets()[sel.value];
+    if (!p) { options.preset = ""; persist(); return; }
+    // 套用：先清掉現有的覆寫，再寫入這組的值，重新載入頁面讓面板與版面一起更新
+    Object.keys(saved).filter((k) => k.startsWith("--")).forEach((k) => delete saved[k]);
+    Object.entries(p.vars || {}).forEach(([k, v]) => { saved[k] = v; });
+    enabled = (p.pages || []).filter((k) => WORKS.some((w) => w.key === k));
+    options = { ...options, ...(p.opts || {}), preset: sel.value };
+    persist(); location.reload();
+  });
+  row.append(el("span", {}, "套用"), sel);
+  wrap.appendChild(row);
+
+  const nameIn = el("input", { type: "text", placeholder: "預設組名稱", maxlength: "30", "aria-label": "預設組名稱" });
+  nameIn.style.cssText = "font:inherit;padding:3px 6px;flex:1;min-width:0";
+  const btn = (label, fn) => { const b = el("button", { type: "button" }, label); b.style.cssText = "font:inherit;padding:3px 12px;border-radius:999px;border:1px solid var(--text);background:var(--surface);cursor:pointer"; b.addEventListener("click", fn); return b; };
+  let armed = null;   // 刪除要按兩次：第一次變成「確定刪除？」
+  const done = (t) => { msg.textContent = t; fill(); };
+  const saveAs = btn("另存新組", () => {
+    const n = nameIn.value.trim(); if (!n) { msg.textContent = "請先輸入名稱"; return; }
+    const all = loadPresets();
+    if (all[n] && !(armed === "ow")) { armed = "ow"; msg.textContent = `「${n}」已存在，再按一次「另存新組」會覆蓋`; return; }
+    armed = null; all[n] = snapshotSettings(); savePresets(all); options.preset = n; persist(); nameIn.value = ""; done(`已儲存「${n}」`);
+  });
+  const update = btn("更新所選", () => {
+    const n = sel.value; if (!n) { msg.textContent = "請先在上方選一組"; return; }
+    const all = loadPresets(); all[n] = snapshotSettings(); savePresets(all); done(`已用目前設定更新「${n}」`);
+  });
+  const del = btn("刪除所選", () => {
+    const n = sel.value; if (!n) { msg.textContent = "請先在上方選一組"; return; }
+    if (armed !== "del:" + n) { armed = "del:" + n; del.textContent = "確定刪除？"; return; }
+    const all = loadPresets(); delete all[n]; savePresets(all); armed = null; del.textContent = "刪除所選"; options.preset = ""; persist(); done(`已刪除「${n}」`);
+  });
+  nameIn.addEventListener("input", () => { if (armed === "ow") armed = null; });
+  const row2 = el("div", { class: "pp-inline" }); row2.append(nameIn, saveAs);
+  const row3 = el("div", { class: "pp-inline" }); row3.append(update, del, msg);
+  wrap.append(row2, row3);
+  return wrap;
+}
+
 function buildPanel(rebuild) {
   const panel = el("div", { class: "pp-panel" });
   const head = el("div", { class: "pp-head" }, `<h1>作品集 PDF 輸出</h1><button type="button" aria-label="收合或展開視窗" title="收合／展開">−</button>`);
@@ -480,6 +539,9 @@ function buildPanel(rebuild) {
   zm.querySelector("input").addEventListener("input", (e) => { options.zoom = +e.target.value; zm.querySelector("span").textContent = options.zoom + "%"; persist(); layoutPages(); });
   body.appendChild(zm);
 
+  // ----- 預設組：把目前所有設定（紙張、邊界、字級、間距、圖片、內容勾選…）命名存起來，之後一鍵套用 -----
+  body.appendChild(buildPresetBar());
+
   const det = el("details"); det.appendChild(el("summary", {}, "版面設定（邊界、間距、字級…）"));
   const s = settings();
   CONTROLS.forEach((g) => {
@@ -498,7 +560,7 @@ function buildPanel(rebuild) {
       input.addEventListener("input", () => {
         if (c.type === "select") saved[c.v] = input.value;
         else if (input.value !== "") saved[c.v] = input.value + (c.unit || "");
-        persist(); applySettings(); scheduleOptimize(ui.setStatus);
+        persist(); applySettings(); scheduleOptimize((t) => (status.textContent = t));
       });
       lab.appendChild(input); grid.appendChild(lab);
     });
