@@ -85,6 +85,10 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-doc .section { padding-top: var(--print-section-gap); }
 .pp-doc .section--soft { background: var(--bg-soft); padding: var(--print-section-gap) 4mm; margin-top: var(--print-section-gap); }
 .pp-doc .section--soft > .wrap { padding: 0; }
+/* 紙上的灰底區塊：左右延伸到紙邊（內容寬度不變）；頁首與接續到下一頁時再延伸到上、下緣（print.js 的 bleedSoft 加 class） */
+.pp-sheet .section--soft { margin-left: calc(-1 * var(--print-margin-left)); margin-right: calc(-1 * var(--print-margin-right)); padding-left: calc(var(--print-margin-left) + 4mm); padding-right: calc(var(--print-margin-right) + 4mm); }
+.pp-sheet .section--soft.is-bleed-top { margin-top: calc(-1 * var(--print-margin-top)); padding-top: calc(var(--print-margin-top) + var(--print-section-gap)); }
+.pp-sheet .section--soft.is-bleed-bottom { margin-bottom: calc(-1 * var(--print-margin-bottom)); padding-bottom: calc(var(--bleed-fill, 0px) + var(--print-margin-bottom) + var(--print-section-gap)); }
 .pp-doc .page-head { padding-top: 0; }
 .pp-doc h1 { font-size: var(--fs-h1); }
 .pp-doc .title-row h1 { font-size: var(--fs-title); }
@@ -154,9 +158,6 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-toc__sub .pp-toc__row { grid-template-columns: auto 1fr auto; color: var(--text-soft); }   /* 字級與主條目相同，只換成灰色 */
 .pp-toc li.pp-toc__sub > p { margin-left: 0; }
 .pp-toc li > p { margin: 1.5mm 0 0 13mm; color: var(--text-soft); font-size: var(--fs-cover-meta); }
-.pp-role { border-left: 1.2mm solid var(--accent); background: var(--accent-soft); padding: 4mm 5mm; margin: var(--print-block-gap) 0 0; border-radius: 0 3mm 3mm 0; }
-.pp-role h3 { margin: 0 0 2mm; }
-.pp-role p { margin: 0; }
 .pp-model { display: grid; grid-template-columns: 1fr 1fr; gap: var(--print-col-gap); align-items: center; margin-top: var(--print-block-gap); }
 .pp-model img { width: min(var(--print-model-size), 100%); height: var(--print-model-size); max-height: none; object-fit: contain; background: var(--bg-soft); border-radius: 3mm; justify-self: center; }
 /* 形體草稿（黑白草模圖）：高度與上面的 3D 模型截圖一致（inline 的 max-height 要用 !important 才蓋得掉） */
