@@ -463,6 +463,7 @@ async function snapshotModel(src, orbit, variant) {
 // Chrome 輸出 PDF 時會把 WebP／大圖以幾乎無損方式嵌入，整份檔案很容易超過 30MB。
 // 這裡依「圖片在紙上實際的大小 × 解析度 (dpi)」縮小後，用 JPEG（有透明度的用 PNG）重新編碼再交給列印。
 let optToken = 0;
+const optCache = new Map();   // 壓縮過的圖（blob 網址）：改設定、重新分頁後尺寸相同就直接沿用
 async function optimizeImages(status) {
   const token = ++optToken;
   const s = settings();
@@ -482,20 +483,25 @@ async function optimizeImages(status) {
     const need = Math.max((r.width / 96 * dpi) / src.naturalWidth, (r.height / 96 * dpi) / src.naturalHeight);
     const w = Math.max(1, Math.round(src.naturalWidth * Math.min(1, need)));
     const h = Math.max(1, Math.round(src.naturalHeight * (w / src.naturalWidth)));
-    const c = document.createElement("canvas"); c.width = w; c.height = h;
-    const ctx = c.getContext("2d");
-    ctx.drawImage(src, 0, 0, w, h);
-    const px = ctx.getImageData(0, 0, w, h).data;
-    let alpha = false; for (let i = 3; i < px.length; i += 4 * 7) if (px[i] < 250) { alpha = true; break; }
-    if (!alpha) { ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
-    const blob = await new Promise((ok) => c.toBlob(ok, alpha ? "image/png" : "image/jpeg", q));
-    if (!blob) continue;
-    if (token !== optToken) return;
-    if (img.dataset.blobUrl) URL.revokeObjectURL(img.dataset.blobUrl);
-    const url = URL.createObjectURL(blob);
-    img.dataset.blobUrl = url;
-    img.src = url; img.removeAttribute("srcset");
-    after += blob.size; done++;
+    const key = `${orig}|${w}x${h}|${q}`;                   // 同一張圖、同樣輸出尺寸與品質：沿用上次壓縮的結果
+    let hit = optCache.get(key);
+    if (!hit) {
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(src, 0, 0, w, h);
+      const probe = document.createElement("canvas"); probe.width = probe.height = 32;   // 有沒有透明度：縮成 32×32 再檢查，不必讀整張圖
+      const pc = probe.getContext("2d", { willReadFrequently: true }); pc.drawImage(c, 0, 0, 32, 32);
+      const px = pc.getImageData(0, 0, 32, 32).data;
+      let alpha = false; for (let i = 3; i < px.length; i += 4) if (px[i] < 250) { alpha = true; break; }
+      if (!alpha) { ctx.globalCompositeOperation = "destination-over"; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+      const blob = await new Promise((ok) => c.toBlob(ok, alpha ? "image/png" : "image/jpeg", q));
+      if (!blob) continue;
+      if (token !== optToken) return;
+      hit = { url: URL.createObjectURL(blob), size: blob.size };
+      optCache.set(key, hit);
+    }
+    img.src = hit.url; img.removeAttribute("srcset");
+    after += hit.size; done++;
     if (done % 10 === 0) status(`圖片最佳化 ${done}/${imgs.length}…`);
   }
   await Promise.all(imgs.map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
