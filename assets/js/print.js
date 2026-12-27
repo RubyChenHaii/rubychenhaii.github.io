@@ -82,6 +82,7 @@ const CONTROLS = [
   ]},
   { group: "圖片與換頁", items: [
     { v: "--print-img-max-h", label: "圖片最大高度 (mm)", unit: "mm", min: 40, max: 250, step: 5 },
+    { v: "--print-portrait-img-max-h", label: "直式圖片最大高度 (mm)", unit: "mm", min: 40, max: 250, step: 5 },
     { v: "--print-shot-max-h", label: "App 截圖最大高度 (mm)", unit: "mm", min: 40, max: 250, step: 5 },
     { v: "--print-image-dpi", label: "圖片解析度 (dpi，越低檔案越小)", unit: "", min: 72, max: 400, step: 10 },
     { v: "--print-image-quality", label: "圖片品質 (0.1–1，越低檔案越小)", unit: "", min: 0.3, max: 1, step: 0.05 },
@@ -381,7 +382,7 @@ async function cleanWork(work, main) {
   });
   (work.toc || []).forEach((t, i) => { if (t.anchor) main.querySelector(t.anchor)?.setAttribute("data-pp-anchor", `${work.key}-${i}`); });   // 目錄要量頁碼的位置（下一行會清掉所有 id）
   main.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));   // 避免不同頁的 id 撞名
-  main.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });
+  main.querySelectorAll("img").forEach((i) => { i.loading = "eager"; i.style.removeProperty("max-height"); });   // 網頁上寫在 img 上的高度上限不帶進來，改由面板的設定控制
 
   // 圖片槽（data-img）：檔案存在才放圖；不存在（還沒補圖）就整塊拿掉，不把「待補」佔位字印出來
   await Promise.all([...main.querySelectorAll("[data-img]")].map(async (slot) => {
@@ -389,6 +390,13 @@ async function cleanWork(work, main) {
     if (!img) { (slot.closest("figure") || slot).remove(); return; }
     img.className = "ph__img"; img.alt = slot.dataset.alt || ""; img.loading = "eager";
     slot.replaceChildren(img); slot.classList.add("has-img"); slot.removeAttribute("aria-hidden");
+  }));
+
+  // 直式圖片（高大於寬）加上 data-portrait，print.css 用另一個高度上限
+  await Promise.all([...main.querySelectorAll("img")].map(async (i) => {
+    if (i.closest(".board__frame")) return;
+    const m = await loadImg(i.currentSrc || i.getAttribute("src"));
+    if (m && m.naturalHeight > m.naturalWidth * 1.05) i.setAttribute("data-portrait", "");
   }));
 
   // 影片 → 海報圖

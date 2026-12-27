@@ -120,13 +120,16 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 /* 可收合段落：紙上一律展開，標題列已在 print.js 拿掉；網頁上為了貼近標題列而設的負邊距也一併取消 */
 .pp-doc .collapse > :first-child { margin-top: 0 !important; }
 .pp-doc img { max-height: var(--print-img-max-h); object-fit: contain; }
+.pp-doc img[data-portrait] { max-height: var(--print-portrait-img-max-h); }   /* 直式圖片（print.js 標記）用另一個上限 */
 .pp-doc .shot img, .pp-doc .pair img { max-height: var(--print-shot-max-h); width: auto; max-width: 100%; margin: 0 auto; }
 .pp-doc .ph { aspect-ratio: auto; background: none; padding: 0; display: block; }
 .pp-doc .ph .ph__img { height: auto; max-height: var(--print-img-max-h); object-fit: contain; }
+.pp-doc .ph .ph__img[data-portrait] { max-height: var(--print-portrait-img-max-h); }
 .pp-doc .app-icon .ph__img { max-height: none; object-fit: cover; }
 .pp-doc .app-icon--xl { box-shadow: none; }
 .pp-doc .gallery__row { gap: var(--print-block-gap); }
-.pp-doc .gallery__row .ph__img { max-height: 90mm; }
+.pp-doc .gallery__row .ph__img { max-height: min(var(--print-img-max-h), 90mm); }
+.pp-doc .gallery__row .ph__img[data-portrait] { max-height: min(var(--print-portrait-img-max-h), 90mm); }
 .pp-doc .ph--square .ph__img { aspect-ratio: 1; object-fit: cover; }
 .pp-doc .compare__item, .pp-doc .card, .pp-doc .app-card, .pp-doc .arch > div { border-radius: 3mm; }
 .pp-doc .facts { gap: 3mm; }
@@ -165,7 +168,7 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-model ol { margin: 0; padding-left: 1.4em; }
 .pp-model li { margin-bottom: 3mm; }
 .pp-stills { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: var(--print-block-gap); }
-.pp-stills img { width: 100%; height: auto; max-height: none; }
+.pp-stills img { width: 100%; height: auto; }
 .pp-board img { max-height: 120mm; width: auto; margin: 0 auto; }
 .pp-booklet { display: grid; grid-template-columns: repeat(var(--print-booklet-cols), 1fr); gap: 3mm; margin-top: var(--print-block-gap); }
 .pp-booklet img { width: 100%; height: auto; max-height: none; box-shadow: 0 0 0 .3mm var(--line); }
