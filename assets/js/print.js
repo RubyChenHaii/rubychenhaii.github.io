@@ -90,6 +90,9 @@ const CONTROLS = [
     { v: "--print-shot-max-h", label: "App 截圖最大高度 (mm)", unit: "mm", min: 40, max: 250, step: 5 },
     { v: "--print-image-dpi", label: "圖片解析度 (dpi，越低檔案越小)", unit: "", min: 72, max: 400, step: 10 },
     { v: "--print-image-quality", label: "圖片品質 (0.1–1，越低檔案越小)", unit: "", min: 0.3, max: 1, step: 0.05 },
+    { v: "--print-short-section", label: "短區塊門檻（頁高 %，相鄰短區塊併頁）", unit: "", min: 0, max: 100, step: 5 },
+    { v: "--print-chart-h", label: "風險圖高度上限 (mm)", unit: "mm", min: 60, max: 180, step: 5 },
+    { v: "--print-model-size", label: "3D 模型截圖／草模圖高度 (mm)", unit: "mm", min: 40, max: 180, step: 5 },
     { v: "--print-booklet-cols", label: "讀本縮圖每排頁數", unit: "", min: 2, max: 12, step: 1 },
     { v: "--print-section-break", label: "每個區塊另起一頁", type: "select", options: [["auto", "否（自動排版）"], ["page", "是"]] },
   ]},
@@ -99,6 +102,7 @@ const PAPER_MM = { A4: [210, 297], A3: [297, 420] };
 const STORE = "print-settings-v2"   // v2：加入字級系統；舊版（v1）存的覆寫值不再沿用，避免蓋掉新預設;
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (html) e.innerHTML = html; return e; };
 
 // ---------- 3. 設定（預設值讀 tokens.css，覆寫存 localStorage） ----------
@@ -123,73 +127,185 @@ function applySettings() {
   const W = landscape ? ph : pw, H = landscape ? pw : ph;
   const innerW = W - num(s["--print-margin-left"]) - num(s["--print-margin-right"]);
   const innerH = H - num(s["--print-margin-top"]) - num(s["--print-margin-bottom"]);
+  root.style.setProperty("--pp-W", W + "mm");
+  root.style.setProperty("--pp-H", H + "mm");
   root.style.setProperty("--pp-paper-w", innerW + "mm");
   root.style.setProperty("--pp-page-h", innerH - 2 + "mm");
-  const doc = $(".pp-doc"); if (doc) doc.dataset.orient = orient;
-  // @page 規則不能用 var()，所以每次把實際數值寫成 <style>
+  $$(".pp-doc").forEach((d) => { d.dataset.orient = orient; });
+  $(".pp-sheets")?.classList.toggle("pp-nofoot", !options.footer);
+  // @page 規則不能用 var()，所以每次把實際數值寫成 <style>。邊界由每張「紙」自己的內距負責（見 print.css 的 .pp-sheet），
+  // 頁尾與頁碼也畫在紙裡——Safari 不支援 @page 的頁尾，這樣各瀏覽器才會一樣。
   let st = $("#pp-page-style");
   if (!st) { st = el("style", { id: "pp-page-style" }); document.head.appendChild(st); }
-  const footer = options.footer ? `
-    @bottom-left { content: "${AUTHOR}　作品集"; font: ${s["--print-fs-footer"]} var(--font-en); color: var(--print-footer-color); }
-    @bottom-right { content: counter(page); font: ${s["--print-fs-footer"]} var(--font-en); color: var(--print-footer-color); }` : "";
-  root.style.setProperty("--pp-screen-break", s["--print-section-break"] === "page" ? "column" : "auto");
-  scheduleLayout();
-  st.textContent = `
-    @page { size: ${s["--print-page-size"]}; margin: ${s["--print-margin-top"]} ${s["--print-margin-right"]} ${s["--print-margin-bottom"]} ${s["--print-margin-left"]}; ${footer} }
-    @page :first { @bottom-left { content: none; } @bottom-right { content: none; } }`;
+  st.textContent = `@page { size: ${s["--print-page-size"]}; margin: 0; }`;
+  schedulePaginate();
 }
 
-// ---------- 逐頁預覽 ----------
-// 做法：用 CSS 多欄（每一欄 = 一張紙的內容區，欄高 = 紙高）讓瀏覽器照分頁規則切開內容，
-// 再用背景畫出每張紙；寬度依頁數撐開。列印時（@media print）這些全部還原成一般流動排版。
-let layoutRaf;
-function scheduleLayout() { cancelAnimationFrame(layoutRaf); layoutRaf = requestAnimationFrame(layoutPages); }
-function layoutPages() {
-  const doc = $(".pp-doc"), scale = $(".pp-scale");
-  if (!doc || !scale) return;
+// ---------- 分頁 ----------
+// 做法：來源內容放在看不見的 .pp-flow（寬度＝紙的內容寬，可量尺寸）；
+// 分頁時依序把「不可切開的區塊」複製進一張張固定高度的 .pp-sheet，放不下就換下一張。
+// 這樣圖片、卡片、說明文字永遠整塊在同一頁，換頁位置完全由這裡決定，不靠瀏覽器切頁。
+const SPLIT_GRID = ".shots, .cards, .app-cards, .compare, .skills, .gallery, .pp-booklet, .arch, .flow, .facts, .pp-stills";   // 這些網格可以「整列」拆到下一頁
+const GLUE = ".eyebrow, h1, h2, h3, h4, .pair-title, .lead";                  // 標題與導言：不可以孤零零留在頁底，要跟著後面的內容走
+const ATOM = "p, li, h1, h2, h3, h4, .eyebrow, figure, img, svg, canvas, table, .diagram, .algo-table-wrap, .card, .app-card, .compare__item, .shot, .pair, .pp-role, .pp-model, .gallery__row, .medal-row, .title-row, .two-col, .three-col, .risk, .pp-cover, .pp-toc, .pp-board, .btn-row";   // 不可切開
+const hasOwnText = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+const isAtom = (e) => (e.matches(ATOM) && !e.matches(SPLIT_GRID)) || !e.children.length || hasOwnText(e);
+
+let pagTimer, pagAgain = 0;
+function schedulePaginate() { clearTimeout(pagTimer); pagTimer = setTimeout(paginate, 60); }
+function paginate() {
+  clearTimeout(pagTimer);
+  const flow = $(".pp-flow"), host = $(".pp-sheets");
+  if (!flow || !host || !flow.children.length) return;
   const s = settings();
-  const [size, orient] = s["--print-page-size"].split(/\s+/);
-  const [pw, ph] = PAPER_MM[size] || PAPER_MM.A4;
-  const W = orient === "landscape" ? ph : pw, H = orient === "landscape" ? pw : ph;
-  const mT = num(s["--print-margin-top"]), mR = num(s["--print-margin-right"]), mB = num(s["--print-margin-bottom"]), mL = num(s["--print-margin-left"]);
-  const innerW = W - mL - mR, innerH = H - mT - mB, gap = mL + mR, unit = innerW + gap;
-  const st = doc.style;
-  st.transform = "none";
-  st.padding = `${mT}mm ${mR}mm ${mB}mm ${mL}mm`;
-  st.height = innerH + "mm"; st.columnGap = gap + "mm"; st.columnWidth = "auto"; st.columnCount = "1"; st.width = innerW + "mm";
   const mmPx = 96 / 25.4;
-  const extent = doc.scrollWidth - mL * mmPx;                 // 第一輪：一欄寬、其餘溢出，量出總寬
-  const n = Math.max(1, Math.round((extent + gap * mmPx) / (unit * mmPx)));
-  st.columnCount = String(n); st.width = n * innerW + (n - 1) * gap + "mm";
-  st.backgroundSize = `${unit}mm 100%`;
-  doc.dataset.pages = n;
-  updateTocPages(doc, unit * mmPx, mL * mmPx);
-  fitSvgText(doc);
+  const mode = s["--print-section-break"];
+  const shortFrac = (num(s["--print-short-section"]) || 0) / 100;
+  const sheets = [];
+  let cur = null, glue = [];
+  const seen = new Set();            // 已經複製過的來源節點：id 只留在第一份
+  host.replaceChildren();
+
+  const newSheet = () => {
+    const sheet = el("div", { class: "pp-sheet" }), body = el("div", { class: "pp-sheet__body" });
+    sheet.appendChild(body); host.appendChild(sheet);
+    const n = sheets.length + 1;
+    sheet.appendChild(el("div", { class: "pp-sheet__foot" }, `<span>${AUTHOR}　作品集</span><span>${n}</span>`));
+    cur = { sheet, body, chain: [], count: 0 };
+    sheets.push(cur);
+  };
+  const overflows = () => cur.body.scrollHeight - cur.body.clientHeight > 1.5;
+  // 這張紙上目前的「祖先鏈」要和 anc（來源的祖先節點）一致；不一致的部分用淺層複製補上（保留 class／背景）
+  const ensureChain = (anc) => {
+    let i = 0;
+    while (i < cur.chain.length && i < anc.length && cur.chain[i].src === anc[i]) i++;
+    cur.chain.length = i;
+    const keep = i, created = [];
+    for (; i < anc.length; i++) {
+      const c = anc[i].cloneNode(false);
+      if (seen.has(anc[i])) c.removeAttribute("id");
+      seen.add(anc[i]); created.push(anc[i]);
+      (i ? cur.chain[i - 1].el : cur.body).appendChild(c);
+      cur.chain.push({ src: anc[i], el: c });
+    }
+    return { parent: anc.length ? cur.chain[anc.length - 1].el : cur.body, keep, created };
+  };
+  const unwind = (keep, created) => {        // 放失敗時，把剛為這次嘗試建立、現在是空的祖先拿掉
+    if (cur.chain.length > keep) { cur.chain[keep].el.remove(); cur.chain.length = keep; }
+    created.forEach((n) => seen.delete(n));
+  };
+  const trimEmpty = () => {                    // 拿走標題後，若祖先變空，連同背景一起拿掉
+    while (cur.chain.length && !cur.chain[cur.chain.length - 1].el.children.length) { cur.chain.pop().el.remove(); }
+  };
+  const newPage = () => {
+    let moved = [];
+    if (glue.length && cur && cur.count > glue.length) {    // 標題剛好留在頁底：連同標題一起搬到新的一頁
+      moved = glue.splice(0);
+      moved.forEach((g) => g.clone.remove());
+      cur.count -= moved.length; trimEmpty();
+    }
+    glue = [];
+    newSheet();
+    moved.forEach((g) => {
+      const { parent } = ensureChain(g.anc);
+      const c = g.src.cloneNode(true); parent.appendChild(c); cur.count++;
+      glue.push({ src: g.src, anc: g.anc, clone: c });
+    });
+  };
+  const tryAppend = (units, anc) => {
+    const { parent, keep, created } = ensureChain(anc);
+    const clones = units.map((u) => { const c = u.cloneNode(true); parent.appendChild(c); return c; });
+    if (overflows()) { clones.forEach((c) => c.remove()); unwind(keep, created); return null; }
+    cur.count += clones.length;
+    if (units.length === 1 && units[0].matches(GLUE)) glue.push({ src: units[0], anc, clone: clones[0] }); else glue = [];
+    return clones;
+  };
+  const forceAtom = (units, anc) => {
+    if (cur.count > 0) newPage();
+    if (tryAppend(units, anc)) return;
+    // 一整頁也放不下：照放，再等比縮小到剛好一頁
+    const { parent } = ensureChain(anc);
+    const clones = units.map((u) => { const c = u.cloneNode(true); parent.appendChild(c); return c; });
+    cur.count += clones.length; glue = [];
+    let k = 1;
+    for (let i = 0; i < 6; i++) {            // 邊縮邊量，直到剛好放進一頁（邊距、圖片上限也會跟著縮，所以要重量）
+      const over = cur.body.scrollHeight - cur.body.clientHeight;
+      if (over <= 1) break;
+      const h = clones.reduce((a, c) => a + c.getBoundingClientRect().height, 0) || 1;
+      k = Math.max(0.3, k * Math.max(0.5, (h - over - 2) / h));
+      clones.forEach((c) => { c.style.zoom = k.toFixed(4); });
+    }
+    console.warn("區塊高於一頁，已縮小到 " + k.toFixed(2) + "：" + clones[0].tagName + "." + clones[0].className + " " + (clones[0].textContent || "").trim().slice(0, 20));
+  };
+  const rowGroups = (kids) => {
+    const groups = []; let top = null;
+    kids.forEach((k) => {
+      const t = Math.round(k.getBoundingClientRect().top);
+      if (groups.length && Math.abs(t - top) < 2) groups[groups.length - 1].push(k); else { groups.push([k]); top = t; }
+    });
+    return groups;
+  };
+  const placeEl = (e, anc) => {
+    if (tryAppend([e], anc)) return;
+    if (isAtom(e)) return forceAtom([e], anc);
+    const kids = [...e.children], nanc = anc.concat(e);
+    const units = e.matches(SPLIT_GRID) ? rowGroups(kids) : kids.map((k) => [k]);
+    units.forEach((u) => (u.length === 1 ? placeEl(u[0], nanc) : (tryAppend(u, nanc) || forceAtom(u, nanc))));
+  };
+
+  const innerHpx = (num(getComputedStyle(root).getPropertyValue("--pp-H")) - num(s["--print-margin-top"]) - num(s["--print-margin-bottom"])) * mmPx;
+  newSheet();
+  [...flow.children].forEach((node) => {
+    if (cur.count > 0) newPage();                         // 封面、目錄、每個作品都從新的一頁開始
+    if (!node.matches(".pp-work")) { forceAtom([node], []); return; }
+    let prevShort = false;
+    [...node.children].forEach((c, i) => {
+      const short = c.getBoundingClientRect().height <= innerHpx * shortFrac;
+      if (mode === "page" && i > 0) {
+        if (prevShort && short && tryAppend([c], [node])) { prevShort = true; return; }   // 相鄰兩個短區塊：放得下就併在同一頁
+        if (cur.count > 0) newPage();
+      }
+      placeEl(c, [node]);
+      prevShort = short;
+    });
+  });
+
+  // 錨點 id（目錄連結用）、目錄頁碼、SVG 字級
+  host.querySelectorAll("[data-pp-anchor]").forEach((n) => { n.id = "pp-" + n.dataset.ppAnchor; });
+  const pageOf = (n) => (n ? sheets.findIndex((sh) => sh.sheet.contains(n)) + 1 : 0);
+  host.querySelectorAll(".pp-toc__row").forEach((row) => {
+    const target = host.querySelector(`[data-pp-anchor="${row.dataset.ppTarget}"]`) || host.querySelector(`#pp-${row.dataset.ppWork}`);
+    const pg = pageOf(target);
+    if (pg) row.querySelector(".pp-toc__pg").textContent = pg;
+  });
+  applyZoom();
+  fitSvgText(host);
+  const [size, orient] = s["--print-page-size"].split(/\s+/);
+  const info = $(".pp-pages"); if (info) info.textContent = `預覽共 ${sheets.length} 頁（${size} ${orient === "landscape" ? "橫式" : "直式"}）`;
+  host.dataset.pages = sheets.length;
+  // 剛複製出來的圖片若還沒載入完，高度會暫時是 0：等載入後再排一次（最多兩次）
+  const loading = [...host.querySelectorAll("img")].filter((i) => !i.complete);
+  if (loading.length && pagAgain < 2) { pagAgain++; Promise.all(loading.map((i) => new Promise((ok) => { i.onload = i.onerror = ok; }))).then(paginate); } else pagAgain = 0;
+}
+
+// 預覽縮放：整組頁面等比縮小，依視窗寬度自動換行
+function applyZoom() {
+  const doc = $(".pp-sheets"), scale = $(".pp-scale"), stage = $(".pp-stage");
+  if (!doc || !scale || !stage) return;
   const z = options.zoom / 100;
-  st.transform = `scale(${z})`;
+  doc.style.width = Math.max(300, (stage.clientWidth - 48) / z) + "px";
+  doc.style.transform = `scale(${z})`;
   scale.style.width = doc.offsetWidth * z + "px"; scale.style.height = doc.offsetHeight * z + "px";
-  const info = $(".pp-pages"); if (info) info.textContent = `預覽共 ${n} 頁（${size} ${orient === "landscape" ? "橫式" : "直式"}）`;
 }
 // SVG 內文字：量出 svg 在紙上被放大的倍數（viewBox 寬 ÷ 顯示寬），存成 --svg-k，print.css 會把它乘進字級倍率
 function fitSvgText(doc) {
+  const z = doc.getBoundingClientRect().width / (doc.offsetWidth || 1) || 1;
   doc.querySelectorAll("svg[viewBox]").forEach((svg) => {
-    const vb = svg.viewBox.baseVal, w = svg.getBoundingClientRect().width;
+    const vb = svg.viewBox.baseVal, w = svg.getBoundingClientRect().width / z;
     if (vb && vb.width && w) svg.style.setProperty("--svg-k", (vb.width / w).toFixed(4));
   });
 }
-// 目錄頁碼：以預覽的分欄位置換算（一欄＝一頁；封面是第 1 頁，頁碼和 PDF 頁尾一致）。
-// 注意：瀏覽器的 target-counter() 在列印時不會算出頁碼，所以只能用預覽換算——預覽必須和列印版面一致（例如收合段落要先展開）。
-function updateTocPages(doc, unitPx, padLeftPx) {
-  const base = doc.getBoundingClientRect().left;
-  doc.querySelectorAll(".pp-toc__row").forEach((row) => {
-    const key = row.dataset.ppTarget;
-    const target = doc.querySelector(`[data-pp-anchor="${key}"]`) || doc.querySelector(`#pp-${row.dataset.ppWork}`);
-    if (!target) return;
-    const x = target.getBoundingClientRect().left - base - padLeftPx;
-    row.querySelector(".pp-toc__pg").textContent = Math.floor((x + 2) / unitPx) + 1;
-  });
-}
-window.addEventListener("resize", () => scheduleLayout());
+window.addEventListener("resize", () => applyZoom());
 
 // ---------- 4. 取得並清理各作品頁 ----------
 async function fetchMain(url) {
@@ -205,7 +321,7 @@ function loadImg(src) {
 
 async function cleanWork(work, main) {
   // 整段拿掉：共用規則 + 該作品指定
-  const dropSel = [".todo", "script", "noscript", "iframe", "[data-demo]", ".site-header", ".site-footer", ...(work.drop || [])];
+  const dropSel = [".todo", ".visits", "[data-visits]", "script", "noscript", "iframe", "[data-demo]", ".site-header", ".site-footer", ...(work.drop || [])];
   dropSel.forEach((sel) => main.querySelectorAll(sel).forEach((n) => (n.closest("section") && sel !== ".todo" && /^(#|\[data-demo|iframe)/.test(sel) ? n.closest("section") : n).remove()));
   // 含 demo 的整個 section 拿掉（#demo 這類）
   (work.drop || []).forEach((sel) => main.querySelectorAll(sel).forEach((n) => n.remove()));
@@ -283,6 +399,27 @@ async function cleanWork(work, main) {
   main.querySelectorAll("a[target]").forEach((a) => a.removeAttribute("target"));
 }
 
+// 把 3D 截圖四周的空白裁掉（只留模型本體加一點邊），這樣模型在紙上才會和草模圖一樣大
+async function cropToContent(blob) {
+  try {
+    const url = URL.createObjectURL(blob), img = await loadImg(url);
+    if (!img) return url;
+    const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h;
+    const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0);
+    const d = ctx.getImageData(0, 0, w, h).data;
+    let x0 = w, y0 = h, x1 = 0, y1 = 0;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4; if (d[i] < 245 || d[i + 1] < 245 || d[i + 2] < 245) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 <= x0 || y1 <= y0) return url;
+    const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.04);
+    x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad);
+    const o = document.createElement("canvas"); o.width = x1 - x0 + 1; o.height = y1 - y0 + 1;
+    o.getContext("2d").drawImage(c, x0, y0, o.width, o.height, 0, 0, o.width, o.height);
+    const out = await new Promise((ok) => o.toBlob(ok, "image/png"));
+    URL.revokeObjectURL(url);
+    return URL.createObjectURL(out);
+  } catch (e) { return URL.createObjectURL(blob); }
+}
+
 // 以 model-viewer 即時把 .glb 截成圖；任何一步失敗都回傳 null（由 fallback 圖頂替）
 async function snapshotModel(src, orbit, variant) {
   try {
@@ -304,7 +441,7 @@ async function snapshotModel(src, orbit, variant) {
     await new Promise((r) => setTimeout(r, 600));   // 等第一幀畫好
     const blob = await mv.toBlob({ mimeType: "image/png" });
     mv.remove();
-    return URL.createObjectURL(blob);
+    return await cropToContent(blob);
   } catch (e) {
     console.warn("3D 模型截圖失敗，改用備用圖：", e);
     return null;
@@ -319,7 +456,7 @@ async function optimizeImages(status) {
   const token = ++optToken;
   const s = settings();
   const dpi = num(s["--print-image-dpi"]) || 200, q = num(s["--print-image-quality"]) || 0.85;
-  const imgs = [...document.querySelectorAll(".pp-doc img")];
+  const imgs = [...document.querySelectorAll(".pp-sheets img")];
   let done = 0, before = 0, after = 0;
   for (const img of imgs) {
     if (token !== optToken) return;                       // 設定又改了，這一輪作廢
@@ -349,7 +486,7 @@ async function optimizeImages(status) {
     if (done % 10 === 0) status(`圖片最佳化 ${done}/${imgs.length}…`);
   }
   await Promise.all(imgs.map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
-  scheduleLayout();
+  applyZoom();
   status(`完成：${imgs.length} 張圖片，最佳化後約 ${(after / 1048576).toFixed(1)} MB（不含文字與向量）。`);
 }
 let optTimer;
@@ -357,7 +494,7 @@ const scheduleOptimize = (status) => { clearTimeout(optTimer); optTimer = setTim
 
 // ---------- 5. 組合整份文件 ----------
 async function build(status) {
-  const doc = $(".pp-doc");
+  const doc = $(".pp-flow");
   doc.replaceChildren();
   status("讀取網站內容…");
   const [home, ...pages] = await Promise.all([
@@ -412,8 +549,6 @@ async function build(status) {
     doc.appendChild(toc);
   }
   works.forEach((w) => doc.appendChild(w.section));
-  // 目錄用的錨點：給量頁碼的元素一個 id，PDF 裡目錄也能點過去
-  doc.querySelectorAll("[data-pp-anchor]").forEach((n) => { n.id = "pp-" + n.dataset.ppAnchor; });
   // 互動風險圖：頁面是抓 HTML 來組的，腳本不會自動跑，這裡手動啟動（滑桿由 CSS 隱藏，只印預設狀態）
   if (doc.querySelector(".risk")) {
     if (!window.__riskInit) await new Promise((ok) => { const s = document.createElement("script"); s.src = "/assets/js/risk-chart.js"; s.onload = s.onerror = ok; document.head.appendChild(s); });
@@ -517,7 +652,7 @@ function buildPanel(rebuild) {
   const head = el("div", { class: "pp-head" }, `<h1>作品集 PDF 輸出</h1><button type="button" aria-label="收合或展開視窗" title="收合／展開">−</button>`);
   const body = el("div", { class: "pp-body" });
   panel.append(head, body);
-  body.innerHTML = `<p>這頁會讀取網站上目前的內容，排成可列印的版本。調整下方設定後，按「列印／另存 PDF」，在 Chrome 列印視窗：<strong>目的地選「另存為 PDF」</strong>、<strong>邊界選「預設」</strong>（尺寸與邊界已由本頁設定）、<strong>勾選「背景圖形」</strong>、<strong>關閉「頁首和頁尾」</strong>（本頁已有自己的頁碼）。</p>`;
+  body.innerHTML = `<p>這頁會讀取網站上目前的內容，並自己分頁（圖片與區塊不會被切到、頁碼與頁尾已畫在每一頁裡）。調整下方設定後按「列印／另存 PDF」，列印視窗請：<strong>另存為 PDF</strong>、<strong>紙張大小與下方「紙張」相同</strong>、<strong>縮放 100%</strong>、<strong>勾選「背景圖形」</strong>、<strong>關閉「頁首和頁尾」</strong>。Safari 請取消勾選「列印頁首與頁尾」。</p>`;
   makeFloating(panel, head);
   const checks = el("div", { class: "pp-checks" });
   WORKS.forEach((w) => {
@@ -536,7 +671,7 @@ function buildPanel(rebuild) {
   bk.lastChild.addEventListener("change", () => { options.booklet = bk.lastChild.value; persist(); rebuild(); });
   body.appendChild(bk);
   const zm = el("label", { class: "pp-inline" }, `預覽縮放 <input type="range" min="25" max="100" step="5" value="${options.zoom}"> <span>${options.zoom}%</span>`);
-  zm.querySelector("input").addEventListener("input", (e) => { options.zoom = +e.target.value; zm.querySelector("span").textContent = options.zoom + "%"; persist(); layoutPages(); });
+  zm.querySelector("input").addEventListener("input", (e) => { options.zoom = +e.target.value; zm.querySelector("span").textContent = options.zoom + "%"; persist(); applyZoom(); });
   body.appendChild(zm);
 
   // ----- 預設組：把目前所有設定（紙張、邊界、字級、間距、圖片、內容勾選…）命名存起來，之後一鍵套用 -----
@@ -582,7 +717,7 @@ function buildPanel(rebuild) {
 
 // ---------- 啟動 ----------
 (async function main() {
-  const holder = el("div", { class: "pp-doc" });
+  const holder = el("div", { class: "pp-doc pp-sheets" }), flow = el("div", { class: "pp-doc pp-flow", "aria-hidden": "true" });
   const stage = el("div", { class: "pp-stage" }), scaleBox = el("div", { class: "pp-scale" });
   scaleBox.appendChild(holder); stage.appendChild(scaleBox);
   let ui;
@@ -591,13 +726,12 @@ function buildPanel(rebuild) {
     if (running) { again = true; return; }
     running = true; ui.printBtn.disabled = true;
     try { await build(ui.setStatus); } catch (e) { ui.setStatus("讀取失敗：" + e.message); console.error(e); }
-    applySettings(); await optimizeImages(ui.setStatus); running = false; ui.printBtn.disabled = false;
+    applySettings(); paginate(); await optimizeImages(ui.setStatus); running = false; ui.printBtn.disabled = false;
     if (again) { again = false; rebuild(); }
   };
   ui = buildPanel(rebuild);
-  document.body.append(ui.panel, stage);
+  document.body.append(ui.panel, stage, flow);
   applySettings();
-  window.addEventListener("beforeprint", applySettings);
   await rebuild();
   document.body.dataset.ready = "1";
 })();
