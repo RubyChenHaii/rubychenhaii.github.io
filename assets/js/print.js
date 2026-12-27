@@ -103,6 +103,17 @@ const STORE = "print-settings-v2"   // v2：加入字級系統；舊版（v1）�
 const root = document.documentElement;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+// ---------- 進度條（頁面最上方細條 + 面板內一條）----------
+// 載入分段：讀取網站 0–10%、整理各作品 10–45%、載入圖片 45–60%、分頁 60–70%、圖片最佳化 70–100%
+let progHide;
+function setProgress(f) {
+  clearTimeout(progHide);
+  const pct = Math.round(Math.max(0, Math.min(1, f)) * 100);
+  $$(".pp-prog").forEach((b) => { b.classList.add("is-on"); b.setAttribute("aria-valuenow", pct); b.querySelector("i").style.width = pct + "%"; b.querySelector("span").textContent = pct + "%"; });
+  if (pct >= 100) progHide = setTimeout(() => $$(".pp-prog").forEach((b) => b.classList.remove("is-on")), 700);
+}
+const progBar = (cls) => el("div", { class: "pp-prog " + cls, role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" }, "<b><i></i></b><span></span>");
 const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (html) e.innerHTML = html; return e; };
 
 // ---------- 3. 設定（預設值讀 tokens.css，覆寫存 localStorage） ----------
@@ -458,7 +469,9 @@ async function optimizeImages(status) {
   const dpi = num(s["--print-image-dpi"]) || 200, q = num(s["--print-image-quality"]) || 0.85;
   const imgs = [...document.querySelectorAll(".pp-sheets img")];
   let done = 0, before = 0, after = 0;
+  let seen = 0; status(`圖片最佳化 0/${imgs.length}…`);
   for (const img of imgs) {
+    setProgress(0.7 + 0.3 * (seen++) / Math.max(1, imgs.length));
     if (token !== optToken) return;                       // 設定又改了，這一輪作廢
     const orig = img.dataset.orig || (img.dataset.orig = img.currentSrc || img.src);
     const zr = img.getBoundingClientRect(), zf = options.zoom / 100, r = { width: zr.width / zf, height: zr.height / zf };
@@ -486,7 +499,7 @@ async function optimizeImages(status) {
     if (done % 10 === 0) status(`圖片最佳化 ${done}/${imgs.length}…`);
   }
   await Promise.all(imgs.map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
-  applyZoom();
+  applyZoom(); setProgress(1);
   status(`完成：${imgs.length} 張圖片，最佳化後約 ${(after / 1048576).toFixed(1)} MB（不含文字與向量）。`);
 }
 let optTimer;
@@ -496,16 +509,18 @@ const scheduleOptimize = (status) => { clearTimeout(optTimer); optTimer = setTim
 async function build(status) {
   const doc = $(".pp-flow");
   doc.replaceChildren();
-  status("讀取網站內容…");
+  status("讀取網站內容…"); setProgress(0.02);
   const [home, ...pages] = await Promise.all([
     fetchMain("/").catch(() => null),
     ...WORKS.filter((w) => enabled.includes(w.key)).map((w) => fetchMain(w.url).then((r) => ({ ...r, work: w }))),
   ]);
 
+  setProgress(0.1);
   const works = [];
-  for (const p of pages) {
+  for (const [pi, p] of pages.entries()) {
     status(`整理：${p.work.key}…`);
     await cleanWork(p.work, p.main);
+    setProgress(0.1 + 0.35 * (pi + 1) / pages.length);
     const h1 = p.main.querySelector("h1");
     const title = h1 ? (h1.textContent.trim() || h1.querySelector("img")?.alt || p.work.key) : p.work.key;
     const lead = p.main.querySelector(".lead")?.textContent.trim() || "";
@@ -556,7 +571,11 @@ async function build(status) {
   }
 
   status("載入圖片…");
-  await Promise.all([...doc.querySelectorAll("img")].map((i) => (i.complete ? 1 : new Promise((ok) => { i.onload = i.onerror = ok; }))));
+  const allImgs = [...doc.querySelectorAll("img")]; let loaded = 0;
+  await Promise.all(allImgs.map(async (i) => {
+    if (!i.complete) await new Promise((ok) => { i.onload = i.onerror = ok; });
+    loaded++; setProgress(0.45 + 0.15 * loaded / allImgs.length);
+  }));
   const n = doc.querySelectorAll("img").length;
   status(`完成：${works.length} 個作品、${n} 張圖片。`);
   return doc;
@@ -710,6 +729,7 @@ function buildPanel(rebuild) {
   reset.addEventListener("click", () => { Object.keys(saved).filter((k) => k.startsWith("--")).forEach((k) => { delete saved[k]; root.style.removeProperty(k); }); persist(); location.reload(); });
   const status = el("span", { class: "pp-status" });
   body.appendChild(el("p", { class: "pp-pages" }));
+  body.appendChild(progBar("pp-prog--panel"));
   act.append(printBtn, reset, status);
   body.appendChild(act);
   return { panel, printBtn, setStatus: (t) => (status.textContent = t) };
@@ -726,11 +746,11 @@ function buildPanel(rebuild) {
     if (running) { again = true; return; }
     running = true; ui.printBtn.disabled = true;
     try { await build(ui.setStatus); } catch (e) { ui.setStatus("讀取失敗：" + e.message); console.error(e); }
-    applySettings(); paginate(); await optimizeImages(ui.setStatus); running = false; ui.printBtn.disabled = false;
+    setProgress(0.62); applySettings(); paginate(); setProgress(0.7); await optimizeImages(ui.setStatus); running = false; ui.printBtn.disabled = false;
     if (again) { again = false; rebuild(); }
   };
   ui = buildPanel(rebuild);
-  document.body.append(ui.panel, stage, flow);
+  document.body.append(progBar("pp-prog--top"), ui.panel, stage, flow);
   applySettings();
   await rebuild();
   document.body.dataset.ready = "1";

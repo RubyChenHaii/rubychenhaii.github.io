@@ -192,3 +192,16 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-doc .risk { display: block; }
 /* 風險圖：高度不超過 --print-chart-h（寬高比維持 8:5），不然整頁都是圖 */
 .pp-doc .risk__plot svg { width: min(100%, calc(var(--print-chart-h) * 1.6)); height: auto; aspect-ratio: 8 / 5; margin: 0 auto; }
+
+/* ---------- 進度條（載入與圖片最佳化時顯示，列印時隱藏）---------- */
+.pp-prog { opacity: 0; transition: opacity .25s; }
+.pp-prog.is-on { opacity: 1; }
+.pp-prog > b { display: block; flex: 1; height: 100%; overflow: hidden; border-radius: 999px; background: var(--bg-soft); }
+.pp-prog i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s ease; }
+.pp-prog--top { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 30; }
+.pp-prog--top > b { border-radius: 0; background: rgba(0,0,0,.06); }
+.pp-prog--top > span { display: none; }
+.pp-prog--panel { display: flex; align-items: center; gap: 8px; height: 14px; margin: 8px 0 4px; }
+.pp-prog--panel > b { height: 8px; }
+.pp-prog--panel > span { min-width: 3em; text-align: right; font-size: var(--fs-xs); color: var(--text-soft); font-variant-numeric: tabular-nums; }
+@media print { .pp-prog { display: none !important; } }
