@@ -172,7 +172,8 @@
   --print-col-gap: 10mm;             /* 左右欄之間 */
 
   /* 圖片 */
-  --print-img-max-h: 150mm;          /* 一般圖片的最大高度 */
+  --print-img-max-h: 150mm;          /* 一般（橫式）圖片的最大高度 */
+  --print-portrait-img-max-h: 110mm; /* 直式圖片（高大於寬）的最大高度 */
   --print-shot-max-h: 105mm;         /* App 截圖（直式手機畫面）的最大高度 */
 
   /* 換頁 */
