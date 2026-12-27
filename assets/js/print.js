@@ -260,8 +260,28 @@ function paginate() {
     if (tryAppend([e], anc)) return;
     if (isAtom(e)) return forceAtom([e], anc);
     const kids = [...e.children], nanc = anc.concat(e);
-    const units = e.matches(SPLIT_GRID) ? rowGroups(kids) : kids.map((k) => [k]);
-    units.forEach((u) => (u.length === 1 ? placeEl(u[0], nanc) : (tryAppend(u, nanc) || forceAtom(u, nanc))));
+    const grid = e.matches(SPLIT_GRID), units = grid ? rowGroups(kids) : keepGroups(kids);
+    units.forEach((u) => {
+      if (u.keep) return keepTogether(u, nanc);
+      if (u.length === 1) return placeEl(u[0], nanc);
+      if (!tryAppend(u, nanc)) forceAtom(u, nanc);
+    });
+  };
+  // 網頁上標了 data-keep（單一容器）或 data-keep-start … data-keep-end（同一層的連續元素）：盡量放在同一頁
+  const keepGroups = (kids) => {
+    const out = []; let grp = null;
+    kids.forEach((k) => {
+      if (k.hasAttribute("data-keep-start")) { grp = [k]; } else if (grp) grp.push(k); else out.push(k.hasAttribute("data-keep") ? Object.assign([k], { keep: true }) : [k]);
+      if (grp && k.hasAttribute("data-keep-end")) { grp.keep = true; out.push(grp); grp = null; }
+    });
+    if (grp) { console.warn("data-keep-start 沒有對到同一層的 data-keep-end，已略過：" + grp[0].tagName + " " + (grp[0].textContent || "").trim().slice(0, 20)); grp.forEach((k) => out.push([k])); }
+    return out;
+  };
+  const keepTogether = (u, anc) => {
+    if (tryAppend(u, anc)) return;                 // 目前這頁放得下
+    if (cur.count > 0) newPage();                  // 放不下：整組移到新的一頁
+    if (tryAppend(u, anc)) return;
+    u.forEach((k) => placeEl(k, anc));             // 一頁也放不下：從這頁開始，照一般規則往下排
   };
 
   const innerHpx = (num(getComputedStyle(root).getPropertyValue("--pp-H")) - num(s["--print-margin-top"]) - num(s["--print-margin-bottom"])) * mmPx;
@@ -340,7 +360,10 @@ async function cleanWork(work, main) {
 
   main.querySelectorAll(".reveal").forEach((n) => n.classList.add("is-visible"));
   if (work.titleZh) main.querySelectorAll("h1 .ygx-title__en").forEach((n) => { n.textContent = `${work.titleZh}　${n.textContent}`; });
-  main.querySelectorAll("details").forEach((d) => { d.open = true; });   // 收合段落在紙上一律展開（預覽與列印才會一致，頁碼才準）
+  main.querySelectorAll("details").forEach((d) => {            // 收合段落在紙上一律展開：換成一般區塊、拿掉「點選展開」標題（跨頁複製時瀏覽器會補上預設的「詳細資訊」）
+    const div = el("div"); [...d.attributes].forEach((a) => a.name !== "open" && div.setAttribute(a.name, a.value));
+    div.append(...[...d.childNodes].filter((n) => n.nodeName !== "SUMMARY")); d.replaceWith(div);
+  });
   (work.toc || []).forEach((t, i) => { if (t.anchor) main.querySelector(t.anchor)?.setAttribute("data-pp-anchor", `${work.key}-${i}`); });   // 目錄要量頁碼的位置（下一行會清掉所有 id）
   main.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));   // 避免不同頁的 id 撞名
   main.querySelectorAll("img").forEach((i) => { i.loading = "eager"; });

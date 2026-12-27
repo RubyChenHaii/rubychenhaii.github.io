@@ -113,9 +113,8 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-doc[data-orient="portrait"] .shots { grid-template-columns: repeat(3, 1fr); }
 .pp-doc[data-orient="portrait"] .two-col, .pp-doc[data-orient="portrait"] .three-col { gap: 7mm; }
 
-/* 可收合段落：紙上一律展開，所以提示文字與箭頭都不需要 */
-.pp-doc .collapse > summary > span { display: none; }
-.pp-doc .collapse > summary::before { display: none; }
+/* 可收合段落：紙上一律展開，標題列已在 print.js 拿掉；網頁上為了貼近標題列而設的負邊距也一併取消 */
+.pp-doc .collapse > :first-child { margin-top: 0 !important; }
 .pp-doc img { max-height: var(--print-img-max-h); object-fit: contain; }
 .pp-doc .shot img, .pp-doc .pair img { max-height: var(--print-shot-max-h); width: auto; max-width: 100%; margin: 0 auto; }
 .pp-doc .ph { aspect-ratio: auto; background: none; padding: 0; display: block; }
