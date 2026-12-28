@@ -146,6 +146,7 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-cover .pp-eyebrow { font-family: var(--font-en); letter-spacing: .2em; text-transform: uppercase; font-size: var(--fs-cover-meta); color: var(--text-soft); }
 .pp-cover h1 { font-size: var(--fs-cover-title); margin: 6mm 0 3mm; }
 .pp-cover .pp-sub { font-size: var(--fs-cover-sub); color: var(--text-soft); max-width: var(--measure-wide); }
+.pp-cover .pp-sub__lead { display: block; margin-top: var(--print-cover-sub-gap); font-weight: var(--fw-regular); }   /* 第二句：一般字重，與上一句拉開距離 */
 .pp-cover .pp-meta { margin-top: 14mm; font-size: var(--fs-cover-meta); color: var(--text-soft); }
 .pp-cover .pp-meta.pp-note { margin-top: 2mm; }   /* 緊接在「作品集 · 年.月」下方，字級、顏色相同 */
 .pp-cover .pp-bar { width: 24mm; height: 1.2mm; background: var(--accent); margin-top: 8mm; }

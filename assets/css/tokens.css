@@ -161,6 +161,7 @@
   --print-fs-icon-xl: 30pt;          /* 大型 App 圖示內的字母 */
   --print-fs-cover-title: 46pt;      /* 封面標題 */
   --print-fs-cover-sub: 14pt;        /* 封面副標、目錄作品名 */
+  --print-cover-sub-gap: 4mm;        /* 封面副標兩句之間的距離 */
   --print-fs-cover-meta: 10pt;       /* 封面小字、目錄說明 */
   --print-fs-footer: 8pt;            /* 頁尾文字與頁碼（不受整體倍率影響） */
   --print-line-height: 1.7;
