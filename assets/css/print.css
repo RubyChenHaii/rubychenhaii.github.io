@@ -147,8 +147,10 @@ body.print-page { background: #e9e9e7; line-height: var(--print-line-height); -w
 .pp-cover h1 { font-size: var(--fs-cover-title); margin: 6mm 0 3mm; }
 .pp-cover .pp-sub { font-size: var(--fs-cover-sub); color: var(--text-soft); max-width: var(--measure-wide); }
 .pp-cover .pp-meta { margin-top: 14mm; font-size: var(--fs-cover-meta); color: var(--text-soft); }
+.pp-cover .pp-meta.pp-note { margin-top: 2mm; }   /* 緊接在「作品集 · 年.月」下方，字級、顏色相同 */
 .pp-cover .pp-bar { width: 24mm; height: 1.2mm; background: var(--accent); margin-top: 8mm; }
-.pp-toc h2 { margin-bottom: var(--print-block-gap); }
+.pp-toc h2 { margin-bottom: 2mm; }
+.pp-toc .pp-note { margin: 0 0 var(--print-block-gap); font-size: var(--fs-cover-meta); color: var(--text-soft); }   /* 與封面「作品集 · 年.月」同字級、顏色 */
 .pp-toc ol { list-style: none; padding: 0; margin: 0; display: grid; gap: calc(var(--print-block-gap) * 1.2); }
 .pp-toc li { padding: 0; margin: 0; }
 /* 每一列：編號｜名稱 ……… 頁碼；說明文字縮排到和名稱對齊 */
