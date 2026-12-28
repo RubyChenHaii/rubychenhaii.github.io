@@ -592,7 +592,7 @@ async function build(status) {
     <img class="pp-qr" src="/assets/images/print/site-qr.png" alt="作品集網站 QR Code：rubychenhaii.github.io" width="512" height="512">
     <p class="pp-eyebrow">Portfolio</p>
     <h1>${AUTHOR.replace(" ", "<br>")}</h1>
-    <p class="pp-sub">${tagline || ""}${heroLead ? "<br>" + heroLead : ""}</p>
+    <p class="pp-sub">${tagline || ""}${heroLead ? `<span class="pp-sub__lead">${heroLead}</span>` : ""}</p>
     <div class="pp-bar"></div>
     <p class="pp-meta">作品集 · ${new Date().getFullYear()}.${String(new Date().getMonth() + 1).padStart(2, "0")}　·　互動版本：${location.host}</p>
     <p class="pp-meta pp-note">本文件內容取自作品集網站，由與 AI 協作撰寫的專屬 PDF 排版匯出程式編排而成。</p>`);
