@@ -594,12 +594,13 @@ async function build(status) {
     <h1>${AUTHOR.replace(" ", "<br>")}</h1>
     <p class="pp-sub">${tagline || ""}${heroLead ? "<br>" + heroLead : ""}</p>
     <div class="pp-bar"></div>
-    <p class="pp-meta">作品集 · ${new Date().getFullYear()}.${String(new Date().getMonth() + 1).padStart(2, "0")}　·　互動版本：${location.host}</p>`);
+    <p class="pp-meta">作品集 · ${new Date().getFullYear()}.${String(new Date().getMonth() + 1).padStart(2, "0")}　·　互動版本：${location.host}</p>
+    <p class="pp-meta pp-note">本文件內容取自作品集網站，由與 AI 協作撰寫的專屬 PDF 排版匯出程式編排而成。</p>`);
   doc.appendChild(cover);
 
   // 目錄
   if (options.toc) {
-    const toc = el("section", { class: "pp-toc" }, `<p class="eyebrow">Contents</p><h2>目錄</h2>`);
+    const toc = el("section", { class: "pp-toc" }, `<p class="eyebrow">Contents</p><h2>目錄</h2><p class="pp-note">點選作品名稱，即可跳至對應頁面。</p>`);
     const ol = el("ol");
     let no = 0;
     works.forEach((w) => {
