@@ -665,6 +665,30 @@ const savePresets = (p) => localStorage.setItem(PRESET_KEY, JSON.stringify(p));
 // 目前設定 → 一組可存的資料（不含預覽縮放，那只是看畫面用的）
 const snapshotSettings = () => ({ vars: settings(), pages: [...enabled], opts: { toc: options.toc, footer: options.footer, booklet: options.booklet } });
 
+// 套用一組設定：先清掉現有的覆寫，再寫入這組的值，重新載入頁面讓面板與版面一起更新
+function applySnapshot(p, preset) {
+  const known = new Set(CONTROLS.flatMap((g) => g.items.map((c) => c.v)));
+  Object.keys(saved).filter((k) => k.startsWith("--")).forEach((k) => delete saved[k]);
+  Object.entries(p.vars || {}).forEach(([k, v]) => { if (known.has(k)) saved[k] = String(v); });
+  enabled = (p.pages || []).filter((k) => WORKS.some((w) => w.key === k));
+  options = { ...options, ...(p.opts || {}), preset };
+  persist(); location.reload();
+}
+
+// 設定檔（.json）：目前設定加上所有預設組，可帶到無痕視窗或其他瀏覽器匯入
+const FILE_TAG = "print-settings";
+function exportFile() {
+  const data = { format: FILE_TAG, version: 1, current: snapshotSettings(), preset: options.preset, presets: loadPresets() };
+  const a = el("a", { download: `print-settings-${new Date().toISOString().slice(0, 10)}.json`, href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" })) });
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+async function importFile(file) {
+  const data = JSON.parse(await file.text());
+  if (data.format !== FILE_TAG || !data.current) throw new Error("不是列印設定檔");
+  savePresets({ ...loadPresets(), ...(data.presets || {}) });          // 同名的預設組以檔案為準
+  applySnapshot(data.current, data.preset && data.presets?.[data.preset] ? data.preset : "");
+}
+
 function buildPresetBar() {
   const wrap = el("div", { class: "pp-presets" });
   wrap.appendChild(el("div", { class: "pp-sub" }, "預設組"));
@@ -680,12 +704,7 @@ function buildPresetBar() {
   sel.addEventListener("change", () => {
     const p = loadPresets()[sel.value];
     if (!p) { options.preset = ""; persist(); return; }
-    // 套用：先清掉現有的覆寫，再寫入這組的值，重新載入頁面讓面板與版面一起更新
-    Object.keys(saved).filter((k) => k.startsWith("--")).forEach((k) => delete saved[k]);
-    Object.entries(p.vars || {}).forEach(([k, v]) => { saved[k] = v; });
-    enabled = (p.pages || []).filter((k) => WORKS.some((w) => w.key === k));
-    options = { ...options, ...(p.opts || {}), preset: sel.value };
-    persist(); location.reload();
+    applySnapshot(p, sel.value);
   });
   row.append(el("span", {}, "套用"), sel);
   wrap.appendChild(row);
@@ -713,7 +732,14 @@ function buildPresetBar() {
   nameIn.addEventListener("input", () => { if (armed === "ow") armed = null; });
   const row2 = el("div", { class: "pp-inline" }); row2.append(nameIn, saveAs);
   const row3 = el("div", { class: "pp-inline" }); row3.append(update, del, msg);
-  wrap.append(row2, row3);
+  const file = el("input", { type: "file", accept: "application/json,.json", hidden: "" });
+  file.addEventListener("change", async () => {
+    try { if (file.files[0]) await importFile(file.files[0]); } catch (e) { msg.textContent = "匯入失敗：" + e.message; }
+    file.value = "";
+  });
+  const row4 = el("div", { class: "pp-inline" });
+  row4.append(btn("匯出設定檔", exportFile), btn("匯入設定檔", () => file.click()), file);
+  wrap.append(row2, row3, row4);
   return wrap;
 }
 
